@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 .ready .hero .made,.ready .hero .sub,.ready .hero .downb{opacity:1;transform:none;filter:none;transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease)}
 .ready .hero .made{filter:drop-shadow(0 2px 0 rgba(255,255,255,.18)) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
 .ready .hero .sub{transition-delay:.25s}.ready .hero .downb{transition-delay:.45s}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:7px 14px;border-radius:20px;background:rgba(5,6,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,241,236,.75);white-space:nowrap}
 @media (max-width:600px){.hero .copy{top:36%}.sub{max-width:300px}}
 
 /* ---------- sections ---------- */
@@ -194,7 +194,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-wi
         <p class="sub" data-t="sub">Сайты, которые оживают. Анимация, детали и характер — из идеи, а не из шаблона.</p>
         <a class="downb" href="#works" aria-label="К работам" data-a="toWorks"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
       </div>
-      <p class="hint" id="hint" data-t="hint">наведите курсор на бабочек</p>
+      <p class="hint" id="hint" data-t="hint">проведите курсором по цветам</p>
     </div>
   </section>
 
@@ -275,13 +275,13 @@ const STEPS = [
 ];
 const T = {
   ru: { nWorks: 'работы', nPrices: 'цены', nProcess: 'как работаю', write: 'Написать', navLabel: 'Разделы', toWorks: 'К работам', close: 'Закрыть',
-    sub: 'Сайты, которые оживают. Анимация, детали и характер — из идеи, а не из шаблона.', hint: 'наведите курсор на бабочек', hintTouch: 'коснитесь бабочек',
+    sub: 'Сайты, которые оживают. Анимация, детали и характер — из идеи, а не из шаблона.', hint: 'проведите курсором по цветам', hintTouch: 'проведите пальцем по цветам',
     tWorks: 'мои работы', tPrices: 'сколько стоит', pricesSub: 'Точная цена зависит от задачи — напиши, что нужно, и я посчитаю.', order: 'заказать →',
     tProcess: 'как я работаю', chips: ['обычно 3–10 дней', 'предоплата 50%', '2 правки бесплатно', 'адаптив под телефон'],
     tContact: 'есть проект?', contactSub: 'Напиши, что нужно — отвечу и предложу, как это может выглядеть.', ig: 'Написать в Instagram', seeWorks: 'Смотреть работы',
     foot: 'Сайты в работах — демонстрационные проекты.', count: n => `${n} ${n === 1 ? 'сайт' : n < 5 ? 'сайта' : 'сайтов'}`, open: 'открыть ↗', mdSub: 'Нажмите на сайт — он откроется в новой вкладке.' },
   uk: { nWorks: 'роботи', nPrices: 'ціни', nProcess: 'як працюю', write: 'Написати', navLabel: 'Розділи', toWorks: 'До робіт', close: 'Закрити',
-    sub: 'Сайти, які оживають. Анімація, деталі й характер — з ідеї, а не з шаблону.', hint: 'наведіть курсор на метеликів', hintTouch: 'торкніться метеликів',
+    sub: 'Сайти, які оживають. Анімація, деталі й характер — з ідеї, а не з шаблону.', hint: 'проведіть курсором по квітах', hintTouch: 'проведіть пальцем по квітах',
     tWorks: 'мої роботи', tPrices: 'скільки коштує', pricesSub: 'Точна ціна залежить від задачі — напиши, що треба, і я порахую.', order: 'замовити →',
     tProcess: 'як я працюю', chips: ['зазвичай 3–10 днів', 'передоплата 50%', '2 правки безкоштовно', 'адаптив під телефон'],
     tContact: 'є проєкт?', contactSub: 'Напиши, що треба — відповім і запропоную, як це може виглядати.', ig: 'Написати в Instagram', seeWorks: 'Дивитися роботи',
@@ -292,7 +292,7 @@ const T = {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover:none),(pointer:coarse)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
-  const DPR = Math.min(1.5, devicePixelRatio || 1);
+  let DPR = Math.min(2, devicePixelRatio || 1);   // crisp on Retina and 4K screens
   let lang = 'ru'; try { lang = localStorage.getItem('bf-lang') || ((navigator.language || '').startsWith('uk') ? 'uk' : 'ru'); } catch (e) {}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -337,129 +337,302 @@ const T = {
   document.addEventListener('keydown', e => { if (!md.classList.contains('on')) return; if (e.key === 'Escape') closeMd();
     if (e.key === 'Tab') { const f = $$('button,a[href]', md); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
 
-  /* ================= butterfly sprites ================= */
-  const PAL = [ // [inner, mid, edge] — pearl, morpho blue, lilac, ice, rose, gold
-    ['#ffffff', '#e8eefc', '#9fb0d6'], ['#d8f1ff', '#5fb8ff', '#2340c9'], ['#f1e6ff', '#b591ff', '#5a33c8'],
-    ['#e9fffd', '#8ee8f0', '#2a9fb5'], ['#ffe9f4', '#ff9fcb', '#c43d86'], ['#fff3d6', '#ffd27a', '#d0862b'] ];
-  const WEIGHT = [0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5];
-  const SPR = 128;
-  function wing(g, flip, c) {
-    g.save(); g.scale(flip, 1);
-    const grd = g.createRadialGradient(4, -6, 2, 10, -10, 62); grd.addColorStop(0, c[0]); grd.addColorStop(.45, c[1]); grd.addColorStop(1, c[2]);
-    g.fillStyle = grd;
-    g.beginPath(); g.moveTo(2, -4); g.bezierCurveTo(10, -40, 44, -58, 58, -44); g.bezierCurveTo(66, -32, 50, -10, 26, -2); g.closePath(); g.fill();   // forewing
-    g.beginPath(); g.moveTo(2, 2); g.bezierCurveTo(30, 0, 52, 14, 44, 32); g.bezierCurveTo(36, 46, 16, 40, 4, 16); g.closePath(); g.fill();          // hindwing
-    g.globalAlpha = .55; g.fillStyle = '#fff';
-    g.beginPath(); g.arc(42, -36, 4, 0, 6.283); g.arc(30, 20, 3, 0, 6.283); g.fill();
-    g.globalAlpha = .35; g.strokeStyle = c[2]; g.lineWidth = 1.2;
-    g.beginPath(); g.moveTo(4, -6); g.quadraticCurveTo(30, -30, 54, -42); g.moveTo(4, 4); g.quadraticCurveTo(26, 14, 40, 30); g.stroke();
+  /* =====================================================================
+     SPRITES — every flower, leaf and petal is painted once, at high
+     resolution, then reused. Nothing is loaded from the network.
+     ===================================================================== */
+  const mk = n => { const c = document.createElement('canvas'); c.width = c.height = n; return [c, c.getContext('2d')]; };
+  const S = 256;   // sprite resolution: sharp even on 4K / Retina
+
+  // a single soft rounded petal pointing up from (0,0), length L, width W
+  function petalPath(g, L, W, notch = 0) {
+    g.beginPath(); g.moveTo(0, 0);
+    g.bezierCurveTo(W * .9, -L * .18, W * .75, -L * .82, notch ? W * .18 : 0, -L);
+    if (notch) { g.lineTo(0, -L + notch); g.lineTo(-W * .18, -L); }
+    g.bezierCurveTo(-W * .75, -L * .82, -W * .9, -L * .18, 0, 0); g.closePath();
+  }
+  function shadePetal(g, L, W, cIn, cMid, cOut, rim) {
+    const gr = g.createLinearGradient(0, 0, 0, -L); gr.addColorStop(0, cIn); gr.addColorStop(.55, cMid); gr.addColorStop(1, cOut);
+    g.fillStyle = gr; g.fill();
+    // side shading gives the petal a curl
+    const sg = g.createLinearGradient(-W, 0, W, 0); sg.addColorStop(0, 'rgba(0,0,0,.22)'); sg.addColorStop(.45, 'rgba(0,0,0,0)'); sg.addColorStop(.6, 'rgba(255,255,255,.10)'); sg.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = sg; g.fill();
+    if (rim) { g.strokeStyle = rim; g.lineWidth = 1.4; g.stroke(); }
+  }
+
+  // ROSE — layered spiral of cupped petals, seen from above
+  function rose(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2);
+    g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 3;
+    const rings = [[7, 104, 70, 0], [6, 86, 64, .4], [6, 68, 54, .9], [5, 52, 44, .3], [5, 38, 34, 1.1], [4, 26, 24, .6]];
+    rings.forEach(([n, L, W, off], k) => {
+      for (let i = 0; i < n; i++) { g.save(); g.rotate(off + i / n * Math.PI * 2 + k * .35); g.translate(0, -L * .08);
+        petalPath(g, L, W); const t = k / (rings.length - 1);
+        shadePetal(g, L, W, c[0], mix(c[1], c[0], t * .6), mix(c[2], c[1], t * .5), `rgba(255,255,255,${.22 - t * .12})`);
+        // highlight along the curled rim (kept inside the petal)
+        g.shadowBlur = 0; g.clip(); g.globalAlpha = .35; g.strokeStyle = c[3]; g.lineWidth = 3; g.beginPath(); g.arc(0, -L * .78, W * .5, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.globalAlpha = 1;
+        g.restore(); }
+    });
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    // tight bud in the centre
+    for (let i = 0; i < 14; i++) { g.save(); g.rotate(i * 2.4); g.beginPath(); g.ellipse(0, -4 - i * .5, 13 - i * .7, 7, 0, 0, Math.PI * 2);
+      g.fillStyle = mix(c[0], '#000000', .25 + i * .02); g.fill(); g.strokeStyle = mix(c[1], '#ffffff', .2); g.globalAlpha = .45; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1; g.restore(); }
+    return cv; }
+
+  // SAKURA — five notched petals, pink veins, stamens
+  function sakura(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2);
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+    for (let i = 0; i < 5; i++) { g.save(); g.rotate(i / 5 * Math.PI * 2); petalPath(g, 104, 64, 14); shadePetal(g, 104, 64, c[0], c[1], c[2], 'rgba(255,255,255,.35)');
+      g.shadowBlur = 0; g.globalAlpha = .28; g.strokeStyle = c[0]; g.lineWidth = 1;
+      for (let v = -2; v <= 2; v++) { g.beginPath(); g.moveTo(0, -8); g.quadraticCurveTo(v * 10, -50, v * 16, -88); g.stroke(); }
+      g.globalAlpha = 1; g.restore(); }
+    g.shadowBlur = 0; const cg = g.createRadialGradient(0, 0, 0, 0, 0, 30); cg.addColorStop(0, c[0]); cg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.fill();
+    for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 + Math.random() * .2, r = 20 + Math.random() * 14;
+      g.strokeStyle = 'rgba(255,240,245,.9)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.stroke();
+      g.fillStyle = '#ffd36b'; g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, 2.6, 0, 7); g.fill(); }
+    return cv; }
+
+  // DAISY / CHAMOMILE — many slim white petals and a textured golden disc
+  function daisy(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2);
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+    const n = 26; for (let layer = 0; layer < 2; layer++) for (let i = 0; i < n; i++) { g.save(); g.rotate((i + layer * .5) / n * Math.PI * 2); g.translate(0, -16);
+      petalPath(g, 96 - layer * 8, 15); shadePetal(g, 96, 15, c[0], c[1], c[2], 'rgba(255,255,255,.4)'); g.restore(); }
+    g.shadowBlur = 0; const dg = g.createRadialGradient(-6, -6, 2, 0, 0, 30); dg.addColorStop(0, '#fff2a8'); dg.addColorStop(.5, '#ffc22e'); dg.addColorStop(1, '#c8780e');
+    g.fillStyle = dg; g.beginPath(); g.arc(0, 0, 28, 0, 7); g.fill();
+    for (let i = 0; i < 140; i++) { const a = i * 2.39996, r = Math.sqrt(i / 140) * 26; g.fillStyle = i % 3 ? 'rgba(150,80,0,.45)' : 'rgba(255,240,170,.8)'; g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, 1.6, 0, 7); g.fill(); }
+    return cv; }
+
+  // PEONY — fluffy, ruffled, many irregular petals
+  function peony(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2);
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 9; g.shadowOffsetY = 3;
+    for (let k = 0; k < 5; k++) { const n = 9 - k, L = 108 - k * 19, W = 58 - k * 7;
+      for (let i = 0; i < n; i++) { g.save(); g.rotate(i / n * 6.283 + k * .5 + Math.random() * .2); g.scale(1 + Math.random() * .15, 1);
+        petalPath(g, L, W, 6); const t = k / 4; shadePetal(g, L, W, mix(c[0], c[1], t), mix(c[1], c[2], t), mix(c[2], '#ffffff', t * .4), 'rgba(255,255,255,.3)'); g.restore(); } }
+    g.shadowBlur = 0; for (let i = 0; i < 30; i++) { const a = Math.random() * 6.283, r = Math.random() * 14; g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, 2.2, 0, 7); g.fill(); }
+    return cv; }
+
+  // CORNFLOWER — electric-blue fringed florets, adds a cold colour accent
+  function cornflower(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2);
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+    for (let i = 0; i < 11; i++) { g.save(); g.rotate(i / 11 * 6.283);
+      g.beginPath(); g.moveTo(-6, -18); g.lineTo(-16, -84); for (let t = 0; t <= 4; t++) g.lineTo(-16 + t * 8, t % 2 ? -100 : -88); g.lineTo(6, -18); g.closePath();
+      const gr = g.createLinearGradient(0, -18, 0, -100); gr.addColorStop(0, c[0]); gr.addColorStop(.6, c[1]); gr.addColorStop(1, c[2]); g.fillStyle = gr; g.fill(); g.restore(); }
+    g.shadowBlur = 0; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.283, r = Math.random() * 18; g.fillStyle = i % 2 ? '#2a1e6e' : '#a58cff'; g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, 2.6, 0, 7); g.fill(); }
+    return cv; }
+
+  function leafSprite(c) { const [cv, g] = mk(S); g.translate(S / 2, S / 2 + 60);
+    g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 8;
+    g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(46, -40, 40, -120, 0, -170); g.bezierCurveTo(-40, -120, -46, -40, 0, 0);
+    const gr = g.createLinearGradient(-40, 0, 40, -150); gr.addColorStop(0, c[0]); gr.addColorStop(.5, c[1]); gr.addColorStop(1, c[2]); g.fillStyle = gr; g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(220,255,200,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(4, -80, 0, -165); g.stroke();
+    g.lineWidth = 1; for (let i = 1; i < 7; i++) { const y = -i * 22; g.beginPath(); g.moveTo(1, y); g.quadraticCurveTo(18, y - 10, 30 - i * 3, y - 24); g.moveTo(-1, y); g.quadraticCurveTo(-18, y - 10, -30 + i * 3, y - 24); g.stroke(); }
+    return cv; }
+
+  function petalSprite(c) { const [cv, g] = mk(96); g.translate(48, 70); petalPath(g, 60, 34, 7); shadePetal(g, 60, 34, c[0], c[1], c[2], 'rgba(255,255,255,.4)'); return cv; }
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  function mix(a, b, t) { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+
+  // [deep centre, body, edge, rim highlight]
+  const ROSES = [['#5c0612', '#c8102e', '#ff4d6d', '#ffb3c1'], ['#7a1747', '#e83e8c', '#ff9ccd', '#ffe0f0'], ['#8a3b1b', '#ff8a4c', '#ffd2a8', '#fff1e0'],
+                 ['#8f7d86', '#f3e9ec', '#ffffff', '#ffffff'], ['#4a1361', '#a24bd6', '#e3b5ff', '#f6e6ff'], ['#8a5a00', '#ffc533', '#fff0a8', '#fffbe0']];
+  const KINDS = [
+    ...ROSES.map(c => ({ img: rose(c), w: c === ROSES[0] || c === ROSES[1] ? 4 : 2, petal: c })),
+    { img: sakura(['#ff5c93', '#ffc2d8', '#fff4f8']), w: 4, petal: ['#ff8fb4', '#ffd3e3', '#fff7fa'] },
+    { img: sakura(['#e0458a', '#ffa8cd', '#ffe6f1']), w: 2, petal: ['#ff6fa8', '#ffc1db', '#fff1f7'] },
+    { img: daisy(['#c9ccd8', '#f7f8ff', '#ffffff']), w: 4, petal: ['#e8ebf6', '#ffffff', '#ffffff'] },
+    { img: peony(['#d14d7d', '#ff9bbd', '#ffe1ec']), w: 2, petal: ['#ff86ad', '#ffc4d8', '#fff0f5'] },
+    { img: peony(['#e88f5a', '#ffc39b', '#fff1e6']), w: 1, petal: ['#ffad7a', '#ffd9bd', '#fff6ef'] },
+    { img: cornflower(['#1f3fbf', '#3f7dff', '#9cc8ff']), w: 3, petal: ['#3f7dff', '#8fb8ff', '#d6e6ff'] },
+  ];
+  const BAG = KINDS.flatMap((k, i) => Array(k.w).fill(i));
+  const LEAVES = [leafSprite(['#0b3b1c', '#1f7a3a', '#5cc46e']), leafSprite(['#0e3326', '#2b6b4f', '#7fd19a']), leafSprite(['#1d3a10', '#4f8a2a', '#a6d86a'])];
+  const PETALS = KINDS.map(k => petalSprite(k.petal));
+
+  // mipmaps: each sprite also gets 128 / 64 / 32 px copies; drawing the smallest one that stays sharp is much faster
+  function mips(img) { const out = [img]; let src = img; while (src.width > 32) { const [c, g] = mk(src.width / 2); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); out.push(c); src = c; } img.mips = out; return img; }
+  KINDS.forEach(k => mips(k.img)); LEAVES.forEach(mips); PETALS.forEach(mips);
+  // draw a sprite: position, size, rotation, squash (perspective tilt), alpha
+  function put(g, img, x, y, size, rot, sy, alpha, sxk = 1) {
+    if (img.mips) { const px = size * DPR; let m = img.mips[0]; for (const c of img.mips) if (c.width >= px) m = c; img = m; }
+    const s = size / img.width; g.globalAlpha = alpha;
+    const c = Math.cos(rot), n = Math.sin(rot);
+    g.setTransform(DPR * c * s * sxk, DPR * n * s * sxk, -DPR * n * s * sy, DPR * c * s * sy, x * DPR, y * DPR);
+    g.drawImage(img, -img.width / 2, -img.height / 2);
+  }
+
+  /* =====================================================================
+     SKY — Milky Way, coloured stars with glints, crescent moon,
+     a meteor shower, fireballs and a two-tailed comet
+     ===================================================================== */
+  const sky = $('#sky'), sg = sky.getContext('2d');
+  let SW = 0, SH = 0, bg = null, bright = [], meteors = [], comet = null, nextComet = 0, nextMeteor = 0, nextFire = 0, flash = 0, petals = [];
+  const STARCOL = ['155,176,255', '170,191,255', '202,215,255', '248,247,255', '255,244,234', '255,210,161', '255,204,111'];
+  const GLOW = {}; function glow(c) { if (GLOW[c]) return GLOW[c]; const [cv, g] = mk(64), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(.08, `rgba(${c},.9)`); gr.addColorStop(.22, `rgba(${c},.3)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return GLOW[c] = cv; }
+  function gauss() { return (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2; }
+  function sizeSky() {
+    SW = innerWidth; SH = innerHeight; sky.width = Math.round(SW * DPR); sky.height = Math.round(SH * DPR);
+    // static deep layer is painted once into its own canvas
+    bg = document.createElement('canvas'); bg.width = sky.width; bg.height = sky.height; const g = bg.getContext('2d'); g.scale(DPR, DPR);
+    const base = g.createLinearGradient(0, 0, 0, SH); base.addColorStop(0, '#02030a'); base.addColorStop(.5, '#060920'); base.addColorStop(.85, '#120c2c'); base.addColorStop(1, '#1d1234');
+    g.fillStyle = base; g.fillRect(0, 0, SW, SH);
+    // Milky Way: a tilted band of glow, dust and thousands of faint stars
+    const ax = SW * -.05, ay = SH * .95, bx = SW * 1.05, by = SH * -.1, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, nx = -uy, ny = ux, band = Math.min(SW, SH) * .2;
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) { const t = Math.random(), o = gauss() * band * .8, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o, r = band * (.5 + Math.random() * 1.2);
+      const col = ['120,90,220', '70,120,230', '230,120,190', '255,190,140', '150,170,255'][i % 5];
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${.05 + Math.random() * .05})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    const dense = Math.round(SW * SH / 120);
+    for (let i = 0; i < dense; i++) { const t = Math.random(), o = gauss() * band * .9, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o;
+      g.fillStyle = `rgba(${STARCOL[(Math.random() * 7) | 0]},${.15 + Math.random() * .5})`; g.fillRect(x, y, Math.random() < .9 ? .6 : 1.1, Math.random() < .9 ? .6 : 1.1); }
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 26; i++) { const t = Math.random(), o = gauss() * band * .25, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o, r = band * (.2 + Math.random() * .4);
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(4,3,12,.35)'); gr.addColorStop(1, 'rgba(4,3,12,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }   // dark dust lane
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < Math.round(SW * SH / 700); i++) { g.fillStyle = `rgba(${STARCOL[(Math.random() * 7) | 0]},${.2 + Math.random() * .6})`; const r = Math.random() < .85 ? .5 : .9; g.beginPath(); g.arc(Math.random() * SW, Math.random() * SH, r, 0, 7); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
+    // bright twinkling stars, some with diffraction glints
+    bright = Array.from({ length: Math.round(clamp(SW * SH / 6000, 90, 320)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH * 1.3, r: Math.pow(Math.random(), 3) * 2.2 + .6, c: STARCOL[(Math.random() * 7) | 0], tw: rnd(.6, 2.6), ph: rnd(0, 6.28), sp: Math.random() < .12, z: rnd(.02, .12) }));
+    const n = SW < 700 ? 18 : 36;
+    petals = Array.from({ length: n }, () => newPetal(true));
+  }
+  function newPetal(anywhere) { return { x: rnd(-60, SW + 60), y: anywhere ? rnd(-SH, SH) : rnd(-120, -30), k: (Math.random() * PETALS.length) | 0, s: rnd(10, 22) * (SW < 700 ? .8 : 1),
+    vx: rnd(14, 40), vy: rnd(28, 60), rot: rnd(0, 6.28), vr: rnd(-1.5, 1.5), fl: rnd(1.5, 3.5), ph: rnd(0, 6.28) }; }
+  function moon(g, ts) {
+    const x = SW * .84, y = SH * .17, r = Math.min(SW, SH) * .045;
+    const halo = g.createRadialGradient(x, y, r * .8, x, y, r * 7); halo.addColorStop(0, 'rgba(255,236,200,.22)'); halo.addColorStop(.3, 'rgba(200,190,255,.07)'); halo.addColorStop(1, 'rgba(160,150,255,0)');
+    g.fillStyle = halo; g.fillRect(x - r * 7, y - r * 7, r * 14, r * 14);
+    g.fillStyle = 'rgba(190,200,240,.07)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();   // earthshine on the dark side
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.beginPath(); g.arc(x, y, r, 0, 7); g.arc(x + r * .55, y - r * .25, r * 1.02, 0, 7); g.clip('evenodd');   // lit crescent only
+    const body = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); body.addColorStop(0, '#fffaf0'); body.addColorStop(.7, '#f1e6cf'); body.addColorStop(1, '#cdbf9f'); g.fillStyle = body; g.fillRect(x - r, y - r, r * 2, r * 2);
+    g.fillStyle = 'rgba(150,135,110,.25)'; [[-.3, -.2, .22], [.25, .2, .16], [-.1, .4, .12], [.35, -.35, .1]].forEach(([a, b, c]) => { g.beginPath(); g.arc(x + a * r, y + b * r, c * r, 0, 7); g.fill(); });
     g.restore();
   }
-  const sprites = PAL.map(c => { const cv = document.createElement('canvas'); cv.width = cv.height = SPR; const g = cv.getContext('2d');
-    g.translate(SPR / 2, SPR / 2 + 6); g.shadowColor = c[1]; g.shadowBlur = 14; wing(g, 1, c); wing(g, -1, c); g.shadowBlur = 0;
-    g.fillStyle = '#1c1a26'; g.beginPath(); g.ellipse(0, 2, 2.6, 17, 0, 0, 6.283); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-1, -14); g.quadraticCurveTo(-6, -26, -12, -30); g.moveTo(1, -14); g.quadraticCurveTo(6, -26, 12, -30); g.stroke();
-    return cv; });
-  // one butterfly drawn with its wings folded by `open` (0..1) — the classic flap seen from above
-  function drawBF(g, b, x, y, size, open, rot, alpha) {
-    const sx = .12 + .88 * open, s = size / SPR * 1.6;
-    g.globalAlpha = alpha; g.setTransform(DPR * Math.cos(rot) * s * sx, DPR * Math.sin(rot) * s * sx, -DPR * Math.sin(rot) * s, DPR * Math.cos(rot) * s, x * DPR, y * DPR);
-    g.drawImage(sprites[b.c], -SPR / 2, -SPR / 2);
+  function spawnMeteor(fire) {   // radiant: upper right; meteors fan out from it
+    const rx = SW * rnd(.6, 1.05), ry = -SH * .1, a = Math.PI * rnd(.62, .86), sp = fire ? rnd(700, 900) : rnd(900, 1500);
+    const sx = rx + Math.cos(a) * rnd(0, SW * .4), sy = ry + Math.sin(a) * rnd(0, SH * .35);
+    meteors.push({ x: sx, y: sy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: fire ? rnd(1.1, 1.5) : rnd(.35, .9), w: fire ? 3.4 : rnd(.9, 2), len: fire ? .22 : rnd(.08, .16),
+      col: fire ? '255,210,140' : ['220,235,255', '200,255,230', '255,255,255', '255,225,200'][(Math.random() * 4) | 0], fire, sparks: [] });
+    if (fire) flash = 1;
   }
-
-  /* ================= sky: stars, shooting stars, comet ================= */
-  const sky = $('#sky'), sg = sky.getContext('2d');
-  let SW = 0, SH = 0, stars = [], comet = null, meteors = [], nextComet = 0, nextMeteor = 0, roam = [];
-  function sizeSky() { SW = innerWidth; SH = innerHeight; sky.width = SW * DPR; sky.height = SH * DPR;
-    const n = Math.round(clamp(SW * SH / 2600, 220, 700));
-    stars = Array.from({ length: n }, () => { const l = Math.random(); return { x: Math.random() * SW, y: Math.random() * SH * 1.6, r: l < .7 ? rnd(.3, .8) : l < .95 ? rnd(.8, 1.3) : rnd(1.3, 2), l, tw: rnd(.5, 2.2), ph: rnd(0, 6.28), hue: Math.random() < .18 ? (Math.random() < .5 ? '190,215,255' : '255,226,190') : '255,255,255' }; });
-    roam = Array.from({ length: SW < 700 ? 5 : 9 }, () => ({ x: rnd(0, SW), y: rnd(0, SH), a: rnd(0, 6.28), v: rnd(18, 34), c: WEIGHT[(Math.random() * WEIGHT.length) | 0], ph: rnd(0, 6.28), sz: rnd(10, 18) })); }
-  function launchComet(now) { const fromLeft = Math.random() < .5, y0 = rnd(.05, .32) * SH;
-    comet = { t0: now, dur: rnd(2600, 3600), x0: fromLeft ? -120 : SW + 120, y0, x1: fromLeft ? SW * rnd(.75, 1.1) : SW * rnd(-.1, .25), y1: y0 + rnd(.18, .34) * SH, trail: [] }; }
   function drawSky(now, dt) {
-    sg.setTransform(DPR, 0, 0, DPR, 0, 0); sg.clearRect(0, 0, SW, SH);
-    const g1 = sg.createLinearGradient(0, 0, 0, SH); g1.addColorStop(0, '#050713'); g1.addColorStop(.55, '#070a1a'); g1.addColorStop(1, '#0b0a1c'); sg.fillStyle = g1; sg.fillRect(0, 0, SW, SH);
-    const neb = (x, y, r, c, a) => { const g = sg.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); sg.fillStyle = g; sg.fillRect(x - r, y - r, r * 2, r * 2); };
-    const ts = now / 1000; neb(SW * .78, SH * .22, SW * .45, '90,70,190', .16 + .03 * Math.sin(ts * .2)); neb(SW * .18, SH * .7, SW * .4, '40,110,190', .12); neb(SW * .5, SH * 1.05, SW * .6, '130,70,160', .1);
-    const sc = scrollY;
-    for (const s of stars) { const y = ((s.y - sc * (.04 + s.l * .1)) % (SH * 1.6) + SH * 1.6) % (SH * 1.6); if (y > SH + 4) continue;
-      const a = reduce ? .7 : .35 + .65 * (.5 + .5 * Math.sin(ts * s.tw + s.ph));
-      sg.fillStyle = `rgba(${s.hue},${a * (.45 + s.l * .55)})`; sg.beginPath(); sg.arc(s.x, y, s.r, 0, 6.283); sg.fill();
-      if (s.r > 1.5) { sg.fillStyle = `rgba(${s.hue},${a * .12})`; sg.beginPath(); sg.arc(s.x, y, s.r * 4, 0, 6.283); sg.fill(); } }
-    if (reduce) return;
-    // shooting stars
-    if (now > nextMeteor) { meteors.push({ x: rnd(.1, .95) * SW, y: rnd(0, .45) * SH, vx: -rnd(500, 800), vy: rnd(220, 380), life: 0, max: rnd(.5, .9) }); nextMeteor = now + rnd(2600, 6000); }
-    meteors = meteors.filter(m => { m.life += dt; if (m.life > m.max) return false; m.x += m.vx * dt; m.y += m.vy * dt; const k = 1 - m.life / m.max;
-      const g = sg.createLinearGradient(m.x, m.y, m.x - m.vx * .12, m.y - m.vy * .12); g.addColorStop(0, `rgba(255,255,255,${.9 * k})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-      sg.strokeStyle = g; sg.lineWidth = 1.4; sg.beginPath(); sg.moveTo(m.x, m.y); sg.lineTo(m.x - m.vx * .12, m.y - m.vy * .12); sg.stroke(); return true; });
-    // the comet: glowing head, a long soft tail and sparks shed along the way
-    if (!comet && now > nextComet) launchComet(now);
-    if (comet) {
-      const k = clamp((now - comet.t0) / comet.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      const x = comet.x0 + (comet.x1 - comet.x0) * e, y = comet.y0 + (comet.y1 - comet.y0) * e, fade = Math.sin(Math.PI * k);
-      if (k < 1) { comet.trail.push({ x, y, life: 0 }); if (Math.random() < .7) comet.trail.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), life: 0, spark: 1, vx: rnd(-20, 20), vy: rnd(-10, 25) }); }
-      sg.globalCompositeOperation = 'lighter';
-      comet.trail = comet.trail.filter(p => { p.life += dt; const max = p.spark ? 1.1 : 1.6; if (p.life > max) return false; const q = 1 - p.life / max;
-        if (p.spark) { p.x += p.vx * dt; p.y += p.vy * dt; sg.fillStyle = `rgba(200,225,255,${q * .7})`; sg.fillRect(p.x, p.y, 1.3, 1.3); }
-        else { const r = 2 + 16 * q, g = sg.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, `rgba(170,205,255,${.11 * q})`); g.addColorStop(1, 'rgba(120,150,255,0)'); sg.fillStyle = g; sg.fillRect(p.x - r, p.y - r, r * 2, r * 2); }
-        return true; });
-      if (k < 1) { const hg = sg.createRadialGradient(x, y, 0, x, y, 34); hg.addColorStop(0, `rgba(255,255,255,${fade})`); hg.addColorStop(.15, `rgba(205,228,255,${.8 * fade})`); hg.addColorStop(1, 'rgba(120,160,255,0)');
-        sg.fillStyle = hg; sg.fillRect(x - 34, y - 34, 68, 68); }
-      sg.globalCompositeOperation = 'source-over';
-      if (k >= 1 && !comet.trail.length) { comet = null; nextComet = now + rnd(7000, 13000); }
+    const g = sg, ts = now / 1000, sc = scrollY;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.drawImage(bg, 0, 0);
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (flash > 0) { g.fillStyle = `rgba(255,220,170,${flash * .08})`; g.fillRect(0, 0, SW, SH); flash = Math.max(0, flash - dt * 2.5); }
+    moon(g, ts);
+    g.globalCompositeOperation = 'lighter';
+    for (const s of bright) {
+      const y = ((s.y - sc * s.z) % (SH * 1.3) + SH * 1.3) % (SH * 1.3); if (y > SH + 10) continue;
+      const tw = reduce ? .8 : .45 + .55 * Math.pow(.5 + .5 * Math.sin(ts * s.tw + s.ph), 2);
+      const r = s.r * (.8 + tw * .4); g.globalAlpha = .95 * tw; g.drawImage(glow(s.c), s.x - r * 5, y - r * 5, r * 10, r * 10); g.globalAlpha = 1;
+      if (s.sp) { const L = r * 9 * tw; g.strokeStyle = `rgba(${s.c},${.5 * tw})`; g.lineWidth = .8;
+        g.beginPath(); g.moveTo(s.x - L, y); g.lineTo(s.x + L, y); g.moveTo(s.x, y - L); g.lineTo(s.x, y + L); g.stroke(); }
     }
-    // a few butterflies roam the sky once the meadow is behind us
-    const show = clamp((scrollY - innerHeight * .9) / (innerHeight * .6));
-    if (show > 0) for (const b of roam) { b.a += Math.sin(ts * .7 + b.ph) * .9 * dt; b.x += Math.cos(b.a) * b.v * dt; b.y += Math.sin(b.a) * b.v * dt * .6 - 4 * dt;
-      if (b.x < -40) b.x = SW + 40; if (b.x > SW + 40) b.x = -40; if (b.y < -40) b.y = SH + 40; if (b.y > SH + 40) b.y = -40;
-      drawBF(sg, b, b.x, b.y, b.sz, Math.abs(Math.cos(ts * 9 + b.ph)), b.a + Math.PI / 2, .28 * show); }
-    sg.globalAlpha = 1;
+    if (!reduce) {
+      // meteor shower
+      if (now > nextMeteor) { spawnMeteor(false); if (Math.random() < .3) spawnMeteor(false); nextMeteor = now + rnd(350, 1500); }
+      if (now > nextFire) { spawnMeteor(true); nextFire = now + rnd(9000, 16000); }
+      meteors = meteors.filter(m => { m.life += dt; if (m.life > m.max + .6) return false; const k = m.life / m.max, alive = k < 1;
+        if (alive) { m.x += m.vx * dt; m.y += m.vy * dt; if (m.fire || Math.random() < .3) m.sparks.push({ x: m.x, y: m.y, vx: rnd(-30, 30), vy: rnd(-10, 40), l: 0 }); }
+        const a = alive ? Math.sin(Math.PI * Math.min(1, k * 1.1)) : 0, tx = m.x - m.vx * m.len, ty = m.y - m.vy * m.len;
+        if (a > 0) {
+          const tg = g.createLinearGradient(m.x, m.y, tx, ty); tg.addColorStop(0, `rgba(${m.col},${a})`); tg.addColorStop(.3, `rgba(${m.col},${a * .35})`); tg.addColorStop(1, `rgba(${m.col},0)`);
+          g.strokeStyle = tg; g.lineWidth = m.w; g.lineCap = 'round'; g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(tx, ty); g.stroke();
+          const hr = m.w * (m.fire ? 9 : 5), hg = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, hr); hg.addColorStop(0, `rgba(255,255,255,${a})`); hg.addColorStop(.3, `rgba(${m.col},${a * .5})`); hg.addColorStop(1, `rgba(${m.col},0)`);
+          g.fillStyle = hg; g.fillRect(m.x - hr, m.y - hr, hr * 2, hr * 2);
+        }
+        m.sparks = m.sparks.filter(p => { p.l += dt; if (p.l > .7) return false; p.x += p.vx * dt; p.y += p.vy * dt; g.fillStyle = `rgba(${m.col},${(1 - p.l / .7) * .8})`; g.fillRect(p.x, p.y, 1.4, 1.4); return true; });
+        return true; });
+      // comet with a blue ion tail and a curved golden dust tail
+      if (!comet && now > nextComet) { const L = Math.random() < .5; comet = { t0: now, dur: rnd(5200, 7000), x0: L ? -80 : SW + 80, y0: rnd(.08, .3) * SH, dir: L ? 1 : -1 }; }
+      if (comet) { const k = (now - comet.t0) / comet.dur;
+        if (k >= 1) { comet = null; nextComet = now + rnd(11000, 17000); }
+        else { const x = comet.x0 + comet.dir * k * (SW + 160), y = comet.y0 + Math.sin(k * Math.PI) * SH * .06 + k * SH * .08, f = Math.min(1, Math.sin(Math.PI * k) * 1.6);
+          const back = -comet.dir, ionL = 260, dust = 210;
+          const ig = g.createLinearGradient(x, y, x + back * ionL, y - 18); ig.addColorStop(0, `rgba(140,200,255,${.55 * f})`); ig.addColorStop(1, 'rgba(120,170,255,0)');
+          g.strokeStyle = ig; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + back * ionL, y - 18); g.stroke();
+          for (let i = 0; i < 26; i++) { const t = i / 26, px = x + back * dust * t, py = y + 30 * t * t, rr = 4 + t * 26;
+            const dg = g.createRadialGradient(px, py, 0, px, py, rr); dg.addColorStop(0, `rgba(255,214,160,${.09 * f * (1 - t)})`); dg.addColorStop(1, 'rgba(255,190,130,0)'); g.fillStyle = dg; g.fillRect(px - rr, py - rr, rr * 2, rr * 2); }
+          const hg = g.createRadialGradient(x, y, 0, x, y, 40); hg.addColorStop(0, `rgba(255,255,255,${f})`); hg.addColorStop(.12, `rgba(200,235,255,${.85 * f})`); hg.addColorStop(.4, `rgba(120,190,255,${.25 * f})`); hg.addColorStop(1, 'rgba(100,150,255,0)');
+          g.fillStyle = hg; g.fillRect(x - 40, y - 40, 80, 80); }
+      }
+    }
+    g.globalCompositeOperation = 'source-over';
+    // petals drift down across the whole page
+    if (!reduce) for (const p of petals) {
+      p.x += (p.vx + Math.sin(ts * .8 + p.ph) * 30) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.y > SH + 40 || p.x > SW + 80) Object.assign(p, newPetal(false), { x: rnd(-80, SW * .8) });
+      put(g, PETALS[p.k], p.x, p.y, p.s * 2.2, p.rot, 1, .85, Math.cos(ts * p.fl + p.ph));
+    }
+    g.globalAlpha = 1;
   }
 
-  /* ================= meadow of butterflies ================= */
+  /* =====================================================================
+     MEADOW — a perspective field of flowers and leaves, fireflies
+     above it; the cursor parts the flowers and scroll lifts them
+     ===================================================================== */
   const hero = $('#hero'), fc = $('#field'), fg = fc.getContext('2d');
-  let FW = 0, FH = 0, bugs = [], mx = -1e4, my = -1e4, heroProg = 0;
-  function sizeField() { FW = fc.clientWidth; FH = fc.clientHeight; fc.width = FW * DPR; fc.height = FH * DPR;
-    const n = Math.round(clamp(FW * FH / 5200, 90, 300));
-    bugs = Array.from({ length: n }, () => { const d = Math.pow(Math.random(), .75);   // depth: 0 = horizon, 1 = right at the viewer
-      return { u: rnd(-1.25, 1.25), d, c: WEIGHT[(Math.random() * WEIGHT.length) | 0], ph: rnd(0, 6.28), rest: rnd(.6, 2.2), rot: rnd(-.6, .6),
-        ox: 0, oy: 0, vx: 0, vy: 0, fly: 0, home: 0, t0: rnd(0, .8), drift: rnd(-1, 1), spin: rnd(-1, 1) }; }).sort((a, b) => a.d - b.d); }
-  function project(b) { const hz = FH * (FW < 700 ? .5 : .44), y = hz + (FH - hz + 40) * Math.pow(b.d, 1.35), spread = FW * (.38 + .72 * b.d);
-    return [FW / 2 + b.u * spread, y, 7 + 46 * Math.pow(b.d, 1.7)]; }
-  let lastF = 0;
+  let FW = 0, FH = 0, items = [], flies = [], burst = [], mx = -1e4, my = -1e4, pmx = -1e4, pmy = -1e4, heroProg = 0, lastF = 0;
+  function sizeField() { FW = fc.clientWidth; FH = fc.clientHeight; fc.width = Math.round(FW * DPR); fc.height = Math.round(FH * DPR);
+    const n = Math.round(clamp(FW * FH / 1900, 240, 720));
+    items = [];
+    for (let i = 0; i < n; i++) { const d = Math.pow(Math.random(), .7); items.push({ leaf: false, k: BAG[(Math.random() * BAG.length) | 0], u: rnd(-1.3, 1.3), d, rot: rnd(0, 6.28), ph: rnd(0, 6.28), ox: 0, oy: 0, vx: 0, vy: 0, spin: 0, t0: rnd(0, 1), drift: rnd(-1, 1), sz: rnd(.8, 1.25) }); }
+    for (let i = 0; i < n * .55; i++) { const d = Math.pow(Math.random(), .7); items.push({ leaf: true, k: (Math.random() * 3) | 0, u: rnd(-1.3, 1.3), d: d - .004, rot: rnd(-1.2, 1.2) + (Math.random() < .5 ? 0 : Math.PI), ph: rnd(0, 6.28), ox: 0, oy: 0, vx: 0, vy: 0, spin: 0, t0: rnd(0, 1), drift: rnd(-1, 1), sz: rnd(.8, 1.3) }); }
+    items.sort((a, b) => a.d - b.d);
+    flies = Array.from({ length: FW < 700 ? 26 : 55 }, () => ({ x: rnd(0, FW), y: rnd(FH * .4, FH), a: rnd(0, 6.28), v: rnd(10, 30), ph: rnd(0, 6.28), h: Math.random() < .7 ? '255,230,140' : '170,255,200' }));
+  }
+  const HZ = () => FH * (FW < 700 ? .52 : .47);
+  function project(b) { const hz = HZ(), y = hz + (FH - hz + 60) * Math.pow(b.d, 1.3), spread = FW * (.36 + .78 * b.d);
+    return [FW / 2 + b.u * spread, y, (9 + 84 * Math.pow(b.d, 1.6)) * b.sz]; }
   function drawField(now) {
-    const dt = Math.min(.05, (now - lastF) / 1000 || .016); lastF = now; const ts = now / 1000;
-    fg.setTransform(DPR, 0, 0, DPR, 0, 0); fg.clearRect(0, 0, FW, FH);
-    const hz = FH * (FW < 700 ? .5 : .44);
-    const mist = fg.createLinearGradient(0, hz - 60, 0, FH); mist.addColorStop(0, 'rgba(120,140,255,0)'); mist.addColorStop(.25, 'rgba(110,120,220,.07)'); mist.addColorStop(1, 'rgba(40,30,90,.25)');
-    fg.fillStyle = mist; fg.fillRect(0, hz - 60, FW, FH - hz + 60);
-    const p = heroProg;
-    for (const b of bugs) {
+    const dt = Math.min(.05, (now - lastF) / 1000 || .016); lastF = now; const ts = now / 1000, g = fg, hz = HZ();
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, FW, FH); g.globalAlpha = 1;
+    // ground glow under the meadow
+    const gl = g.createLinearGradient(0, hz - 80, 0, FH); gl.addColorStop(0, 'rgba(60,40,120,0)'); gl.addColorStop(.12, 'rgba(70,50,140,.12)'); gl.addColorStop(.6, 'rgba(25,40,40,.55)'); gl.addColorStop(1, 'rgba(8,16,14,.85)');
+    g.fillStyle = gl; g.fillRect(0, hz - 80, FW, FH - hz + 80);
+    const p = heroProg, vmx = (mx - pmx) / Math.max(dt, .001), vmy = (my - pmy) / Math.max(dt, .001); pmx = mx; pmy = my;
+    for (const b of items) {
       let [x, y, sz] = project(b);
-      // the breeze: the meadow sways a little
-      x += Math.sin(ts * .8 + b.u * 3 + b.d * 4) * sz * .06; y += Math.sin(ts * 1.1 + b.u * 5) * sz * .05;
-      // cursor: butterflies close to it take off
+      const sway = Math.sin(ts * 1.1 + b.u * 3 + b.d * 5) * (b.leaf ? .08 : .05);
+      x += Math.sin(ts * .9 + b.u * 4 + b.d * 3) * sz * .05;
       if (!reduce) {
-        const dx = x + b.ox - mx, dy = y + b.oy - my, r = Math.hypot(dx, dy), R = 70 + sz * 2.2;
-        if (r < R && b.fly < .5) { b.fly = 1; b.home = ts + rnd(1.6, 3.4); const a = Math.atan2(dy, dx); b.vx = Math.cos(a) * rnd(140, 260) + rnd(-40, 40); b.vy = Math.sin(a) * rnd(80, 160) - rnd(160, 300); }
-        if (b.fly > 0) {
-          b.vx += (Math.sin(ts * 3 + b.ph) * 260) * dt; b.vy += (Math.cos(ts * 2.3 + b.ph) * 200) * dt;
-          if (ts > b.home) { b.vx += -b.ox * 3.2 * dt * 10; b.vy += -b.oy * 3.2 * dt * 10; }
-          b.vx *= Math.pow(.18, dt); b.vy *= Math.pow(.18, dt); b.ox += b.vx * dt; b.oy += b.vy * dt;
-          if (ts > b.home && Math.hypot(b.ox, b.oy) < 3 && Math.hypot(b.vx, b.vy) < 30) { b.fly = 0; b.ox = b.oy = b.vx = b.vy = 0; }
-        }
+        // the cursor parts the meadow like a hand brushing through grass
+        const dx = x + b.ox - mx, dy = (y + b.oy - my) * 1.4, r = Math.hypot(dx, dy), R = 90 + sz * 1.4;
+        if (r < R) { const f = (1 - r / R) * 900 * dt, a = Math.atan2(dy, dx); b.vx += Math.cos(a) * f + clamp(vmx, -2000, 2000) * .002 * (1 - r / R); b.vy += Math.sin(a) * f * .6; b.spin += (dx > 0 ? 1 : -1) * f * .01;
+          if (!b.leaf && Math.random() < .02 * (1 - r / R) && burst.length < 160) burst.push({ x, y, vx: rnd(-80, 80) + vmx * .05, vy: rnd(-160, -60), k: b.k, s: sz * .45, rot: rnd(0, 6.28), vr: rnd(-6, 6), l: 0 }); }
+        b.vx += -b.ox * 22 * dt; b.vy += -b.oy * 22 * dt; b.vx *= Math.pow(.02, dt); b.vy *= Math.pow(.02, dt); b.spin *= Math.pow(.05, dt);
+        b.ox += b.vx * dt; b.oy += b.vy * dt;
       }
-      // scroll: the whole swarm lifts off and flies towards the viewer
-      const L = reduce ? 0 : clamp((p - b.t0 * .5) / .45), le = L * L * (3 - 2 * L);
-      const lx = le * (b.drift * FW * .35 + (x - FW / 2) * .6), ly = -le * (FH * (.9 + b.d * .7)), ls = 1 + le * 2.2;
-      const flying = b.fly > 0 || L > 0;
-      const open = reduce ? .9 : flying ? Math.abs(Math.cos(ts * (16 + b.spin * 4) + b.ph)) : .55 + .45 * Math.pow(Math.abs(Math.sin(ts * b.rest + b.ph)), 6);
-      const rot = flying ? Math.atan2(b.vy - 200 * L, b.vx + b.drift * 120 * L) + Math.PI / 2 : b.rot + Math.sin(ts * .6 + b.ph) * .08;
-      const fx = x + b.ox + lx, fy = y + b.oy + ly; if (fy < -80 || fx < -80 || fx > FW + 80) continue;
-      const alpha = (.35 + .65 * b.d) * (1 - le * .4) * clamp(1.2 - (hz - fy) / 160 * (1 - L));
-      drawBF(fg, b, fx, fy, sz * ls, open, rot, alpha);
+      // scroll: the meadow lifts off and flies at the viewer, spinning
+      const L = reduce ? 0 : clamp((p - b.t0 * .45) / .5), le = L * L * (3 - 2 * L);
+      const fx = x + b.ox + le * (b.drift * FW * .3 + (x - FW / 2) * .7), fy = y + b.oy - le * FH * (1 + b.d * .8), fs = sz * (1 + le * 2.4);
+      if (fy < -fs || fx < -fs || fx > FW + fs || fy > FH + fs) continue;
+      const tilt = .38 + .62 * b.d + le * .4;           // far flowers are seen almost edge-on
+      const rot = b.rot + sway + b.spin + le * b.drift * 6;
+      const alpha = clamp(.25 + b.d * 1.1) * (1 - le * .25);
+      if (b.leaf) put(g, LEAVES[b.k], fx, fy, fs * 1.35, rot, tilt, alpha * .9);
+      else put(g, KINDS[b.k].img, fx, fy, fs, rot, Math.min(1, tilt), alpha);
     }
-    fg.globalAlpha = 1;
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // atmospheric haze softens the far edge of the meadow
+    const hzg = g.createLinearGradient(0, hz - 90, 0, hz + (FH - hz) * .4); hzg.addColorStop(0, 'rgba(30,22,64,0)'); hzg.addColorStop(.3, 'rgba(30,22,64,.55)'); hzg.addColorStop(.55, 'rgba(30,22,64,.3)'); hzg.addColorStop(1, 'rgba(30,22,64,0)');
+    g.globalAlpha = 1 - clamp(p * 2); g.fillStyle = hzg; g.fillRect(0, hz - 90, FW, (FH - hz) * .4 + 90); g.globalAlpha = 1;
+    if (!reduce) {
+      // loose petals thrown up by the cursor
+      burst = burst.filter(q => { q.l += dt; if (q.l > 2.2) return false; q.vy += 140 * dt; q.vx *= .99; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
+        put(g, PETALS[q.k], q.x, q.y, q.s, q.rot, 1, Math.min(1, (2.2 - q.l) * 1.5), Math.cos(q.l * 9)); return true; });
+      // fireflies
+      g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'lighter';
+      for (const f of flies) { f.a += Math.sin(ts * .9 + f.ph) * 1.6 * dt; f.x += Math.cos(f.a) * f.v * dt; f.y += Math.sin(f.a) * f.v * dt * .6;
+        if (f.x < -20) f.x = FW + 20; if (f.x > FW + 20) f.x = -20; if (f.y < hz - 80) f.a = Math.abs(f.a); if (f.y > FH + 10) f.y = hz;
+        const fy = f.y - heroProg * FH * .6, pulse = .5 + .5 * Math.sin(ts * 2.2 + f.ph), r = 2 + pulse * 7;
+        g.globalAlpha = .9 * pulse; g.drawImage(glow(f.h), f.x - r * 3, fy - r * 3, r * 6, r * 6); }
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+    }
+    g.globalAlpha = 1;
   }
 
   /* ================= loop ================= */
@@ -467,21 +640,26 @@ const T = {
   function heroScroll() { const r = hero.getBoundingClientRect(); heroProg = clamp(-r.top / (hero.offsetHeight - innerHeight));
     const c = $('#heroCopy'); c.style.opacity = 1 - clamp(heroProg * 2.2); c.style.transform = `translate(-50%,calc(-50% - ${heroProg * 120}px))`; $('#hint').style.opacity = 1 - clamp(heroProg * 4); }
   addEventListener('scroll', heroScroll, { passive: true });
+  // adaptive quality: if a device can't hold ~45 fps, render at a lower pixel ratio instead of stuttering
+  let fpsN = 0, fpsT = 0, tuned = 0;
+  function tune(dtRaw) { if (tuned > 2 || document.hidden) return; fpsN++; fpsT += dtRaw;
+    if (fpsT > 1.6) { const fps = fpsN / fpsT; fpsN = fpsT = 0;
+      if (fps < 45 && DPR > 1) { DPR = Math.max(1, +(DPR - .5).toFixed(2)); resize(); tuned++; } else tuned = 3; } }
   function frame(now) {
-    if (!running) return; const dt = Math.min(.05, (now - lastS) / 1000 || .016); lastS = now;
+    if (!running) return; const dtRaw = (now - lastS) / 1000, dt = Math.min(.05, dtRaw || .016); lastS = now; if (dtRaw > 0 && dtRaw < .5) tune(dtRaw);
     drawSky(now, dt); if (heroVisible) drawField(now);
     requestAnimationFrame(frame);
   }
   function resize() { sizeSky(); sizeField(); if (reduce) { drawSky(performance.now(), 0); drawField(performance.now()); } }
-  addEventListener('resize', resize);
-  hero.addEventListener('pointermove', e => { const r = fc.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-  hero.addEventListener('pointerleave', () => { mx = my = -1e4; });
-  hero.addEventListener('pointerdown', e => { const r = fc.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(resize, 150); });
+  const ptr = e => { const r = fc.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (pmx < -1e3) { pmx = mx; pmy = my; } };
+  hero.addEventListener('pointermove', ptr); hero.addEventListener('pointerdown', ptr);
+  hero.addEventListener('pointerleave', () => { mx = my = pmx = pmy = -1e4; });
   new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(hero);
   document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (!reduce && !running) { running = true; lastS = performance.now(); requestAnimationFrame(frame); } });
 
   render(); resize(); heroScroll();
-  nextComet = performance.now() + 1500; nextMeteor = performance.now() + 2500;
+  const t0 = performance.now(); nextComet = t0 + 1800; nextMeteor = t0 + 600; nextFire = t0 + 5000;
   window.__ready = true;
   requestAnimationFrame(() => document.documentElement.classList.add('ready'));
   setTimeout(() => document.documentElement.classList.add('ready'), 400);
