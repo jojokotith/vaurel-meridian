@@ -155,6 +155,32 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-wi
 .site b{font-size:15px}.site span{font-size:13px;color:var(--mute)}
 @media (max-width:700px){.gl{grid-template-columns:1fr}}
 
+
+/* ===== STRICT: straight serif, flat white, sharp corners, no decoration ===== */
+.made,.ttl{font-style:normal;font-weight:500;letter-spacing:-.02em;background:none;color:var(--ink);-webkit-text-fill-color:currentColor;filter:none}
+.ready .hero .made{filter:none}
+.made{font-size:clamp(48px,9.4vw,150px)}
+.work h3,.prow b,.step .n,.md h2{font-style:normal;font-weight:500}
+.sub{font-size:clamp(13px,1.1vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);max-width:640px;text-shadow:none}
+.lang,.lang button,.pill,.btn2,.work,.md .box,.site,.fan img,.downb,.arr,.md .x,.prow{border-radius:2px}
+.pill{background:var(--ink);color:#000;transition:background .3s,color .3s}
+.pill:hover{transform:none;box-shadow:none;background:var(--red);color:#fff}
+.btn2.solid:hover{background:var(--red);border-color:var(--red)}
+.work{background:rgba(6,6,8,.85);-webkit-backdrop-filter:none;backdrop-filter:none}
+.work:hover{transform:none;border-color:rgba(243,241,236,.4)}
+.work:hover .arr{transform:none}
+.fan img{box-shadow:0 14px 30px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.fan img:nth-child(1){--r:-4deg}.fan img:nth-child(3){--r:4deg}
+.work:hover .fan img:nth-child(1){--r:-6deg}.work:hover .fan img:nth-child(3){--r:6deg}
+.prow{margin:0;padding:24px 0}
+.prow:hover{background:none;padding-left:0}
+.prow:hover b{color:var(--red2)}
+.prow b{transition:color .3s}
+.chips span:before{content:none}
+.chips{gap:10px 34px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.step:after{height:1px}
+.hdr.scrolled{background:rgba(0,0,0,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .copy:before{background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,.3) 60%,transparent)}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv,.js .hero .made,.js .hero .sub,.js .hero .downb{opacity:1!important;transform:none!important;filter:none!important}
@@ -478,9 +504,8 @@ const T = {
     for (let i = 0; i < Math.round(SW * SH / 700); i++) { g.fillStyle = `rgba(${STARCOL[(Math.random() * 7) | 0]},${.2 + Math.random() * .6})`; const r = Math.random() < .85 ? .5 : .9; g.beginPath(); g.arc(Math.random() * SW, Math.random() * SH, r, 0, 7); g.fill(); }
     g.globalCompositeOperation = 'source-over';
     // bright twinkling stars, some with diffraction glints
-    bright = Array.from({ length: Math.round(clamp(SW * SH / 6000, 90, 320)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH * 1.3, r: Math.pow(Math.random(), 3) * 2.2 + .6, c: STARCOL[(Math.random() * 7) | 0], tw: rnd(.6, 2.6), ph: rnd(0, 6.28), sp: Math.random() < .12, z: rnd(.02, .12) }));
-    const n = SW < 700 ? 18 : 36;
-    petals = Array.from({ length: n }, () => newPetal(true));
+    bright = Array.from({ length: Math.round(clamp(SW * SH / 6000, 90, 320)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH * 1.3, r: Math.pow(Math.random(), 3) * 2.2 + .6, c: STARCOL[(Math.random() * 7) | 0], tw: rnd(.6, 2.6), ph: rnd(0, 6.28), sp: false, z: rnd(.02, .12) }));
+    petals = [];   // strict: no drifting petals
     const m = Math.round(clamp(SW * SH / 6500, 70, 220));
     dimField = Array.from({ length: m }, () => { const d = Math.pow(Math.random(), .8); return { k: BAG[(Math.random() * BAG.length) | 0], x: Math.random() * SW, d, rot: rnd(0, 6.28), ph: rnd(0, 6.28) }; }).sort((a, b) => a.d - b.d);
   }
@@ -509,10 +534,10 @@ const T = {
     }
     if (!reduce) {
       // meteor shower
-      if (now > nextMeteor) { spawnMeteor(false); if (Math.random() < .3) spawnMeteor(false); nextMeteor = now + rnd(350, 1500); }
-      if (now > nextFire) { spawnMeteor(true); nextFire = now + rnd(9000, 16000); }
+      if (now > nextMeteor) { spawnMeteor(false); nextMeteor = now + rnd(1800, 4500); }
+      
       meteors = meteors.filter(m => { m.life += dt; if (m.life > m.max + .6) return false; const k = m.life / m.max, alive = k < 1;
-        if (alive) { m.x += m.vx * dt; m.y += m.vy * dt; if (m.fire || Math.random() < .3) m.sparks.push({ x: m.x, y: m.y, vx: rnd(-30, 30), vy: rnd(-10, 40), l: 0 }); }
+        if (alive) { m.x += m.vx * dt; m.y += m.vy * dt; if (false) m.sparks.push({ x: m.x, y: m.y, vx: rnd(-30, 30), vy: rnd(-10, 40), l: 0 }); }
         const a = alive ? Math.sin(Math.PI * Math.min(1, k * 1.1)) : 0, tx = m.x - m.vx * m.len, ty = m.y - m.vy * m.len;
         if (a > 0) {
           const tg = g.createLinearGradient(m.x, m.y, tx, ty); tg.addColorStop(0, `rgba(${m.col},${a})`); tg.addColorStop(.3, `rgba(${m.col},${a * .35})`); tg.addColorStop(1, `rgba(${m.col},0)`);
@@ -525,7 +550,7 @@ const T = {
       // comet with a blue ion tail and a curved golden dust tail
       if (!comet && now > nextComet) { const L = Math.random() < .5; comet = { t0: now, dur: rnd(5200, 7000), x0: L ? -80 : SW + 80, y0: rnd(.08, .3) * SH, dir: L ? 1 : -1 }; }
       if (comet) { const k = (now - comet.t0) / comet.dur;
-        if (k >= 1) { comet = null; nextComet = now + rnd(11000, 17000); }
+        if (k >= 1) { comet = null; nextComet = now + rnd(16000, 24000); }
         else { const x = comet.x0 + comet.dir * k * (SW + 160), y = comet.y0 + Math.sin(k * Math.PI) * SH * .06 + k * SH * .08, f = Math.min(1, Math.sin(Math.PI * k) * 1.6);
           const back = -comet.dir, ionL = 260, dust = 210;
           const ig = g.createLinearGradient(x, y, x + back * ionL, y - 18); ig.addColorStop(0, `rgba(140,200,255,${.55 * f})`); ig.addColorStop(1, 'rgba(120,170,255,0)');
@@ -576,13 +601,13 @@ const T = {
     const p = heroProg, vmx = (mx - pmx) / Math.max(dt, .001), vmy = (my - pmy) / Math.max(dt, .001); pmx = mx; pmy = my;
     for (const b of items) {
       let [x, y, sz] = project(b);
-      const sway = Math.sin(ts * 1.1 + b.u * 3 + b.d * 5) * (b.leaf ? .08 : .05);
-      x += Math.sin(ts * .9 + b.u * 4 + b.d * 3) * sz * .05;
+      const sway = Math.sin(ts * 1.1 + b.u * 3 + b.d * 5) * (b.leaf ? .04 : .025);
+      x += Math.sin(ts * .9 + b.u * 4 + b.d * 3) * sz * .025;
       if (!reduce) {
         // the cursor parts the meadow like a hand brushing through grass
         const dx = x + b.ox - mx, dy = (y + b.oy - my) * 1.4, r = Math.hypot(dx, dy), R = 90 + sz * 1.4;
         if (r < R) { const f = (1 - r / R) * 900 * dt, a = Math.atan2(dy, dx); b.vx += Math.cos(a) * f + clamp(vmx, -2000, 2000) * .002 * (1 - r / R); b.vy += Math.sin(a) * f * .6; b.spin += (dx > 0 ? 1 : -1) * f * .01;
-          if (!b.leaf && Math.random() < .02 * (1 - r / R) && burst.length < 160) burst.push({ x, y, vx: rnd(-80, 80) + vmx * .05, vy: rnd(-160, -60), k: b.k, s: sz * .45, rot: rnd(0, 6.28), vr: rnd(-6, 6), l: 0 }); }
+          if (!b.leaf && Math.random() < .006 * (1 - r / R) && burst.length < 40) burst.push({ x, y, vx: rnd(-80, 80) + vmx * .05, vy: rnd(-160, -60), k: b.k, s: sz * .45, rot: rnd(0, 6.28), vr: rnd(-6, 6), l: 0 }); }
         b.vx += -b.ox * 22 * dt; b.vy += -b.oy * 22 * dt; b.vx *= Math.pow(.02, dt); b.vy *= Math.pow(.02, dt); b.spin *= Math.pow(.05, dt);
         b.ox += b.vx * dt; b.oy += b.vy * dt;
       }
