@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>made by 🦋 butterfly — сайты, которые оживают</title>
 <meta name="description" content="butterfly — сайты с анимацией, деталями и характером: кафе, рестораны, барбершоп, кондитерская, 3D-конфигуратор.">
-<meta name="theme-color" content="#010205">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦋%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#010205; --ink:#f3f1ec; --mute:rgba(243,241,236,.62); --dim:rgba(243,241,236,.38); --line:rgba(243,241,236,.12);
+  --bg:#000000; --ink:#f3f1ec; --mute:rgba(243,241,236,.62); --dim:rgba(243,241,236,.38); --line:rgba(243,241,236,.12);
   --card:rgba(18,19,30,.62); --blue:#8fd0ff; --lilac:#c9a8ff; --ease:cubic-bezier(.2,.7,.1,1);
   --wide:"Unbounded","Arial Black",system-ui,sans-serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -27,7 +27,7 @@ img{display:block;max-width:100%}
 
 /* sky lives behind everything */
 #sky{position:fixed;inset:0;z-index:-2;width:100%;height:100%;display:block}
-.vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,2,.85))}
+.vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.9))}
 
 /* ---------- header ---------- */
 .hdr{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:30px;height:72px;padding:0 clamp(18px,3vw,40px);transition:background .5s,height .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
@@ -474,17 +474,17 @@ const T = {
     SW = innerWidth; SH = innerHeight; sky.width = Math.round(SW * DPR); sky.height = Math.round(SH * DPR);
     // static deep layer is painted once into its own canvas
     bg = document.createElement('canvas'); bg.width = sky.width; bg.height = sky.height; const g = bg.getContext('2d'); g.scale(DPR, DPR);
-    const base = g.createLinearGradient(0, 0, 0, SH); base.addColorStop(0, '#000104'); base.addColorStop(.5, '#02030b'); base.addColorStop(.85, '#060512'); base.addColorStop(1, '#0a0717');
+    const base = g.createLinearGradient(0, 0, 0, SH); base.addColorStop(0, '#000000'); base.addColorStop(.6, '#000003'); base.addColorStop(1, '#030308');
     g.fillStyle = base; g.fillRect(0, 0, SW, SH);
     // Milky Way: a tilted band of glow, dust and thousands of faint stars
     const ax = SW * -.05, ay = SH * .95, bx = SW * 1.05, by = SH * -.1, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, nx = -uy, ny = ux, band = Math.min(SW, SH) * .2;
     g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 70; i++) { const t = Math.random(), o = gauss() * band * .8, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o, r = band * (.5 + Math.random() * 1.2);
       const col = ['120,90,220', '70,120,230', '230,120,190', '255,190,140', '150,170,255'][i % 5];
-      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${.018 + Math.random() * .022})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${.006 + Math.random() * .008})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
     const dense = Math.round(SW * SH / 120);
     for (let i = 0; i < dense; i++) { const t = Math.random(), o = gauss() * band * .9, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o;
-      g.fillStyle = `rgba(${STARCOL[(Math.random() * 7) | 0]},${.1 + Math.random() * .4})`; g.fillRect(x, y, Math.random() < .9 ? .6 : 1.1, Math.random() < .9 ? .6 : 1.1); }
+      g.fillStyle = `rgba(${STARCOL[(Math.random() * 7) | 0]},${.06 + Math.random() * .3})`; g.fillRect(x, y, Math.random() < .9 ? .6 : 1.1, Math.random() < .9 ? .6 : 1.1); }
     g.globalCompositeOperation = 'source-over';
     for (let i = 0; i < 26; i++) { const t = Math.random(), o = gauss() * band * .25, x = ax + ux * len * t + nx * o, y = ay + uy * len * t + ny * o, r = band * (.2 + Math.random() * .4);
       const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(4,3,12,.35)'); gr.addColorStop(1, 'rgba(4,3,12,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }   // dark dust lane
@@ -498,16 +498,6 @@ const T = {
   }
   function newPetal(anywhere) { return { x: rnd(-60, SW + 60), y: anywhere ? rnd(-SH, SH) : rnd(-120, -30), k: (Math.random() * PETALS.length) | 0, s: rnd(10, 22) * (SW < 700 ? .8 : 1),
     vx: rnd(14, 40), vy: rnd(28, 60), rot: rnd(0, 6.28), vr: rnd(-1.5, 1.5), fl: rnd(1.5, 3.5), ph: rnd(0, 6.28) }; }
-  function moon(g, ts) {
-    const x = SW * .84, y = SH * .17, r = Math.min(SW, SH) * .045;
-    const halo = g.createRadialGradient(x, y, r * .8, x, y, r * 7); halo.addColorStop(0, 'rgba(255,236,200,.22)'); halo.addColorStop(.3, 'rgba(200,190,255,.07)'); halo.addColorStop(1, 'rgba(160,150,255,0)');
-    g.fillStyle = halo; g.fillRect(x - r * 7, y - r * 7, r * 14, r * 14);
-    g.fillStyle = 'rgba(190,200,240,.07)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();   // earthshine on the dark side
-    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.beginPath(); g.arc(x, y, r, 0, 7); g.arc(x + r * .55, y - r * .25, r * 1.02, 0, 7); g.clip('evenodd');   // lit crescent only
-    const body = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); body.addColorStop(0, '#fffaf0'); body.addColorStop(.7, '#f1e6cf'); body.addColorStop(1, '#cdbf9f'); g.fillStyle = body; g.fillRect(x - r, y - r, r * 2, r * 2);
-    g.fillStyle = 'rgba(150,135,110,.25)'; [[-.3, -.2, .22], [.25, .2, .16], [-.1, .4, .12], [.35, -.35, .1]].forEach(([a, b, c]) => { g.beginPath(); g.arc(x + a * r, y + b * r, c * r, 0, 7); g.fill(); });
-    g.restore();
-  }
   function spawnMeteor(fire) {   // radiant: upper right; meteors fan out from it
     const rx = SW * rnd(.6, 1.05), ry = -SH * .1, a = Math.PI * rnd(.62, .86), sp = fire ? rnd(700, 900) : rnd(900, 1500);
     const sx = rx + Math.cos(a) * rnd(0, SW * .4), sy = ry + Math.sin(a) * rnd(0, SH * .35);
@@ -589,7 +579,7 @@ const T = {
     const dt = Math.min(.05, (now - lastF) / 1000 || .016); lastF = now; const ts = now / 1000, g = fg, hz = HZ();
     g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, FW, FH); g.globalAlpha = 1;
     // ground glow under the meadow
-    const gl = g.createLinearGradient(0, hz - 80, 0, FH); gl.addColorStop(0, 'rgba(60,40,120,0)'); gl.addColorStop(.12, 'rgba(30,22,60,.1)'); gl.addColorStop(.6, 'rgba(6,10,12,.6)'); gl.addColorStop(1, 'rgba(2,4,4,.9)');
+    const gl = g.createLinearGradient(0, hz - 80, 0, FH); gl.addColorStop(0, 'rgba(60,40,120,0)'); gl.addColorStop(.12, 'rgba(0,0,0,.2)'); gl.addColorStop(.6, 'rgba(6,10,12,.6)'); gl.addColorStop(1, 'rgba(2,4,4,.9)');
     g.fillStyle = gl; g.fillRect(0, hz - 80, FW, FH - hz + 80);
     const p = heroProg, vmx = (mx - pmx) / Math.max(dt, .001), vmy = (my - pmy) / Math.max(dt, .001); pmx = mx; pmy = my;
     for (const b of items) {
@@ -616,7 +606,7 @@ const T = {
     }
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     // atmospheric haze softens the far edge of the meadow
-    const hzg = g.createLinearGradient(0, hz - 90, 0, hz + (FH - hz) * .4); hzg.addColorStop(0, 'rgba(8,8,22,0)'); hzg.addColorStop(.3, 'rgba(8,8,22,.6)'); hzg.addColorStop(.55, 'rgba(8,8,22,.3)'); hzg.addColorStop(1, 'rgba(8,8,22,0)');
+    const hzg = g.createLinearGradient(0, hz - 90, 0, hz + (FH - hz) * .4); hzg.addColorStop(0, 'rgba(0,0,2,0)'); hzg.addColorStop(.3, 'rgba(0,0,2,.65)'); hzg.addColorStop(.55, 'rgba(0,0,2,.3)'); hzg.addColorStop(1, 'rgba(0,0,2,0)');
     g.globalAlpha = 1 - clamp(p * 2); g.fillStyle = hzg; g.fillRect(0, hz - 90, FW, (FH - hz) * .4 + 90); g.globalAlpha = 1;
     if (!reduce) {
       // loose petals thrown up by the cursor
