@@ -698,8 +698,11 @@ const T = {
   function heroIn() {
     if (heroIn.done) return; heroIn.done = true; const words = $$('#made .w'), meta = $('.hmeta');
     if (reduce) { meta.classList.add('in'); return; }
-    if (window.gsap) { gsap.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: .08, delay: .15 });
-      gsap.delayedCall(.55, () => meta.classList.add('in')); }
+    if (window.gsap) { let ok = false;
+      // y:0 is explicit — otherwise GSAP would keep the stylesheet's start offset as a pixel y and the words would stay hidden
+      gsap.fromTo(words, { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1, ease: 'power4.out', stagger: .08, delay: .15, onComplete: () => ok = true });
+      setTimeout(() => meta.classList.add('in'), 550);
+      setTimeout(() => { if (!ok) gsap.set(words, { yPercent: 0, y: 0 }); }, 3500); }   // safety net if the animation could not run
     else { words.forEach((w, i) => w.style.transitionDelay = (.15 + i * .08) + 's'); requestAnimationFrame(() => $('#made').classList.add('css-in')); setTimeout(() => meta.classList.add('in'), 550); }
   }
   if (window.gsap) heroIn(); else { addEventListener('load', heroIn); setTimeout(heroIn, 1500); }
