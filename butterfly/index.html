@@ -194,7 +194,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-wi
         <p class="sub" data-t="sub">Сайты, которые оживают. Анимация, детали и характер — из идеи, а не из шаблона.</p>
         <a class="downb" href="#works" aria-label="К работам" data-a="toWorks"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
       </div>
-      <p class="hint" id="hint" data-t="hint">проведите курсором по цветам</p>
     </div>
   </section>
 
@@ -301,7 +300,6 @@ const T = {
     const t = T[lang]; document.documentElement.lang = lang;
     $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     $$('[data-a]').forEach(el => el.setAttribute('aria-label', t[el.dataset.a]));
-    $('#hint').textContent = touch ? t.hintTouch : t.hint;
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#works-list').innerHTML = WORKS.map((w, i) => `<button class="work rv" type="button" data-work="${i}">
       <div class="fan${w.fan.length === 1 ? ' one' : ''}">${w.fan.map(id => `<img src="shots/${id}.webp" alt="" loading="lazy">`).join('')}</div>
@@ -626,7 +624,7 @@ const T = {
   /* ================= loop ================= */
   let heroVisible = true, lastS = 0, running = true;
   function heroScroll() { const r = hero.getBoundingClientRect(); heroProg = clamp(-r.top / (hero.offsetHeight - innerHeight));
-    const c = $('#heroCopy'); c.style.opacity = 1 - clamp(heroProg * 2.2); c.style.transform = `translate(-50%,calc(-50% - ${heroProg * 120}px))`; $('#hint').style.opacity = 1 - clamp(heroProg * 4); }
+    const c = $('#heroCopy'); c.style.opacity = 1 - clamp(heroProg * 2.2); c.style.transform = `translate(-50%,calc(-50% - ${heroProg * 120}px))`; }
   addEventListener('scroll', heroScroll, { passive: true });
   // adaptive quality: if a device can't hold ~45 fps, render at a lower pixel ratio instead of stuttering
   let fpsN = 0, fpsT = 0, tuned = 0;
