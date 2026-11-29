@@ -231,6 +231,16 @@ body{font-size:19px;line-height:1.55;font-weight:500}
 .hbtns{justify-content:center}
 @media (max-width:700px){.made .l2{padding-left:0}.hmeta{margin-left:auto;margin-right:auto}}
 
+/* ===== SCROLL SCENE: pinned grid of real projects that flies apart ===== */
+.scene{position:relative;height:100vh;height:100svh}
+.scene-pin{position:relative;height:100%;display:grid;place-items:center;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);width:min(1100px,88vw,(100svh - 170px) * 1.55);margin-top:40px}
+.tile{aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#0b0b0d;box-shadow:0 0 0 1px rgba(243,241,236,.1),0 30px 60px -30px rgba(0,0,0,.9);will-change:transform,opacity}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(.35) brightness(.85)}
+.tile:nth-child(5) img{filter:none}
+html.scene-on .scene{height:auto}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr);width:92vw}.tile:nth-child(9){display:none}}
+
 /* ===== MOTION PASS ===== */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -288,6 +298,10 @@ html.gs .rv{opacity:1;transform:none;filter:none;transition:none}
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="scene" id="scene" aria-hidden="true">
+    <div class="scene-pin"><div class="grid" id="grid"><div class="tile"><img src="shots/solyonyi-svet.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/maison-sucre.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/velour.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/staryi-yakir.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/par.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/barber.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/latunnyi-yakor.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/vaurel.webp" alt="" loading="lazy" decoding="async"></div><div class="tile"><img src="shots/yakor-i-koritsa.webp" alt="" loading="lazy" decoding="async"></div></div></div>
   </section>
 
   <section class="sec" id="works" aria-labelledby="w-t">
@@ -751,6 +765,36 @@ const T = {
   }
   if (window.gsap) heroIn(); else { addEventListener('load', heroIn); setTimeout(heroIn, 1500); }
 
+  /* ===== scroll scene =====
+     Desktop: the section pins, the grid of projects gathers from small and dim, then the eight outer tiles
+     fly off in their own directions while the centre one (ПАР) grows to fill the screen and dissolves into black.
+     One scrubbed timeline. Phones: no pin, tiles just rise into place. Reduced motion: a static grid. */
+  function buildScene(G, ST) {
+    const tiles = $$('#grid .tile'), centre = tiles[4], scene = $('#scene');
+    if (mobile) {
+      tiles.forEach((t, i) => G.from(t, { autoAlpha: 0, y: 30, scale: .96, duration: .6, ease: 'power2.out', delay: (i % 2) * .08,
+        scrollTrigger: { trigger: t, start: 'top 92%', once: true } }));
+      return;
+    }
+    document.documentElement.classList.add('scene-on');
+    const outer = tiles.filter(t => t !== centre);
+    const tl = G.timeline({ defaults: { ease: 'none' },
+      scrollTrigger: { trigger: scene, start: 'top top', end: '+=220%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } });
+    // act 1 — the grid gathers
+    // fromTo (not from): invalidateOnRefresh re-reads start values, and a plain .from would then freeze at its start state
+    tl.fromTo('#grid', { scale: .62, rotateX: 18, autoAlpha: .25, transformPerspective: 1400 }, { scale: 1, rotateX: 0, autoAlpha: 1, duration: 1, ease: 'power2.out' })
+      .fromTo(tiles, { y: i => (i % 3 - 1) * 40 + 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8, stagger: { each: .05, from: 'center' }, ease: 'power2.out' }, '<')
+    // act 2 — a beat of stillness, then the outer tiles scatter
+      .to({}, { duration: .35 })
+      .fromTo(outer, { x: 0, y: 0, rotation: 0, scale: 1 }, { duration: 1.4, ease: 'power2.in', autoAlpha: 0, immediateRender: false,
+        x: i => { const k = i < 4 ? i : i + 1; return ((k % 3) - 1) * innerWidth * .75 + G.utils.random(-60, 60); },
+        y: i => { const k = i < 4 ? i : i + 1; return (Math.floor(k / 3) - 1) * innerHeight * .8 + G.utils.random(-50, 50); },
+        rotation: () => G.utils.random(-28, 28), scale: () => G.utils.random(.6, 1.15), stagger: { each: .03, from: 'random' } })
+    // act 3 — the centre project fills the screen and dissolves
+      .fromTo(centre, { scale: 1 }, { immediateRender: false, scale: () => Math.max(innerWidth / centre.offsetWidth, innerHeight / centre.offsetHeight) * 1.05, duration: 1.4, ease: 'power2.inOut' }, '<.2')
+      .to(centre, { autoAlpha: 0, duration: .6 }, '-=.35');
+  }
+
   /* ================= premium motion: Lenis + ScrollTrigger + progress bar =================
      Desktop: smooth scroll and 40px reveals. Phones / touch: native scroll, shorter 20px reveals.
      prefers-reduced-motion: none of it runs. */
@@ -775,6 +819,7 @@ const T = {
       const dy = mobile ? 20 : 40, dur = mobile ? .6 : .9;
       $$('.rv:not(.in)').forEach(el => { el.classList.add('in');
         G.from(el, { autoAlpha: 0, y: dy, duration: dur, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
+      buildScene(G, ST);
       addEventListener('load', () => ST.refresh());
     } else if (lenis) { (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); }
     // progress bar (works with or without Lenis)
