@@ -208,6 +208,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-wi
 @keyframes hgrain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-3%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}}
 @media (max-width:700px){.hero .copy{top:38%}.made .l2{padding-left:.9em}.hmeta{margin-left:0;max-width:none}.hb{height:46px;padding:0 18px}}
 @media (prefers-reduced-motion:reduce){.js .made .w,.js .hmeta{transform:none!important;opacity:1!important}.hgrain{animation:none}}
+/* ===== MOTION PASS ===== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+/* scroll progress */
+.prog{position:fixed;left:0;top:0;z-index:70;width:100%;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;will-change:transform}
+/* buttons: fill rises from the bottom in .4s */
+.pill,.btn2,.hb{position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s var(--ease)!important}
+.pill:before,.btn2:before,.hb:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,var(--red));transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.pill:hover:before,.btn2:hover:before,.hb:hover:before,.pill:focus-visible:before,.btn2:focus-visible:before,.hb:focus-visible:before{transform:scaleY(1)}
+.pill,.pill:hover,.btn2.solid,.btn2.solid:hover,.hb.primary,.hb.primary:hover{background:var(--ink)}
+.pill:hover,.btn2.solid:hover,.hb.primary:hover{color:#fff}
+.btn2.solid:hover{border-color:var(--red)}
+.btn2:not(.solid),.hb.secondary{--fill:var(--ink)}
+.btn2:not(.solid):hover,.hb.secondary:hover{background:transparent;color:#000;border-color:var(--ink)}
+/* when GSAP ScrollTrigger drives the reveals, the CSS fallback steps aside */
+html.gs .rv{opacity:1;transform:none;filter:none;transition:none}
+@media (prefers-reduced-motion:reduce){.prog{display:none}.pill:before,.btn2:before,.hb:before{transition:none}}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv,.js .hero .made,.js .hero .sub,.js .hero .downb{opacity:1!important;transform:none!important;filter:none!important}
@@ -215,8 +233,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-wi
 </style>
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ready)document.documentElement.classList.remove('js')},3000)</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas><div class="vign" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
@@ -377,8 +398,8 @@ const T = {
   function openMd(i) { const w = WORKS[i], t = T[lang]; lastFocus = document.activeElement;
     $('#mdT').textContent = w[lang][0]; $('#mdS').textContent = t.mdSub;
     $('#mdList').innerHTML = w.ids.map(id => { const s = SITES[id]; return `<a class="site" href="${BASE + s.path}" target="_blank" rel="noopener"><img src="shots/${id}.webp" alt="${esc(s[lang][0])}" loading="lazy"><div><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])} · ${t.open}</span></div></a>`; }).join('');
-    md.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#mdX').focus(), 50); }
-  function closeMd() { md.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+    md.classList.add('on'); document.body.style.overflow = 'hidden'; window.__lenis && window.__lenis.stop(); setTimeout(() => $('#mdX').focus(), 50); }
+  function closeMd() { md.classList.remove('on'); document.body.style.overflow = ''; window.__lenis && window.__lenis.start(); lastFocus && lastFocus.focus(); }
   document.addEventListener('click', e => { const w = e.target.closest('[data-work]'); if (w) openMd(+w.dataset.work); });
   $('#mdX').addEventListener('click', closeMd); md.addEventListener('click', e => { if (e.target === md) closeMd(); });
   document.addEventListener('keydown', e => { if (!md.classList.contains('on')) return; if (e.key === 'Escape') closeMd();
@@ -706,6 +727,40 @@ const T = {
     else { words.forEach((w, i) => w.style.transitionDelay = (.15 + i * .08) + 's'); requestAnimationFrame(() => $('#made').classList.add('css-in')); setTimeout(() => meta.classList.add('in'), 550); }
   }
   if (window.gsap) heroIn(); else { addEventListener('load', heroIn); setTimeout(heroIn, 1500); }
+
+  /* ================= premium motion: Lenis + ScrollTrigger + progress bar =================
+     Desktop: smooth scroll and 40px reveals. Phones / touch: native scroll, shorter 20px reveals.
+     prefers-reduced-motion: none of it runs. */
+  const mobile = matchMedia('(max-width:820px),(hover:none),(pointer:coarse)').matches;
+  function motion() {
+    if (motion.done || reduce) return; motion.done = true;
+    const G = window.gsap, ST = window.ScrollTrigger, prog = $('#prog');
+    let lenis = null;
+    if (!mobile && window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      window.__lenis = lenis;
+      document.documentElement.style.scrollBehavior = 'auto';
+      // in-page links go through Lenis so they glide too
+      document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href'); if (id.length < 2) return;
+        const el = document.querySelector(id); if (!el) return; e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : el, { offset: id === '#top' ? 0 : -10 }); });
+    }
+    if (G && ST) {
+      G.registerPlugin(ST);
+      if (lenis) { lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
+      if (io) io.disconnect();
+      document.documentElement.classList.add('gs');
+      const dy = mobile ? 20 : 40, dur = mobile ? .6 : .9;
+      $$('.rv:not(.in)').forEach(el => { el.classList.add('in');
+        G.from(el, { autoAlpha: 0, y: dy, duration: dur, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
+      addEventListener('load', () => ST.refresh());
+    } else if (lenis) { (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); }
+    // progress bar (works with or without Lenis)
+    let pTick = false;
+    const setP = () => { pTick = false; const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? clamp(scrollY / h) : 0})`; };
+    addEventListener('scroll', () => { if (!pTick) { pTick = true; requestAnimationFrame(setP); } }, { passive: true }); setP();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', motion); else motion();
+  setTimeout(motion, 2500);   // if a CDN is slow, run whatever is available
   setTimeout(() => document.documentElement.classList.add('ready'), 400);
   if (!reduce) requestAnimationFrame(frame);
 })();
