@@ -241,6 +241,35 @@ body{font-size:19px;line-height:1.55;font-weight:500}
 html.scene-on .scene{height:auto}
 @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr);width:92vw}.tile:nth-child(9){display:none}}
 
+/* ===== PRICES: column headings and expandable details ===== */
+.prices{border-top:0}
+.phead{display:grid;grid-template-columns:minmax(170px,1.1fr) 2fr 130px 40px;gap:20px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.phead span:nth-child(3){text-align:right}
+.pitem{border-bottom:1px solid var(--line)}
+.prices .prow{grid-template-columns:minmax(170px,1.1fr) 2fr 130px 40px;width:100%;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.pm{position:relative;justify-self:end;width:30px;height:30px;border:1px solid var(--line);border-radius:2px;transition:background .3s,border-color .3s}
+.pm:before,.pm:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s var(--ease)}
+.pm:after{transform:translate(-50%,-50%) rotate(90deg)}
+.open .pm{background:var(--ink);border-color:var(--ink)}.open .pm:before,.open .pm:after{background:#000}
+.open .pm:after{transform:translate(-50%,-50%) rotate(0)}
+.prow:hover .pm{border-color:var(--ink)}
+.pdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.open .pdet{grid-template-rows:1fr}
+.pin2{overflow:hidden;display:grid;grid-template-columns:minmax(170px,1.1fr) 2fr 130px 40px;gap:20px}
+.pact{grid-column:3/5}
+.open .pin2{padding:4px 0 28px}
+.pdet small{display:block;margin-bottom:8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
+.pdet ul{margin:0;padding:0;list-style:none}
+.pdet li{position:relative;padding:4px 0 4px 18px;color:var(--ink);font-size:17px}
+.pdet li:before{content:"—";position:absolute;left:0;color:var(--dim)}
+.pdet p{margin:0 0 16px;font-size:17px;color:var(--ink)}
+.pact{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:14px}
+.pex{font-size:16px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+.pex:hover{color:var(--ink);border-color:var(--ink)}
+.pnote{margin-top:22px}
+@media (max-width:760px){.phead{display:none}.prices .prow{grid-template-columns:1fr auto 30px}.prices .prow span:not(.pr){grid-column:1/-1;grid-row:2}
+  .pin2{grid-template-columns:1fr}.pact{grid-column:auto;align-items:flex-start}}
+
 /* ===== MOTION PASS ===== */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -373,6 +402,23 @@ const PRICES = [
   { ru: ['3D и интерактив', 'Конфигураторы, сцены и анимации, которые реагируют на пользователя.', 'по запросу'], uk: ['3D та інтерактив', 'Конфігуратори, сцени й анімації, що реагують на користувача.', 'за запитом'] },
   { ru: ['своя идея', 'Есть задумка, которой нет в списке? Расскажи — придумаем.', 'по запросу'], uk: ['своя ідея', 'Є задум, якого немає в списку? Розкажи — вигадаємо.', 'за запитом'] },
 ];
+// what each price row means: [what's included, term, who it's for]; ex = example from the portfolio
+const PRICE_INFO = [
+  { ex: null, ru: [['Дизайн двух сторон 90×50 мм', 'QR-код на сайт, Instagram или Telegram', 'PDF для типографии с вылетами 2 мм', '2 варианта на выбор'], '1–2 дня', 'Мастерам, салонам, кафе — всем, кто раздаёт контакты вживую'],
+               uk: [['Дизайн двох сторін 90×50 мм', 'QR-код на сайт, Instagram або Telegram', 'PDF для друкарні з вильотами 2 мм', '2 варіанти на вибір'], '1–2 дні', 'Майстрам, салонам, кафе — усім, хто роздає контакти наживо'] },
+  { ex: 'maison-sucre', ru: [['Одна страница: первый экран, услуги, о вас, контакты', 'Адаптив под телефон и планшет', 'Кнопки звонка, Instagram, Telegram', 'Публикация в интернете'], '3–5 дней', 'Чтобы просто и красиво рассказать о бизнесе'],
+               uk: [['Одна сторінка: перший екран, послуги, про вас, контакти', 'Адаптив під телефон і планшет', 'Кнопки дзвінка, Instagram, Telegram', 'Публікація в інтернеті'], '3–5 днів', 'Щоб просто й красиво розповісти про бізнес'] },
+  { ex: 'butterfly', ru: [['Только первый экран — то, что видят в первые 3 секунды', 'Анимация: частицы, видео-фон, 3D или «живой» эффект', 'Встраивается в ваш готовый сайт', 'Работает плавно и на телефоне'], '2–4 дня', 'Когда сайт уже есть, но он не цепляет'],
+               uk: [['Лише перший екран — те, що бачать за перші 3 секунди', 'Анімація: частинки, відеофон, 3D або «живий» ефект', 'Вбудовується у ваш готовий сайт', 'Працює плавно й на телефоні'], '2–4 дні', 'Коли сайт уже є, але не чіпляє'] },
+  { ex: 'par', ru: [['Меню с ценами и фото', 'Атмосфера, галерея, история места', 'Онлайн-заказ или бронь столика', 'Карта, часы работы, контакты'], '5–8 дней', 'Кофейням, ресторанам, барам, кондитерским'],
+               uk: [['Меню з цінами й фото', 'Атмосфера, галерея, історія місця', 'Онлайн-замовлення або бронь столика', 'Карта, години роботи, контакти'], '5–8 днів', 'Кав’ярням, ресторанам, барам, кондитерським'] },
+  { ex: 'barber', ru: [['Прайс с ценами по мастерам', 'Страница мастеров', 'Корзина и форма записи с выбором даты и времени', 'Акции, сертификаты, частые вопросы'], '7–10 дней', 'Барбершопам, салонам, студиям, сервисам'],
+               uk: [['Прайс із цінами за майстрами', 'Сторінка майстрів', 'Кошик і форма запису з вибором дати й часу', 'Акції, сертифікати, часті питання'], '7–10 днів', 'Барбершопам, салонам, студіям, сервісам'] },
+  { ex: 'vaurel', ru: [['3D-модель товара, которую можно крутить', 'Конфигуратор: цвет, материал, комплектация', 'Сцены и анимации по скроллу', 'Оценка — после обсуждения задачи'], 'от 2 недель', 'Магазинам и брендам с «вау»-продуктом'],
+               uk: [['3D-модель товару, яку можна крутити', 'Конфігуратор: колір, матеріал, комплектація', 'Сцени й анімації за скролом', 'Оцінка — після обговорення задачі'], 'від 2 тижнів', 'Магазинам і брендам із «вау»-продуктом'] },
+  { ex: null, ru: [['Расскажите идею — даже в двух словах', 'Предложу решение и примерный бюджет', 'Обсуждение бесплатное'], 'по задаче', 'Всё, чего нет в списке'],
+               uk: [['Розкажіть ідею — навіть двома словами', 'Запропоную рішення й орієнтовний бюджет', 'Обговорення безкоштовне'], 'за задачею', 'Усе, чого немає в списку'] },
+];
 const STEPS = [
   { ru: ['Заявка', 'Пишешь, что за бизнес, какое настроение и какие сайты нравятся.'], uk: ['Заявка', 'Пишеш, що за бізнес, який настрій і які сайти подобаються.'] },
   { ru: ['Предоплата', 'Обсуждаем детали и цену. Вносишь 50% — и я начинаю.'], uk: ['Передоплата', 'Обговорюємо деталі й ціну. Вносиш 50% — і я починаю.'] },
@@ -382,13 +428,13 @@ const STEPS = [
 const T = {
   ru: { nWorks: 'работы', nPrices: 'цены', nProcess: 'как работаю', write: 'Написать', navLabel: 'Разделы', toWorks: 'К работам', close: 'Закрыть',
     sub: 'Сайты, которые оживают. Анимация, детали и характер — из идеи, а не из шаблона.', hint: 'проведите курсором по цветам', hintTouch: 'проведите пальцем по цветам',
-    tWorks: 'мои работы', tPrices: 'сколько стоит', pricesSub: 'Точная цена зависит от задачи — напиши, что нужно, и я посчитаю.', order: 'заказать →',
+    tWorks: 'мои работы', tPrices: 'сколько стоит', pricesSub: 'Точная цена зависит от задачи — напиши, что нужно, и я посчитаю.', order: 'заказать →', colSvc: 'услуга', colWhat: 'что это', colPrice: 'цена', incl: 'Что входит', term: 'Срок', forWhom: 'Кому подходит', example: 'Пример', priceNote: '«от» — минимальная цена. Итог зависит от объёма: количества страниц, языков и функций. Нажмите на строку, чтобы увидеть, что входит.',
     tProcess: 'как я работаю', chips: ['обычно 3–10 дней', 'предоплата 50%', '2 правки бесплатно', 'адаптив под телефон'],
     tContact: 'есть проект?', contactSub: 'Напиши, что нужно — отвечу и предложу, как это может выглядеть.', ig: 'Написать в Instagram', seeWorks: 'Смотреть работы',
     foot: 'Сайты в работах — демонстрационные проекты.', count: n => `${n} ${n === 1 ? 'сайт' : n < 5 ? 'сайта' : 'сайтов'}`, open: 'открыть ↗', mdSub: 'Нажмите на сайт — он откроется в новой вкладке.' },
   uk: { nWorks: 'роботи', nPrices: 'ціни', nProcess: 'як працюю', write: 'Написати', navLabel: 'Розділи', toWorks: 'До робіт', close: 'Закрити',
     sub: 'Сайти, які оживають. Анімація, деталі й характер — з ідеї, а не з шаблону.', hint: 'проведіть курсором по квітах', hintTouch: 'проведіть пальцем по квітах',
-    tWorks: 'мої роботи', tPrices: 'скільки коштує', pricesSub: 'Точна ціна залежить від задачі — напиши, що треба, і я порахую.', order: 'замовити →',
+    tWorks: 'мої роботи', tPrices: 'скільки коштує', pricesSub: 'Точна ціна залежить від задачі — напиши, що треба, і я порахую.', order: 'замовити →', colSvc: 'послуга', colWhat: 'що це', colPrice: 'ціна', incl: 'Що входить', term: 'Термін', forWhom: 'Кому підходить', example: 'Приклад', priceNote: '«від» — мінімальна ціна. Підсумок залежить від обсягу: кількості сторінок, мов і функцій. Натисніть на рядок, щоб побачити, що входить.',
     tProcess: 'як я працюю', chips: ['зазвичай 3–10 днів', 'передоплата 50%', '2 правки безкоштовно', 'адаптив під телефон'],
     tContact: 'є проєкт?', contactSub: 'Напиши, що треба — відповім і запропоную, як це може виглядати.', ig: 'Написати в Instagram', seeWorks: 'Дивитися роботи',
     foot: 'Сайти в роботах — демонстраційні проєкти.', count: n => `${n} ${n === 1 ? 'сайт' : n < 5 ? 'сайти' : 'сайтів'}`, open: 'відкрити ↗', mdSub: 'Натисніть на сайт — він відкриється в новій вкладці.' },
@@ -411,7 +457,14 @@ const T = {
     $('#works-list').innerHTML = WORKS.map((w, i) => `<button class="work rv" type="button" data-work="${i}">
       <div class="fan${w.fan.length === 1 ? ' one' : ''}">${w.fan.map(id => `<img src="shots/${id}.webp" alt="" loading="lazy">`).join('')}</div>
       <div class="bd"><small>${t.count(w.ids.length)}</small><h3>${esc(w[lang][0])}</h3><div class="ft"><p>${esc(w[lang][1])}</p><span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></div></div></button>`).join('');
-    $('#price-list').innerHTML = PRICES.map(p => `<div class="prow"><b>${esc(p[lang][0])}</b><span>${esc(p[lang][1])}</span><span class="pr">${esc(p[lang][2])}</span><a href="#contact">${t.order}</a></div>`).join('');
+    $('#price-list').innerHTML = `<div class="phead" aria-hidden="true"><span>${t.colSvc}</span><span>${t.colWhat}</span><span>${t.colPrice}</span><span></span></div>` +
+      PRICES.map((p, i) => { const inf = PRICE_INFO[i][lang], ex = PRICE_INFO[i].ex, exUrl = ex === 'butterfly' ? '#top' : ex ? BASE + SITES[ex].path : '';
+        return `<div class="pitem"><button class="prow" type="button" aria-expanded="false" aria-controls="pd${i}"><b>${esc(p[lang][0])}</b><span>${esc(p[lang][1])}</span><span class="pr">${esc(p[lang][2])}</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="pdet" id="pd${i}" role="region"><div class="pin2">
+          <div><small>${t.incl}</small><ul>${inf[0].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div><small>${t.term}</small><p>${esc(inf[1])}</p><small>${t.forWhom}</small><p>${esc(inf[2])}</p></div>
+          <div class="pact">${exUrl ? `<a class="pex" href="${exUrl}"${ex === 'butterfly' ? '' : ' target="_blank" rel="noopener"'}>${t.example} ↗</a>` : ''}<a class="btn2 solid" href="#contact">${t.order}</a></div>
+        </div></div></div>`; }).join('') + `<p class="fine pnote">${t.priceNote}</p>`;
     $('#steps').innerHTML = STEPS.map((s, i) => `<div class="step${i === stepOn ? ' on' : ''}" data-step="${i}"><span class="n">0${i + 1}</span><b>${esc(s[lang][0])}</b><p>${esc(s[lang][1])}</p></div>`).join('');
     $('#chips').innerHTML = t.chips.map(c => `<span>${esc(c)}</span>`).join('');
     observe(); try { localStorage.setItem('bf-lang', lang); } catch (e) {}
@@ -419,6 +472,10 @@ const T = {
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; render(); }));
   const io = !reduce && 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' }) : null;
   function observe() { $$('.rv:not(.in)').forEach((el, i) => io ? (el.style.transitionDelay = (i % 3) * .1 + 's', io.observe(el)) : el.classList.add('in')); }
+
+  document.addEventListener('click', e => { const b = e.target.closest('.prow[aria-controls]'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); b.parentElement.classList.toggle('open', open);
+    setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 520); });
 
   /* process: the highlight walks through the steps; hovering takes over */
   let stepOn = 0, stepT = 0, stepHover = false;
