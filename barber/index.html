@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ГРАНЬ — барбершоп</title>
-<meta name="description" content="ГРАНЬ — мужские стрижки, бритьё опасной бритвой и уход за бородой. Демонстрационный первый экран сайта.">
+<title>BARBERSHOP — мужские стрижки и бритьё</title>
+<meta name="description" content="BARBERSHOP — мужские стрижки, бритьё опасной бритвой и уход за бородой. Демонстрационный первый экран сайта.">
 <meta name="theme-color" content="#141216">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hdr.scrolled{background:rgba(20,18,22,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-color:rgba(244,241,236,.08)}
 .hdr .in{display:flex;align-items:center;gap:28px;height:76px;padding:0 clamp(18px,4vw,56px);transition:height .45s var(--ease)}
 .hdr.scrolled .in{height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.32em;font-size:17px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.26em;font-size:16px;white-space:nowrap}
 .logo svg{width:26px;height:26px}
 .city{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);padding-left:22px;border-left:1px solid var(--line)}
 .city svg{width:14px;height:14px}
@@ -146,7 +146,7 @@ main.rest{position:relative;background:var(--bg)}
 .stub{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:20px 40px;padding:64px clamp(18px,7vw,120px);border-top:1px solid rgba(244,241,236,.07);scroll-margin-top:64px}
 .stub h2{margin:0;font-size:22px;font-weight:800}
 .stub p{margin:0;color:var(--mute);max-width:560px}
-.credits{padding:34px clamp(18px,7vw,120px) 44px;border-top:1px solid rgba(244,241,236,.07);font-size:13px;color:rgba(244,241,236,.46)}
+.credits{margin:0;padding:0 0 16px;font-size:13px;color:rgba(244,241,236,.46)}
 .credits a{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- sections ---------- */
@@ -208,6 +208,56 @@ main.rest{position:relative;background:var(--bg)}
 .ct-cta>p:first-child{margin:0 0 22px;color:var(--mute)}
 .cta.solid{background:#fff;color:#141216;width:100%;justify-content:center}
 .cta.solid:hover{background:var(--brass);border-color:var(--brass)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding:28px 24px 26px 0;border-top:1px solid var(--line);counter-increment:st}
+.steps li:before{content:"0" counter(st);display:block;margin-bottom:18px;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--brass)}
+.steps li:after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--brass);transition:width 1.2s var(--ease)}
+.steps li.in:after{width:48px}
+.steps b{display:block;margin-bottom:8px;font-size:19px}
+.steps span{display:block;color:var(--mute);font-size:15px}
+.steps em{font-style:normal;color:rgba(244,241,236,.46);font-size:13px;display:block;margin-top:14px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{position:relative;padding:30px;border-radius:6px;background:linear-gradient(150deg,#241f22,#171418);border:1px solid rgba(201,164,106,.22);overflow:hidden}
+.offer:before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(201,164,106,.25)}
+.offer .big{display:block;margin-bottom:16px;font-size:44px;font-weight:800;line-height:1;color:var(--brass);letter-spacing:-.02em}
+.offer b{display:block;font-size:19px;margin-bottom:8px}
+.offer p{margin:0;color:var(--mute);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal figure{position:relative;margin:0;overflow:hidden;border-radius:6px;background:#1b181d}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(4){grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.05);transition:transform 1.4s var(--ease),filter .8s}
+.gal figure:hover img{transform:scale(1.05);filter:saturate(.95)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{display:grid;grid-template-columns:86px 1fr;gap:20px;align-items:center;padding:22px;border:1px solid rgba(244,241,236,.1);border-radius:6px;background:#19161a;transition:border-color .4s}
+.prod:hover{border-color:rgba(244,241,236,.28)}
+.jar{position:relative;display:grid;place-items:center;height:104px;margin-top:6px;border-radius:10px;background:linear-gradient(180deg,#2b2528,#1c181b);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.jar:before{content:"";position:absolute;left:12%;right:12%;top:-6px;height:14px;border-radius:5px 5px 2px 2px;background:var(--cap,#c9a46a)}
+.jar span{font-size:10px;font-weight:800;letter-spacing:.18em;color:rgba(244,241,236,.7);writing-mode:vertical-rl;transform:rotate(180deg)}
+.prod b{display:block;font-size:17px}
+.prod small{display:block;margin:4px 0 12px;color:var(--mute);font-size:14px}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prod .row strong{font-size:16px}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gift{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.6;padding:22px;border-radius:10px;background:linear-gradient(135deg,#2a2326 0%,#151216 60%),#151216;border:1px solid rgba(201,164,106,.35);overflow:hidden}
+.gift:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,236,205,.09) 45%,transparent 60%);transform:translateX(-100%);transition:transform 1.2s var(--ease)}
+.gift:hover:after{transform:translateX(100%)}
+.gift .gl{font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--brass)}
+.gift strong{font-size:30px;font-weight:800;line-height:1.05}
+.gift .row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:13px}
+.faq{max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-weight:400;transition:transform .4s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;max-width:680px;color:var(--mute)}
+.foot{padding:48px clamp(18px,7vw,120px) 10px;border-top:1px solid rgba(244,241,236,.07)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:20px 34px;margin-bottom:24px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mute)}
+.foot-nav a:hover,.ig:hover{color:#fff}
+.ig{margin-left:auto;font-size:14px;font-weight:700;color:var(--mute)}
 /* cart lines */
 .lines{flex:1;overflow:auto}
 .line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(244,241,236,.08)}
@@ -241,7 +291,9 @@ main.rest{position:relative;background:var(--bg)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){.nav{gap:18px}.city{display:none}.team{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.svc{grid-template-columns:1fr}.card{min-height:380px}.ct-grid{grid-template-columns:1fr}}
+@media (max-width:1100px){.steps,.gifts{grid-template-columns:repeat(2,1fr)}.shop{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}.gal figure:nth-child(4){grid-row:auto}}
+@media (max-width:860px){.svc,.offers{grid-template-columns:1fr}.card{min-height:380px}.ct-grid{grid-template-columns:1fr}.shop{grid-template-columns:1fr}}
+@media (max-width:520px){.steps,.gifts{grid-template-columns:1fr}.gal{grid-auto-rows:160px}.ig{margin-left:0}}
 @media (max-width:520px){.team{grid-template-columns:1fr}}
 @media (max-width:900px){
   .nav,.hdr .tools .lang{display:none}
@@ -281,9 +333,9 @@ main.rest{position:relative;background:var(--bg)}
 
 <header class="hdr" id="hdr">
   <div class="in">
-    <a class="logo" href="#top" aria-label="ГРАНЬ — на главную">
+    <a class="logo" href="#top" aria-label="BARBERSHOP — на главную">
       <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 21 21 4M7 4h14v14"/><path d="M4 21l4-1 1-4" stroke-linejoin="round"/></svg>
-      ГРАНЬ
+      BARBERSHOP
     </a>
     <span class="city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span data-i="city">Киев</span></span>
     <nav aria-label="Основное меню" data-i-aria="navLabel">
@@ -291,6 +343,7 @@ main.rest{position:relative;background:var(--bg)}
         <li><a href="#prices" data-i="prices">Цены</a></li>
         <li><a href="#barbers" data-i="barbers">Барберы</a></li>
         <li><a href="#services" data-i="services">Услуги</a></li>
+        <li><a href="#shop" data-i="shop">Магазин</a></li>
         <li><a href="#reviews" data-i="reviews">Отзывы</a></li>
         <li><a href="#contacts" data-i="contacts">Контакты</a></li>
       </ul>
@@ -313,6 +366,7 @@ main.rest{position:relative;background:var(--bg)}
   <a href="#prices" data-i="prices">Цены</a>
   <a href="#barbers" data-i="barbers">Барберы</a>
   <a href="#services" data-i="services">Услуги</a>
+  <a href="#shop" data-i="shop">Магазин</a>
   <a href="#reviews" data-i="reviews">Отзывы</a>
   <a href="#contacts" data-i="contacts">Контакты</a>
   <span class="city"><span data-i="city">Киев</span></span>
@@ -344,7 +398,7 @@ main.rest{position:relative;background:var(--bg)}
   </aside>
 
   <div class="copy">
-    <p class="eyebrow rv" data-i="eyebrow">Барбершоп</p>
+    <p class="eyebrow rv" data-i="eyebrow">Мужские стрижки · Киев</p>
     <h1 class="rv" id="h1" data-i="h1">Стрижка, после которой хочется выпрямить спину</h1>
     <p class="lead rv" data-i="lead">Мужские стрижки, бритьё опасной бритвой и уход за бородой. Без спешки — один мастер, один гость.</p>
     <button class="cta rv" type="button" data-book><span data-i="book">Записаться</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
@@ -360,10 +414,21 @@ main.rest{position:relative;background:var(--bg)}
     <ul class="incl rv2" id="incl"></ul>
   </section>
 
+  <section class="sec" id="visit" aria-labelledby="vs-t">
+    <div class="sec-h rv2"><p class="kick" data-i="vsKick">Визит</p><h2 id="vs-t" data-i="vsTitle">Как проходит час в кресле</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
   <section class="sec" id="prices" aria-labelledby="pr-t">
     <div class="sec-h rv2"><p class="kick" data-i="prKick">Цены</p><h2 id="pr-t" data-i="prTitle">Прайс без звёздочек</h2><p class="sub" data-i="prSub">Цена зависит только от уровня мастера. Нажмите «+», чтобы собрать визит, — время и сумма посчитаются сами.</p></div>
     <div class="tabs rv2" role="tablist" id="prTabs"></div>
     <div class="ptable rv2" id="prTable" role="tabpanel"></div>
+  </section>
+
+  <section class="sec" id="offers" aria-labelledby="of-t">
+    <div class="sec-h rv2"><p class="kick" data-i="ofKick">Акции</p><h2 id="of-t" data-i="ofTitle">Поводы зайти чаще</h2></div>
+    <div class="offers" id="offersList"></div>
+    <p class="fine" data-i="ofNote">Условия акций — пример для демо: барбершоп задаёт свои.</p>
   </section>
 
   <section class="sec" id="barbers" aria-labelledby="bb-t">
@@ -372,8 +437,29 @@ main.rest{position:relative;background:var(--bg)}
     <p class="fine" data-i="bbNote">Имена и стаж — пример для демо-версии сайта.</p>
   </section>
 
+  <section class="sec" id="gallery" aria-labelledby="gl-t">
+    <div class="sec-h rv2"><p class="kick" data-i="glKick">Атмосфера</p><h2 id="gl-t" data-i="glTitle">Дерево, сталь и горячие полотенца</h2></div>
+    <div class="gal" id="gal"></div>
+    <p class="fine" data-i="glNote">Фото — Pexels, для демо. В рабочей версии здесь будут снимки самого барбершопа.</p>
+  </section>
+
+  <section class="sec" id="shop" aria-labelledby="sh-t">
+    <div class="sec-h rv2"><p class="kick" data-i="shop">Магазин</p><h2 id="sh-t" data-i="shTitle">Уход, чтобы стрижка жила дольше</h2><p class="sub" data-i="shSub">Средства, которыми работают мастера. Добавьте в корзину — заберёте в салоне после визита.</p></div>
+    <div class="shop" id="shopList"></div>
+  </section>
+
+  <section class="sec" id="gifts" aria-labelledby="gf-t">
+    <div class="sec-h rv2"><p class="kick" data-i="gfKick">Сертификаты</p><h2 id="gf-t" data-i="gfTitle">Подарок, который точно подойдёт</h2><p class="sub" data-i="gfSub">Электронный сертификат на сумму или на услугу. Действует 6 месяцев, можно передать другому человеку.</p></div>
+    <div class="gifts" id="giftList"></div>
+  </section>
+
   <section class="sec" id="reviews" aria-labelledby="rv-t">
     <div class="sec-h rv2"><p class="kick" data-i="reviews">Отзывы</p><h2 id="rv-t" data-i="rvTitle">Отзывы появятся после запуска</h2><p class="sub" data-i="stubReviews">Здесь будут только настоящие отзывы гостей — в демо мы их не придумываем.</p></div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="fq-t">
+    <div class="sec-h rv2"><p class="kick">FAQ</p><h2 id="fq-t" data-i="fqTitle">Частые вопросы</h2></div>
+    <div class="faq" id="faqList"></div>
   </section>
 
   <section class="sec contacts" id="contacts" aria-labelledby="ct-t">
@@ -388,7 +474,17 @@ main.rest{position:relative;background:var(--bg)}
       <div class="ct-cta"><p data-i="ctLead">Выберите услугу и мастера — мы перезвоним, чтобы подтвердить время.</p><button class="cta" type="button" data-book><span data-i="book">Записаться</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button><p class="fine" data-i="ctNote">Адрес и телефон — заглушки: их заменяют на данные клиента.</p></div>
     </div>
   </section>
-  <p class="credits"><span data-i="credits">Демонстрационный сайт. Видео — бесплатные клипы Pexels:</span> <span id="creditList"></span>.</p>
+  <footer class="foot">
+    <div class="foot-top">
+      <a class="logo" href="#top">BARBERSHOP</a>
+      <nav class="foot-nav" aria-label="Разделы" data-i-aria="sections">
+        <a href="#services" data-i="services">Услуги</a><a href="#prices" data-i="prices">Цены</a><a href="#barbers" data-i="barbers">Барберы</a><a href="#shop" data-i="shop">Магазин</a><a href="#gifts" data-i="gfKick">Сертификаты</a><a href="#faq">FAQ</a><a href="#contacts" data-i="contacts">Контакты</a>
+      </nav>
+      <a class="ig" href="https://www.instagram.com/_bilohor_/" target="_blank" rel="noopener">Instagram @_bilohor_</a>
+    </div>
+    <p class="credits"><span data-i="credits">Демонстрационный сайт. Видео — бесплатные клипы Pexels:</span> <span id="creditList"></span>.</p>
+    <p class="credits">© 2026 BARBERSHOP · <span data-i="madeBy">Дизайн и разработка: Білогор С.В.</span></p>
+  </footer>
 </main>
 
 <div class="dim" id="dim"></div>
@@ -437,7 +533,7 @@ main.rest{position:relative;background:var(--bg)}
 
 <script>
 /* =====================================================================
-   ГРАНЬ — hero. Plain JS, no libraries.
+   BARBERSHOP — site. Plain JS, no libraries.
    ЗАМЕНА ВИДЕО: поменяйте ссылки в CLIPS и PREVIEW. Остальное трогать не нужно.
    ===================================================================== */
 const CLIPS = [
@@ -497,6 +593,45 @@ const BARBERS = [
   { id: 'denys', top: false, yrs: 4, ru: ['Денис', 'Барбер', 'Борода любой длины: от лёгкой щетины до объёмной формы.'], uk: ['Денис', 'Барбер', 'Борода будь-якої довжини: від легкої щетини до об’ємної форми.'] },
   { id: 'oleg',  top: false, yrs: 3, ru: ['Олег', 'Барбер', 'Терпелив с детьми и с теми, кто впервые пришёл в барбершоп.'], uk: ['Олег', 'Барбер', 'Терплячий із дітьми та з тими, хто вперше прийшов до барбершопу.'] },
 ];
+// магазин и сертификаты попадают в ту же корзину (min: 0 — без времени в кресле)
+const PRODUCTS = [
+  { id: 'p-pomade', kind: 'shop', vol: '100 ML', cap: '#c9a46a', price: 520, ru: ['Помада сильной фиксации', 'Блеск, классический пробор'], uk: ['Помада сильної фіксації', 'Блиск, класичний проділ'] },
+  { id: 'p-clay',   kind: 'shop', vol: '75 ML',  cap: '#8b8178', price: 560, ru: ['Матовая глина', 'Текстура без блеска на весь день'], uk: ['Матова глина', 'Текстура без блиску на весь день'] },
+  { id: 'p-oil',    kind: 'shop', vol: '30 ML',  cap: '#6f4a2f', price: 430, ru: ['Масло для бороды', 'Кедр и бергамот, смягчает щетину'], uk: ['Олія для бороди', 'Кедр і бергамот, пом’якшує щетину'] },
+  { id: 'p-balm',   kind: 'shop', vol: '60 ML',  cap: '#a3876a', price: 390, ru: ['Бальзам для бороды', 'Лёгкая фиксация и уход'], uk: ['Бальзам для бороди', 'Легка фіксація й догляд'] },
+  { id: 'p-shamp',  kind: 'shop', vol: '250 ML', cap: '#3f4a50', price: 450, ru: ['Шампунь для волос и бороды', 'Мягкое очищение каждый день'], uk: ['Шампунь для волосся й бороди', 'М’яке очищення щодня'] },
+  { id: 'p-after',  kind: 'shop', vol: '100 ML', cap: '#5a6b5d', price: 480, ru: ['Лосьон после бритья', 'Успокаивает кожу, без жжения'], uk: ['Лосьйон після гоління', 'Заспокоює шкіру, без печіння'] },
+];
+const GIFTS = [
+  { id: 'g-1000', kind: 'gift', price: 1000, ru: ['1 000 ₴', 'На любые услуги'], uk: ['1 000 ₴', 'На будь-які послуги'] },
+  { id: 'g-2000', kind: 'gift', price: 2000, ru: ['2 000 ₴', 'Стрижка + борода с запасом'], uk: ['2 000 ₴', 'Стрижка + борода із запасом'] },
+  { id: 'g-ritual', kind: 'gift', price: 1500, ru: ['Полный ритуал', 'Стрижка, бритьё, уход для лица'], uk: ['Повний ритуал', 'Стрижка, гоління, догляд за обличчям'] },
+  { id: 'g-dad', kind: 'gift', price: 1100, ru: ['Отец + сын', 'Две стрижки в одно время'], uk: ['Батько + син', 'Дві стрижки в один час'] },
+];
+const STEPS = [
+  { ru: ['Кофе и пять минут тишины', 'Встречаем, предлагаем кофе, чай или лимонад. Никто не торопит.', '~5 мин'], uk: ['Кава та п’ять хвилин тиші', 'Зустрічаємо, пропонуємо каву, чай або лимонад. Ніхто не квапить.', '~5 хв'] },
+  { ru: ['Консультация', 'Обсуждаем форму, тип волос и как вы укладываетесь дома.', '~5 мин'], uk: ['Консультація', 'Обговорюємо форму, тип волосся й те, як ви укладаєтеся вдома.', '~5 хв'] },
+  { ru: ['Работа мастера', 'Мытьё головы, стрижка, при желании — борода и горячее полотенце.', '40–60 мин'], uk: ['Робота майстра', 'Миття голови, стрижка, за бажанням — борода й гарячий рушник.', '40–60 хв'] },
+  { ru: ['Укладка и советы', 'Показываем, как повторить укладку, и записываем на следующий раз.', '~5 мин'], uk: ['Укладка й поради', 'Показуємо, як повторити укладку, і записуємо на наступний раз.', '~5 хв'] },
+];
+const OFFERS = [
+  { big: '6 = 0', ru: ['Каждая 6-я стрижка — в подарок', 'Отмечаем визиты в электронной карте гостя. Ничего не нужно носить с собой.'], uk: ['Кожна 6-та стрижка — у подарунок', 'Відмічаємо візити в електронній картці гостя. Нічого не треба носити з собою.'] },
+  { big: '−15%', ru: ['Студентам по будням до 14:00', 'Покажите студенческий — скидка на стрижки и бороду.'], uk: ['Студентам у будні до 14:00', 'Покажіть студентський — знижка на стрижки й бороду.'] },
+  { big: '+1', ru: ['Приведи друга', 'Другу −20% на первый визит, вам — укладка в подарок.'], uk: ['Приведи друга', 'Другові −20% на перший візит, вам — укладка в подарунок.'] },
+];
+const GALLERY = [
+  { id: 32329615, ru: 'Стрижка', uk: 'Стрижка' }, { id: 2014808, ru: 'Бритьё', uk: 'Гоління' }, { id: 4627333, ru: 'Опасная бритва', uk: 'Небезпечна бритва' },
+  { id: 3998407, ru: 'Мастер за работой', uk: 'Майстер за роботою' }, { id: 33448216, ru: 'Машинка', uk: 'Машинка' }, { id: 4625626, ru: 'Кресло', uk: 'Крісло' },
+  { id: 16474397, ru: 'Вывеска вечером', uk: 'Вивіска ввечері' },
+];
+const FAQS = [
+  { ru: ['Можно прийти без записи?', 'Да, если есть свободный мастер. Но лучше записаться — тогда время точно ваше, а ждать не придётся.'], uk: ['Можна прийти без запису?', 'Так, якщо є вільний майстер. Але краще записатися — тоді час точно ваш і не доведеться чекати.'] },
+  { ru: ['Стрижёте детей?', 'Да, с 4 лет. Для детей есть отдельная услуга, мультфильмы на планшете и терпеливый Олег.'], uk: ['Стрижете дітей?', 'Так, з 4 років. Для дітей є окрема послуга, мультики на планшеті та терплячий Олег.'] },
+  { ru: ['Что если я опаздываю?', 'Напишите или позвоните. До 15 минут — успеем всё. Больше — предложим ближайшее свободное время.'], uk: ['Що, якщо я запізнююся?', 'Напишіть або зателефонуйте. До 15 хвилин — встигнемо все. Більше — запропонуємо найближчий вільний час.'] },
+  { ru: ['Как отменить или перенести запись?', 'Сообщите хотя бы за 3 часа — перенесём без вопросов.'], uk: ['Як скасувати чи перенести запис?', 'Повідомте хоча б за 3 години — перенесемо без питань.'] },
+  { ru: ['Можно оплатить картой?', 'Да: карта, Apple Pay, Google Pay или наличные. Оплата — после услуги.'], uk: ['Можна оплатити карткою?', 'Так: картка, Apple Pay, Google Pay або готівка. Оплата — після послуги.'] },
+  { ru: ['Как работает сертификат?', 'Покупаете онлайн или в салоне, получаете код. Действует 6 месяцев, его можно подарить.'], uk: ['Як працює сертифікат?', 'Купуєте онлайн або в салоні, отримуєте код. Діє 6 місяців, його можна подарувати.'] },
+];
 const FEATURED = [
   { id: 'cut',   img: 'https://images.pexels.com/videos/7697073/adult-barber-barber-shop-barbering-7697073.jpeg?auto=compress&cs=tinysrgb&w=900' },
   { id: 'royal', img: 'https://images.pexels.com/videos/7426308/pexels-photo-7426308.jpeg?auto=compress&cs=tinysrgb&w=900' },
@@ -505,7 +640,7 @@ const FEATURED = [
 
 const T = {
   ru: { skip:'Перейти к содержанию', city:'Киев', prices:'Цены', barbers:'Барберы', services:'Услуги', reviews:'Отзывы', contacts:'Контакты',
-    eyebrow:'Барбершоп', h1:'Стрижка, после которой хочется выпрямить спину',
+    eyebrow:'Мужские стрижки · Киев', h1:'Стрижка, после которой хочется выпрямить спину',
     lead:'Мужские стрижки, бритьё опасной бритвой и уход за бородой. Без спешки — один мастер, один гость.',
     book:'Записаться', more:'Подробнее', pvTitle:'Один день в барбершопе',
     stub:'Этот раздел появится в полной версии сайта. Сейчас готов только первый экран — это демо.',
@@ -523,13 +658,18 @@ const T = {
     rvTitle:'Отзывы появятся после запуска',
     ctTitle:'Приходите — кофе уже варится', ctHours:'Часы работы', ctHoursV:'Ежедневно 10:00–21:00', ctAddr:'Адрес', ctAddrV:'Киев · адрес вашего барбершопа', ctPhone:'Телефон',
     ctLead:'Выберите услугу и мастера — мы перезвоним, чтобы подтвердить время.', ctNote:'Адрес и телефон — заглушки: их заменяют на данные клиента.',
+    shop:'Магазин', vsKick:'Визит', vsTitle:'Как проходит час в кресле', ofKick:'Акции', ofTitle:'Поводы зайти чаще', ofNote:'Условия акций — пример для демо: барбершоп задаёт свои.',
+    glKick:'Атмосфера', glTitle:'Дерево, сталь и горячие полотенца', glNote:'Фото — Pexels, для демо. В рабочей версии здесь будут снимки самого барбершопа.',
+    shTitle:'Уход, чтобы стрижка жила дольше', shSub:'Средства, которыми работают мастера. Добавьте в корзину — заберёте в салоне после визита.',
+    gfKick:'Сертификаты', gfTitle:'Подарок, который точно подойдёт', gfSub:'Электронный сертификат на сумму или на услугу. Действует 6 месяцев, можно передать другому человеку.', gfValid:'6 месяцев',
+    fqTitle:'Частые вопросы', sections:'Разделы', madeBy:'Дизайн и разработка: Білогор С.В.', toCartBtn:'В корзину', inCartBtn:'В корзине ✓', pickup:'Заберёте в салоне', giftItem:'Подарочный сертификат',
     total:'Итого', bookSel:'Записаться на выбранное', cartTime:m=>`Примерно ${m} мин · цены барбера, у топ-барбера дороже`, cartEmptyL:'Пока пусто. Добавьте услуги из прайса.',
     bkTitle:'Запись', bkDemo:'Демо-форма: заявка никуда не отправляется.', fName:'Имя', eName:'Укажите имя', fPhone:'Телефон', ePhone:'Нужен номер для подтверждения',
     fBarber:'Мастер', anyBarber:'Любой свободный', fService:'Услуга', eService:'Выберите услугу', pickSvc:'Выберите услугу', fDate:'Дата', eDate:'Выберите дату', fTime:'Время', eTime:'Выберите время', pickTime:'Выберите время',
     sumL:m=>`К оплате в салоне · ${m} мин`, send:'Отправить заявку', sending:'Отправляем…', doneT:n=>`${n}, ждём вас`, doneX:(d,t,b)=>`${d}, ${t}. Мастер: ${b}.`, doneNote:'Это демо: запись не создана, данные никуда не отправлены.', ok:'Хорошо', close:'Закрыть', toCart:'В корзине',
-    cartAria:n=>`Корзина: ${n} позиций`, open:'Открыть меню', close:'Закрыть меню', dur:'Длительность', title:'ГРАНЬ — барбершоп' },
+    cartAria:n=>`Корзина: ${n} позиций`, open:'Открыть меню', close:'Закрыть меню', dur:'Длительность', title:'BARBERSHOP — мужские стрижки и бритьё' },
   uk: { skip:'Перейти до змісту', city:'Київ', prices:'Ціни', barbers:'Барбери', services:'Послуги', reviews:'Відгуки', contacts:'Контакти',
-    eyebrow:'Барбершоп', h1:'Стрижка, після якої хочеться випрямити спину',
+    eyebrow:'Чоловічі стрижки · Київ', h1:'Стрижка, після якої хочеться випрямити спину',
     lead:'Чоловічі стрижки, гоління небезпечною бритвою та догляд за бородою. Без поспіху — один майстер, один гість.',
     book:'Записатися', more:'Детальніше', pvTitle:'Один день у барбершопі',
     stub:'Цей розділ з’явиться в повній версії сайту. Зараз готовий лише перший екран — це демо.',
@@ -547,11 +687,16 @@ const T = {
     rvTitle:'Відгуки з’являться після запуску',
     ctTitle:'Приходьте — кава вже вариться', ctHours:'Години роботи', ctHoursV:'Щодня 10:00–21:00', ctAddr:'Адреса', ctAddrV:'Київ · адреса вашого барбершопу', ctPhone:'Телефон',
     ctLead:'Оберіть послугу й майстра — ми передзвонимо, щоб підтвердити час.', ctNote:'Адреса й телефон — заглушки: їх замінюють на дані клієнта.',
+    shop:'Магазин', vsKick:'Візит', vsTitle:'Як минає година в кріслі', ofKick:'Акції', ofTitle:'Приводи зазирати частіше', ofNote:'Умови акцій — приклад для демо: барбершоп задає свої.',
+    glKick:'Атмосфера', glTitle:'Дерево, сталь і гарячі рушники', glNote:'Фото — Pexels, для демо. У робочій версії тут будуть знімки самого барбершопу.',
+    shTitle:'Догляд, щоб стрижка жила довше', shSub:'Засоби, якими працюють майстри. Додайте в кошик — заберете в салоні після візиту.',
+    gfKick:'Сертифікати', gfTitle:'Подарунок, який точно підійде', gfSub:'Електронний сертифікат на суму або на послугу. Діє 6 місяців, його можна передати іншій людині.', gfValid:'6 місяців',
+    fqTitle:'Часті питання', sections:'Розділи', madeBy:'Дизайн і розробка: Білогор С.В.', toCartBtn:'У кошик', inCartBtn:'У кошику ✓', pickup:'Заберете в салоні', giftItem:'Подарунковий сертифікат',
     total:'Разом', bookSel:'Записатися на обране', cartTime:m=>`Приблизно ${m} хв · ціни барбера, у топ-барбера дорожче`, cartEmptyL:'Поки порожньо. Додайте послуги з прайсу.',
     bkTitle:'Запис', bkDemo:'Демо-форма: заявка нікуди не надсилається.', fName:'Ім’я', eName:'Вкажіть ім’я', fPhone:'Телефон', ePhone:'Потрібен номер для підтвердження',
     fBarber:'Майстер', anyBarber:'Будь-який вільний', fService:'Послуга', eService:'Оберіть послугу', pickSvc:'Оберіть послугу', fDate:'Дата', eDate:'Оберіть дату', fTime:'Час', eTime:'Оберіть час', pickTime:'Оберіть час',
     sumL:m=>`До сплати в салоні · ${m} хв`, send:'Надіслати заявку', sending:'Надсилаємо…', doneT:n=>`${n}, чекаємо на вас`, doneX:(d,t,b)=>`${d}, ${t}. Майстер: ${b}.`, doneNote:'Це демо: запис не створено, дані нікуди не надіслані.', ok:'Добре', close:'Закрити', toCart:'У кошику',
-    cartAria:n=>`Кошик: ${n} позицій`, open:'Відкрити меню', close:'Закрити меню', dur:'Тривалість', title:'ГРАНЬ — барбершоп' }
+    cartAria:n=>`Кошик: ${n} позицій`, open:'Відкрити меню', close:'Закрити меню', dur:'Тривалість', title:'BARBERSHOP — чоловічі стрижки та гоління' }
 };
 
 (() => {
@@ -685,8 +830,8 @@ const T = {
     .map(c => `<a href="${c.page}" target="_blank" rel="noopener">${c.author}</a>`).join(', ');
 
   /* ---------- content: services, prices, team, cart, booking ---------- */
-  const SV = Object.fromEntries(SERVICES.map(x => [x.id, x])), BB = Object.fromEntries(BARBERS.map(x => [x.id, x]));
-  const nm = x => x[lang][0], money = n => n.toLocaleString('uk-UA').replace(/\u00a0/g, ' ') + ' ₴';
+  const SV = Object.fromEntries([...SERVICES, ...PRODUCTS.map(p => ({ ...p, min: 0, top: p.price })), ...GIFTS.map(g => ({ ...g, min: 0, top: g.price }))].map(x => [x.id, x])), BB = Object.fromEntries(BARBERS.map(x => [x.id, x]));
+  const nm = x => x[lang][0], full = x => x.kind === 'gift' ? `${T[lang].giftItem}: ${x[lang][0]}` : x[lang][0], money = n => n.toLocaleString('uk-UA').replace(/\u00a0/g, ' ') + ' ₴';
   let tab = 'hair', cartIds = [];
   try { cartIds = JSON.parse(localStorage.getItem('gran-cart') || '[]').filter(id => SV[id]); } catch (e) {}
   const saveCart = () => { try { localStorage.setItem('gran-cart', JSON.stringify(cartIds)); } catch (e) {} };
@@ -704,21 +849,31 @@ const T = {
     $('#team').innerHTML = BARBERS.map(b => `<article class="bb rv2"><span class="mono" aria-hidden="true">${b[lang][0][0]}</span><h3>${esc(b[lang][0])}</h3><p class="role">${esc(b[lang][1])}</p><p>${esc(b[lang][2])}</p><div class="yrs"><span>${t.yrs(b.yrs)}</span><button type="button" data-book data-barber="${b.id}">${t.pick} →</button></div></article>`).join(''); }
   function renderCart() { const t = T[lang], n = cartIds.length;
     $('#cartCount').textContent = n; $('#cartBtn').setAttribute('aria-label', t.cartAria(n));
-    $('#cartLines').innerHTML = n ? cartIds.map(id => { const x = SV[id]; return `<div class="line"><div>${esc(nm(x))}<small>${x.min} ${t.min}</small></div><b>${money(x.price)}</b><button class="rm" type="button" data-rm="${id}" aria-label="${esc(t.remA(nm(x)))}">✕</button></div>`; }).join('') : `<p class="empty">${t.cartEmptyL}</p>`;
+    $('#cartLines').innerHTML = n ? cartIds.map(id => { const x = SV[id]; const sub = x.kind === 'shop' ? t.pickup : x.kind === 'gift' ? t.giftItem : `${x.min} ${t.min}`; return `<div class="line"><div>${esc(nm(x))}<small>${sub}</small></div><b>${money(x.price)}</b><button class="rm" type="button" data-rm="${id}" aria-label="${esc(t.remA(nm(x)))}">✕</button></div>`; }).join('') : `<p class="empty">${t.cartEmptyL}</p>`;
     $('#cartFoot').hidden = !n;
     $('#cartSum').textContent = money(cartIds.reduce((a, id) => a + SV[id].price, 0));
-    $('#cartTime').textContent = t.cartTime(cartIds.reduce((a, id) => a + SV[id].min, 0)); }
-  function renderAll() { renderServices(); renderPrices(); renderTeam(); renderCart(); fillBookingSelects(); observeReveal(); }
-  function toggle(id) { const x = SV[id], i = cartIds.indexOf(id); if (i < 0) cartIds.push(id); else cartIds.splice(i, 1); saveCart(); renderPrices(); renderCart();
+    const mins = cartIds.reduce((a, id) => a + SV[id].min, 0); $('#cartTime').textContent = mins ? t.cartTime(mins) : ''; }
+  function renderExtras() { const t = T[lang];
+    $('#steps').innerHTML = STEPS.map(x => `<li class="rv2"><b>${esc(x[lang][0])}</b><span>${esc(x[lang][1])}</span><em>${esc(x[lang][2])}</em></li>`).join('');
+    $('#offersList').innerHTML = OFFERS.map(x => `<article class="offer rv2"><span class="big">${x.big}</span><b>${esc(x[lang][0])}</b><p>${esc(x[lang][1])}</p></article>`).join('');
+    if (!$('#gal').firstChild) $('#gal').innerHTML = GALLERY.map(g => `<figure class="rv2"><img src="https://images.pexels.com/photos/${g.id}/pexels-photo-${g.id}.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><figcaption data-cap="${g.id}"></figcaption></figure>`).join('');
+    GALLERY.forEach(g => { const c = $(`[data-cap="${g.id}"]`); c.textContent = g[lang]; c.previousElementSibling.alt = g[lang]; });
+    renderShop();
+    $('#faqList').innerHTML = FAQS.map(x => `<details class="rv2"><summary>${esc(x[lang][0])}</summary><p>${esc(x[lang][1])}</p></details>`).join(''); }
+  function renderShop() { const t = T[lang], btn = id => { const on = cartIds.includes(id); return `<button class="add" type="button" data-add="${id}" aria-pressed="${on}" aria-label="${esc((on ? t.remA : t.addA)(nm(SV[id])))}">${on ? '✓' : '+'}</button>`; };
+    $('#shopList').innerHTML = PRODUCTS.map(p => `<article class="prod rv2 in"><div class="jar" style="--cap:${p.cap}" aria-hidden="true"><span>${p.vol}</span></div><div><b>${esc(nm(p))}</b><small>${esc(p[lang][1])}</small><div class="row"><strong>${money(p.price)}</strong>${btn(p.id)}</div></div></article>`).join('');
+    $('#giftList').innerHTML = GIFTS.map(g => `<article class="gift rv2 in"><span class="gl">BARBERSHOP</span><div><strong>${esc(nm(g))}</strong><div class="row" style="margin-top:6px"><span>${esc(g[lang][1])}</span></div></div><div class="row"><span>${t.gfValid} · ${money(g.price)}</span>${btn(g.id)}</div></article>`).join(''); }
+  function renderAll() { renderServices(); renderPrices(); renderTeam(); renderExtras(); renderCart(); fillBookingSelects(); observeReveal(); }
+  function toggle(id) { const x = SV[id], i = cartIds.indexOf(id); if (i < 0) cartIds.push(id); else cartIds.splice(i, 1); saveCart(); renderPrices(); renderShop(); renderCart();
     const btn = $(`[data-add="${id}"]`); if (btn) { btn.classList.add('pop'); setTimeout(() => btn.classList.remove('pop'), 250); btn.focus(); }
-    toast(i < 0 ? T[lang].added(nm(x)) : T[lang].removed(nm(x))); }
+    toast(i < 0 ? T[lang].added(full(x)) : T[lang].removed(full(x))); }
   const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
   function observeReveal() { $$('.rv2:not(.in)').forEach((el, i) => { if (io) { el.style.transitionDelay = (i % 4) * .08 + 's'; io.observe(el); } else el.classList.add('in'); }); }
   let toastT; const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
   function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2200); }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-add]'); if (a) return toggle(a.dataset.add);
-    const r = e.target.closest('[data-rm]'); if (r) { cartIds = cartIds.filter(id => id !== r.dataset.rm); saveCart(); renderCart(); renderPrices(); const f = $('#cartLines .rm') || $('#cartX'); f.focus(); return; }
+    const r = e.target.closest('[data-rm]'); if (r) { cartIds = cartIds.filter(id => id !== r.dataset.rm); saveCart(); renderCart(); renderPrices(); renderShop(); const f = $('#cartLines .rm') || $('#cartX'); f.focus(); return; }
     const c = e.target.closest('[data-cat]'); if (c) { tab = c.dataset.cat; renderPrices(); $('#tab-' + tab).focus(); return; }
     const tl = e.target.closest('[data-tab]'); if (tl) { tab = tl.dataset.tab; renderPrices(); }
     const b = e.target.closest('[data-book]'); if (b) { e.preventDefault(); openBooking({ barber: b.dataset.barber }); }
@@ -740,7 +895,7 @@ const T = {
   const chosen = () => bkFromCart && cartIds.length ? cartIds : (fS.value ? [fS.value] : []);
   function updateSum() { const t = T[lang], ids = chosen(), top = fB.value && BB[fB.value].top;
     $('#fService').closest('.f').classList.toggle('hide', bkFromCart && cartIds.length > 0);
-    $('#bkChosen').innerHTML = bkFromCart ? cartIds.map(id => `<span>${esc(nm(SV[id]))}</span>`).join('') : '';
+    $('#bkChosen').innerHTML = bkFromCart ? cartIds.map(id => `<span>${esc(full(SV[id]))}</span>`).join('') : '';
     $('#bkSumLabel').textContent = t.sumL(ids.reduce((a, id) => a + SV[id].min, 0));
     $('#bkSum').textContent = money(ids.reduce((a, id) => a + (top ? SV[id].top : SV[id].price), 0)); }
   [fB, fS].forEach(el => el.addEventListener('change', updateSum));
