@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mira Lens — фотограф · шесть серий</title>
+<meta name="description" content="Mira Lens — портфолио фотографа: шесть серий, портреты, истории и съёмка для брендов. Демо-проект.">
+<meta name="theme-color" content="#F3F1EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23151515'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F3F1EC' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23F3F1EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F1EC;--text:#151515;--accent:#151515;--muted:#9A968E;--muted-ink:#6B675F;--line:rgba(21,21,21,.14);--light:#F3F1EC;
+  /* Instrument Serif без кириллицы — русские буквы берутся из Cormorant Garamond italic */
+  --fh:"Instrument Serif","Cormorant Garamond",Georgia,serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--ds:.45s;--dm:.8s;--pad:clamp(1rem,4vw,3.5rem);--max:1360px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 clamp(1rem,.95rem + .2vw,1.1rem)/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.serif{font-family:var(--fh);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-ink)}
+.wrap{max-width:var(--max);margin:0 auto}
+
+/* ШАПКА */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:1.2rem var(--pad);color:var(--light);mix-blend-mode:difference}
+.logo{font:italic 500 1.7rem/1 var(--fh);text-decoration:none}
+.mbtn{display:flex;align-items:center;gap:.8rem;min-height:44px;padding:0 .2rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.mbtn .ic{position:relative;width:28px;height:14px}
+.mbtn .ic i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .6s var(--ease)}
+.mbtn .ic i:first-child{top:3px}.mbtn .ic i:last-child{top:10px}
+.open .mbtn .ic i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.open .mbtn .ic i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mbtn .t{position:relative;display:inline-block;overflow:hidden;height:1.2em;line-height:1.2em}
+.mbtn .t span{display:block;transition:transform .6s var(--ease)}
+.open .mbtn .t span{transform:translateY(-100%)}
+
+/* МЕНЮ */
+.menu{position:fixed;inset:0;z-index:55;background:var(--text);color:var(--light);display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad) 3rem;
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
+.open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .8s var(--ease)}
+.menu ol{list-style:none;counter-reset:m}
+.menu li{counter-increment:m;overflow:hidden}
+.menu a{display:inline-flex;align-items:baseline;gap:1.2rem;text-decoration:none;font:italic 500 clamp(2.8rem,9vw,7rem)/1.05 var(--fh);transform:translateY(105%);transition:transform .8s var(--ease)}
+.menu a::before{content:"0" counter(m);font:400 .85rem/1 var(--fb);letter-spacing:.1em;color:var(--muted)}
+.open .menu a{transform:none}
+.open .menu li:nth-child(2) a{transition-delay:.05s}.open .menu li:nth-child(3) a{transition-delay:.1s}.open .menu li:nth-child(4) a{transition-delay:.15s}.open .menu li:nth-child(5) a{transition-delay:.2s}
+.menu a:hover{font-style:normal}
+.menu-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;color:var(--muted)}
+
+/* СЛАЙДЕР */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#222;color:var(--light);touch-action:pan-y}
+.stage{position:absolute;inset:0;z-index:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{object-fit:cover;opacity:0;transition:opacity 1.2s var(--ease)}
+.stage .fb.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.32));pointer-events:none}
+.hero-ui{position:absolute;inset:auto var(--pad) clamp(1.4rem,4vh,2.6rem);z-index:3;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem;pointer-events:none}
+.hero-ui > *{pointer-events:auto}
+.s-no{font:400 .85rem/1 var(--fb);letter-spacing:.14em;margin-bottom:.8rem;display:flex;gap:.6rem}
+.s-title{font:italic 500 clamp(3rem,9.5vw,9rem)/.95 var(--fh);letter-spacing:-.02em}
+.chars{display:inline-block}
+.chars .c{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.chars .c > span{display:inline-block;will-change:transform}
+.s-meta{margin-top:.8rem;font-size:.92rem;opacity:.9}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:1rem}
+.count{font:400 .9rem/1 var(--fb);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.count .cur{display:inline-block;overflow:hidden;height:1em;vertical-align:top}
+.dots{display:flex;gap:.2rem}
+.dots button{width:30px;height:44px;position:relative}
+.dots button::before{content:"";position:absolute;left:5px;right:5px;top:21px;height:2px;background:currentColor;opacity:.4;transform-origin:0 50%;transition:opacity var(--ds) var(--ease)}
+.dots button[aria-current="true"]::before{opacity:1}
+.arrows{display:flex;gap:.5rem}
+.arrows button{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(243,241,236,.5);transition:background-color var(--ds) var(--ease),color var(--ds) var(--ease)}
+.arrows button:hover{background:var(--light);color:var(--text)}
+.hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:0;pointer-events:none}
+/* курсор-надпись (и линза) */
+.cur-lbl{position:fixed;left:0;top:0;z-index:40;pointer-events:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--light);white-space:nowrap;
+  opacity:0;transition:opacity .3s var(--ease);mix-blend-mode:difference}
+.cur-lbl.on{opacity:1}
+.lens-ring{position:fixed;left:0;top:0;z-index:39;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(243,241,236,.55);pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.lens-ring.on{opacity:1}
+.has-lens .hero{cursor:none}
+.has-lens .hero a,.has-lens .hero button{cursor:pointer}
+/* спокойная альтернатива для сенсорных экранов: медленный «наезд» камеры */
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.touch .stage{animation:kb 16s ease-in-out infinite alternate}
+
+/* СЕКЦИИ */
+.sec{padding:clamp(5rem,11vw,10rem) var(--pad)}
+.sec-top{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.about p.big{font:italic 500 clamp(2.2rem,5.6vw,5.4rem)/1.08 var(--fh);letter-spacing:-.02em;max-width:22ch}
+.about p.big span{color:var(--muted)}
+.about-sub{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:clamp(2rem,5vw,4rem);color:var(--muted-ink);font-size:.95rem}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.plan{background:var(--bg);padding:clamp(1.5rem,3vw,2.6rem);display:flex;flex-direction:column;gap:1.2rem;min-height:30rem;transition:background-color var(--ds) var(--ease)}
+.plan:hover{background:#ECE9E2}
+.plan h3{font:italic 500 clamp(2.2rem,3.6vw,3.2rem)/1 var(--fh)}
+.plan .price{font:400 clamp(1.6rem,2.4vw,2.2rem)/1 var(--fb);letter-spacing:-.02em}
+.plan .price small{font-size:.9rem;color:var(--muted-ink);letter-spacing:0}
+.plan ul{list-style:none;border-top:1px solid var(--line);flex:1}
+.plan li{padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;min-height:50px;padding:0 1.4rem;border-radius:999px;background:var(--text);color:var(--light);text-decoration:none;font-size:.95rem;transition:transform var(--ds) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.rev{border-top:1px solid var(--text);padding-top:1.2rem;display:flex;flex-direction:column;gap:1.2rem}
+.rev blockquote{font:italic 500 clamp(1.5rem,2.2vw,2rem)/1.2 var(--fh)}
+.rev .who{font-size:.9rem;color:var(--muted-ink)}
+.tag{align-self:flex-start;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--muted)}
+.rev-note{margin-top:2rem;font-size:.9rem;color:var(--muted-ink)}
+
+.contacts .mail{display:inline-block;font:italic 500 clamp(2.4rem,8.4vw,8.4rem)/1 var(--fh);letter-spacing:-.03em;text-decoration:none;word-break:break-word;background:linear-gradient(var(--text),var(--text)) 0 96%/0 2px no-repeat;transition:background-size .8s var(--ease)}
+.contacts .mail:hover{background-size:100% 2px}
+.msg{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:clamp(2rem,5vw,3.5rem)}
+.msg button{min-height:50px;padding:0 1.4rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--text);display:inline-flex;align-items:center;gap:.8rem;transition:background-color var(--ds) var(--ease),color var(--ds) var(--ease)}
+.msg button:hover{background:var(--text);color:var(--light)}
+.msg button small{color:var(--muted-ink);transition:color var(--ds) var(--ease)}
+.msg button:hover small{color:var(--muted)}
+.c-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted-ink)}
+.toast{position:fixed;left:50%;bottom:1.5rem;z-index:70;transform:translate(-50%,150%);opacity:0;visibility:hidden;background:var(--text);color:var(--light);padding:.8rem 1.2rem;border-radius:999px;font-size:.9rem;transition:transform .5s var(--ease)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.foot{padding:2rem var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted-ink)}
+.foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+@media (max-width:900px){
+  .plans,.revs{grid-template-columns:minmax(0,1fr)}
+  .plan{min-height:0}
+}
+@media (max-width:640px){
+  .hero-ui{grid-template-columns:1fr}
+  .side{align-items:flex-start;flex-direction:row-reverse;justify-content:space-between;width:100%}
+  .arrows{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .stage .fb{transition-duration:.3s!important}
+}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+</head>
+<body>
+<header class="hdr" id="hdr">
+ <a class="logo" href="#top">Mira Lens</a>
+ <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span class="t"><span>Меню</span><span>Закрыть</span></span><span class="ic" aria-hidden="true"><i></i><i></i></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Разделы">
+ <ol><li><a href="#top">Серии</a></li><li><a href="#about">Обо мне</a></li><li><a href="#plans">Услуги</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#contacts">Контакты</a></li></ol>
+ <div class="menu-foot"><span>Киев · съёмки по всей Украине</span><span>hello@miralens.example</span></div>
+</nav>
+
+<main id="top">
+ <section class="hero" id="hero" aria-roledescription="слайдер" aria-label="Шесть серий фотографий">
+  <div class="stage" id="stage"></div>
+  <div class="hero-ui">
+   <div>
+    <p class="s-no"><span id="sNo">01</span><span aria-hidden="true">—</span><span>серия</span></p>
+    <h1 class="s-title" id="sTitle" aria-live="polite">Туман над водой</h1>
+    <p class="s-meta" id="sMeta">Днепр, октябрь · 24 кадра</p>
+   </div>
+   <div class="side">
+    <p class="count" aria-hidden="true"><span class="cur" id="cur">01</span> / 06</p>
+    <div class="dots" id="dots" role="tablist" aria-label="Серии"></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Предыдущая серия">←</button><button type="button" id="next" aria-label="Следующая серия">→</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec about" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+   <div class="sec-top label"><span id="h-about">Обо мне</span><span>01</span></div>
+   <p class="big">Я снимаю тишину между событиями: свет на воде, пыль в луче, людей, которые забыли о камере. <span>Двенадцать лет, шесть серий и ни одного постановочного кадра.</span></p>
+   <div class="about-sub"><span>Мира Ленская — вымышленный фотограф</span><span>Плёнка и цифра</span><span>Киев · выезды по Украине</span></div>
+  </div>
+ </section>
+
+ <section class="sec" id="plans" aria-labelledby="h-plans" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-top label"><span id="h-plans">Услуги и цены</span><span>02</span></div>
+   <div class="plans">
+    <article class="plan"><p class="label">Пакет 01</p><h3>Портрет</h3><p class="price">4 500 ₴ <small>/ съёмка</small></p>
+     <ul><li>2 часа на одной локации</li><li>30 кадров в авторской обработке</li><li>Галерея онлайн через 7 дней</li><li>Помощь с образом</li></ul>
+     <a class="btn" href="#contacts">Записаться <span aria-hidden="true">→</span></a></article>
+    <article class="plan"><p class="label">Пакет 02</p><h3>История</h3><p class="price">9 000 ₴ <small>/ съёмка</small></p>
+     <ul><li>4 часа, до трёх локаций</li><li>80 кадров в обработке</li><li>Пара, семья или друзья</li><li>Плёночный ролик в подарок</li></ul>
+     <a class="btn" href="#contacts">Записаться <span aria-hidden="true">→</span></a></article>
+    <article class="plan"><p class="label">Пакет 03</p><h3>Бренд</h3><p class="price">24 000 ₴ <small>/ день</small></p>
+     <ul><li>Полный день, студия или выезд</li><li>150 кадров и лицензия на 2 года</li><li>Мудборд и раскадровка</li><li>Ретушь предметов</li></ul>
+     <a class="btn" href="#contacts">Обсудить <span aria-hidden="true">→</span></a></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="reviews" aria-labelledby="h-rev" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-top label"><span id="h-rev">Отзывы</span><span>03</span></div>
+   <div class="revs">
+    <figure class="rev"><span class="tag">Пример отзыва</span><blockquote>«Через десять минут я забыла, что меня снимают. На фотографиях — я, а не моя попытка позировать».</blockquote><figcaption class="who">Анна, портрет — вымышленный клиент</figcaption></figure>
+    <figure class="rev"><span class="tag">Пример отзыва</span><blockquote>«Мира поймала, как отец смеётся. Мы двадцать лет не могли сделать такой кадр».</blockquote><figcaption class="who">Семья Коваль, история — вымышленный клиент</figcaption></figure>
+    <figure class="rev"><span class="tag">Пример отзыва</span><blockquote>«Каталог сняли за день, и он до сих пор выглядит дороже, чем наша продукция».</blockquote><figcaption class="who">Студия керамики, бренд — вымышленный клиент</figcaption></figure>
+   </div>
+   <p class="rev-note">Отзывы и клиенты вымышлены и приведены для демонстрации.</p>
+  </div>
+ </section>
+
+ <section class="sec contacts" id="contacts" aria-labelledby="h-con" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-top label"><span id="h-con">Контакты</span><span>04</span></div>
+   <a class="mail" href="mailto:hello@miralens.example">hello@miralens.example</a>
+   <div class="msg">
+    <button type="button" data-copy="@miralens_demo">Telegram <small>@miralens_demo</small></button>
+    <button type="button" data-copy="@miralens.demo">Instagram <small>@miralens.demo</small></button>
+    <button type="button" data-copy="+380 00 000 00 00">WhatsApp <small>+380 00 000 00 00</small></button>
+   </div>
+   <p class="c-note">Контакты демонстрационные: кнопки копируют ник, письмо уйдёт на несуществующий адрес.</p>
+  </div>
+ </section>
+</main>
+<footer class="foot"><span>© 2026 Mira Lens — демо-портфолио, снимки сгенерированы кодом</span><a href="https://instagram.com/_bilohor_" target="_blank" rel="noopener">Сайт — @_bilohor_</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lens-ring" id="lensRing" aria-hidden="true"></div>
+<div class="cur-lbl" id="curLbl" aria-hidden="true">Листать →</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+var root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
+var SERIES=[
+ {t:'Туман над водой',m:'Днепр, октябрь · 24 кадра'},
+ {t:'Соль',m:'Генический лиман, июль · 18 кадров'},
+ {t:'Бетон и небо',m:'Харьков, Госпром · 30 кадров'},
+ {t:'Пыль',m:'Алешковские пески · 21 кадр'},
+ {t:'Неон после дождя',m:'Киев, Подол · 27 кадров'},
+ {t:'Лён',m:'Мастерская в Карпатах · 16 кадров'}
+];
+var N=SERIES.length,idx=0,busy=false,DUR=1.2;
+var pad=function(n){return String(n).padStart(2,'0')};
+
+/* ---------- «снимки» на canvas ---------- */
+var W=1600,H=1000;
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function grain(ctx,amt,seed){
+  var r=rnd(seed),img=ctx.getImageData(0,0,W,H),d=img.data;
+  for(var i=0;i<d.length;i+=4){var g=(r()-.5)*amt;d[i]+=g;d[i+1]+=g;d[i+2]+=g}
+  ctx.putImageData(img,0,0);
+}
+function vign(ctx,s){var g=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+s+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function lin(ctx,y0,y1,stops){var g=ctx.createLinearGradient(0,y0,0,y1);stops.forEach(function(s){g.addColorStop(s[0],s[1])});return g}
+function blob(ctx,x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+function ridge(ctx,base,amp,freq,seed,fill){var r=rnd(seed),ph=r()*6;ctx.beginPath();ctx.moveTo(0,H);for(var x=0;x<=W;x+=8){ctx.lineTo(x,base-amp*(Math.sin(x*freq+ph)*.5+Math.sin(x*freq*2.7+ph*2)*.3+r()*.08))}ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+var PAINT=[
+ function(c){ /* туман над водой */
+  c.fillStyle=lin(c,0,H,[[0,'#B9C3C6'],[.55,'#DCDFDB'],[.56,'#9FA9AA'],[1,'#C9D0CF']]);c.fillRect(0,0,W,H);
+  blob(c,1040,420,360,'rgba(255,247,230,.75)');
+  ridge(c,560,40,.004,3,'rgba(70,82,86,.55)');ridge(c,575,22,.011,5,'rgba(48,58,62,.75)');
+  c.fillStyle='rgba(230,232,228,.5)';c.fillRect(0,560,W,40);
+  for(var i=0;i<26;i++){c.fillStyle='rgba(255,255,255,'+(.05+i%3*.03)+')';c.fillRect(0,600+i*15,W,2)}
+  blob(c,1040,760,300,'rgba(255,247,230,.35)');
+  c.fillStyle='#2A3134';c.fillRect(380,598,90,6);c.fillRect(410,560,3,40); /* лодка */
+ },
+ function(c){ /* соль */
+  c.fillStyle=lin(c,0,H,[[0,'#E7C9C4'],[.6,'#F4E4DC'],[.62,'#F7F1EC'],[1,'#E9DDD6']]);c.fillRect(0,0,W,H);
+  blob(c,500,560,520,'rgba(255,255,255,.6)');
+  for(var i=0;i<40;i++){c.strokeStyle='rgba(180,150,145,'+(.08+(i%4)*.03)+')';c.lineWidth=1.5;c.beginPath();c.moveTo(0,640+i*9);c.bezierCurveTo(500,620+i*10,1000,660+i*9,W,630+i*10);c.stroke()}
+  c.fillStyle='#2B2524';c.beginPath();c.arc(1100,545,9,0,7);c.fill();c.fillRect(1093,553,14,58);c.fillStyle='rgba(43,37,36,.18)';c.fillRect(1093,613,14,40);
+ },
+ function(c){ /* бетон и небо */
+  c.fillStyle=lin(c,0,H,[[0,'#5D86B5'],[1,'#B7CCDE']]);c.fillRect(0,0,W,H);
+  c.fillStyle='#BDB8AF';c.beginPath();c.moveTo(220,H);c.lineTo(220,330);c.lineTo(980,200);c.lineTo(980,H);c.fill();
+  c.fillStyle='#8E8981';c.beginPath();c.moveTo(980,200);c.lineTo(1380,300);c.lineTo(1380,H);c.lineTo(980,H);c.fill();
+  c.fillStyle='rgba(40,40,44,.55)';for(var y=0;y<9;y++)for(var x=0;x<7;x++){c.fillRect(270+x*100,380+y*66-x*18,46,30)}
+  c.fillStyle='rgba(30,30,34,.35)';for(var y2=0;y2<9;y2++)for(var x2=0;x2<4;x2++){c.fillRect(1020+x2*88,330+y2*66+x2*20,40,30)}
+  blob(c,1460,120,260,'rgba(255,255,255,.35)');
+ },
+ function(c){ /* пыль */
+  c.fillStyle=lin(c,0,H,[[0,'#E9B98A'],[.5,'#F2D3AE'],[1,'#C97D46']]);c.fillRect(0,0,W,H);
+  blob(c,1180,330,300,'rgba(255,240,210,.85)');c.fillStyle='rgba(255,246,228,.95)';c.beginPath();c.arc(1180,330,62,0,7);c.fill();
+  ridge(c,600,70,.003,7,'#D99A62');ridge(c,700,90,.0024,9,'#C27C45');ridge(c,840,110,.002,4,'#A9653A');ridge(c,960,60,.003,2,'#8A4F2C');
+  blob(c,600,700,600,'rgba(255,230,200,.25)');
+ },
+ function(c){ /* неон после дождя */
+  c.fillStyle=lin(c,0,H,[[0,'#0D1424'],[.55,'#18203A'],[1,'#0B0F1C']]);c.fillRect(0,0,W,H);
+  var r=rnd(21),cols=['rgba(255,70,140,','rgba(60,190,255,','rgba(255,170,60,','rgba(150,110,255,'];
+  for(var i=0;i<46;i++){var x=r()*W,y=150+r()*420,s=20+r()*70,col=cols[i%4];blob(c,x,y,s,col+(.35+r()*.4)+')');
+    c.fillStyle=col+'.18)';c.fillRect(x-s*.12,560+(y-150)*.3,s*.24,260+r()*120)}
+  c.fillStyle='rgba(255,255,255,.05)';for(var k=0;k<60;k++){c.fillRect(r()*W,580+r()*420,1+r()*2,30+r()*80)}
+  c.fillStyle='rgba(8,10,18,.6)';c.fillRect(0,560,W,4);
+ },
+ function(c){ /* лён */
+  c.fillStyle=lin(c,0,H,[[0,'#D8CDBB'],[1,'#B8AA94']]);c.fillRect(0,0,W,H);
+  for(var i=0;i<22;i++){var x=900+i*32;c.fillStyle=i%2?'rgba(255,250,240,.28)':'rgba(120,100,80,.12)';c.fillRect(x,0,32,H)}
+  c.save();c.globalAlpha=.85;c.fillStyle='rgba(255,248,232,.9)';c.beginPath();c.moveTo(180,260);c.lineTo(560,240);c.lineTo(700,820);c.lineTo(260,860);c.fill();c.restore();
+  blob(c,440,560,420,'rgba(255,244,222,.45)');
+  c.fillStyle='rgba(90,72,55,.55)';c.fillRect(380,250,6,600);c.fillRect(200,520,480,6);
+  c.fillStyle='#6E5A44';c.beginPath();c.ellipse(560,880,120,26,0,0,7);c.fill();c.fillStyle='#8A7258';c.fillRect(500,760,120,120);
+ }
+];
+var shots=PAINT.map(function(p,i){
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+  p(c);vign(c,.38);grain(c,26,101+i*7);return cv;
+});
+
+/* ---------- запасной рендер: кроссфейд ---------- */
+var stage=document.getElementById('stage');
+var fbs=shots.map(function(cv,i){cv.className='fb'+(i===0?' on':'');cv.setAttribute('aria-hidden','true');stage.appendChild(cv);return cv});
+var renderer={show:function(to){fbs.forEach(function(f,k){f.classList.toggle('on',k===to)});return Promise.resolve()}};
+
+/* ---------- текст: номер и название по буквам ---------- */
+var sNo=document.getElementById('sNo'),sTitle=document.getElementById('sTitle'),sMeta=document.getElementById('sMeta'),cur=document.getElementById('cur');
+function chars(text){return '<span class="chars" aria-hidden="true">'+Array.from(text).map(function(ch){return '<span class="c"><span>'+(ch===' '?'&nbsp;':ch)+'</span></span>'}).join('')+'</span><span class="sr">'+text+'</span>'}
+function setText(i,dir){
+  var G=window.gsap&&!RM,s=SERIES[i];
+  if(!G){sNo.textContent=pad(i+1);cur.textContent=pad(i+1);sTitle.innerHTML=chars(s.t);sMeta.textContent=s.m;return}
+  var old=sTitle.querySelectorAll('.c>span'),y=dir>0?-110:110;
+  gsap.to(old,{yPercent:y,duration:.45,ease:'power3.in',stagger:.018,onComplete:function(){
+    sTitle.innerHTML=chars(s.t);gsap.from(sTitle.querySelectorAll('.c>span'),{yPercent:-y,duration:.7,ease:'expo.out',stagger:.025});
+  }});
+  [sNo,cur].forEach(function(el){
+    gsap.to(el,{yPercent:y,opacity:0,duration:.3,ease:'power2.in',onComplete:function(){el.textContent=pad(i+1);gsap.fromTo(el,{yPercent:-y,opacity:0},{yPercent:0,opacity:1,duration:.5,ease:'expo.out'})}});
+  });
+  gsap.to(sMeta,{opacity:0,duration:.3,onComplete:function(){sMeta.textContent=s.m;gsap.to(sMeta,{opacity:.9,duration:.6,delay:.3})}});
+}
+sTitle.innerHTML=chars(SERIES[0].t);
+
+/* ---------- навигация ---------- */
+var dots=document.getElementById('dots');
+SERIES.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Серия '+(i+1)+': '+s.t);b.setAttribute('aria-current',i===0);b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
+function go(to){
+  to=(to+N)%N;if(busy||to===idx)return;var dir=(to>idx)?1:-1;busy=true;
+  setText(to,dir);idx=to;
+  Array.prototype.forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===to)});
+  renderer.show(to).then(function(){busy=false});
+  if(!renderer.gl)setTimeout(function(){busy=false},RM?300:DUR*1000);
+}
+document.getElementById('prev').addEventListener('click',function(){go(idx-1)});
+document.getElementById('next').addEventListener('click',function(){go(idx+1)});
+var hero=document.getElementById('hero');
+function heroInView(){var r=hero.getBoundingClientRect();return r.top<=1&&r.bottom>innerHeight*.5}
+/* колесо: листает серии, на краях отпускает прокрутку страницы */
+var acc=0,accT;
+hero.addEventListener('wheel',function(e){
+  if(!heroInView())return;var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if((d>0&&idx===N-1)||(d<0&&idx===0))return; /* край — страница прокручивается дальше */
+  e.preventDefault();if(busy)return;acc+=d;clearTimeout(accT);accT=setTimeout(function(){acc=0},180);
+  if(Math.abs(acc)>40){go(idx+(acc>0?1:-1));acc=0}
+},{passive:false});
+document.addEventListener('keydown',function(e){
+  if(document.body.classList.contains('open')){if(e.key==='Escape')menu(false);return}
+  if(!heroInView())return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);
+});
+/* свайп */
+var sx=0,sy=0,st=0;
+hero.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+hero.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2&&Date.now()-st<700)go(idx+(dx<0?1:-1))},{passive:true});
+/* клик по снимку — следующая серия */
+stage.addEventListener('click',function(){go(idx+1)});
+
+/* ---------- меню ---------- */
+var mbtn=document.getElementById('mbtn');
+function menu(o){document.body.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o);document.getElementById('menu').toggleAttribute('inert',!o)}
+document.getElementById('menu').setAttribute('inert','');
+mbtn.addEventListener('click',function(){menu(!document.body.classList.contains('open'))});
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+/* ---------- копирование ников ---------- */
+var toast=document.getElementById('toast'),tt;
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var v=b.dataset.copy,done=function(){toast.textContent='Скопировано: '+v+' (демо)';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(v).then(done,done);else done();
+})});
+
+/* ---------- курсор: надпись «Листать →» + линза ---------- */
+var lbl=document.getElementById('curLbl'),ring=document.getElementById('lensRing');
+var mouse={x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,on:0,ton:0};
+var LENS_R=110;
+if(!FINE&&!RM)root.classList.add('touch'); /* сенсорный экран: спокойный «наезд» вместо линзы */
+if(FINE){
+  hero.addEventListener('pointermove',function(e){
+    mouse.tx=e.clientX;mouse.ty=e.clientY;
+    var overUi=!!e.target.closest('a,button');mouse.ton=overUi?0:1;lbl.classList.toggle('on',!overUi);wake();
+  });
+  hero.addEventListener('pointerleave',function(){mouse.ton=0;lbl.classList.remove('on');wake()});
+}
+
+/* единый цикл кадров: работает только когда есть что двигать, пауза при скрытой вкладке */
+var raf=0,frameJobs=[];
+function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(loop)}
+function loop(){
+  raf=0;var active=false;
+  var k=RM?1:.2;mouse.x+=(mouse.tx-mouse.x)*k;mouse.y+=(mouse.ty-mouse.y)*k;mouse.on+=(mouse.ton-mouse.on)*.12;
+  if(Math.abs(mouse.tx-mouse.x)>.2||Math.abs(mouse.ty-mouse.y)>.2||Math.abs(mouse.ton-mouse.on)>.003)active=true;
+  var lensVisible=root.classList.contains('has-lens');
+  lbl.style.transform='translate('+(mouse.x-lbl.offsetWidth/2)+'px,'+(mouse.y+(lensVisible?LENS_R+14:18))+'px)';
+  if(lensVisible){ring.style.transform='translate('+mouse.x+'px,'+mouse.y+'px) scale('+(.6+.4*mouse.on)+')';ring.classList.toggle('on',mouse.on>.05)}
+  frameJobs.forEach(function(f){if(f())active=true});
+  if(active)wake();
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(raf);raf=0}else wake()});
+
+/* ---------- WebGL: шейдерный переход + линза в одном слое ---------- */
+function hasWebGL(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!RM&&hasWebGL()){
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(function(THREE){
+    var r3;try{r3=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){return}
+    var dpr=Math.min(devicePixelRatio||1,1.75);r3.setPixelRatio(dpr);
+    var cv=r3.domElement;cv.setAttribute('aria-hidden','true');
+    var tex=shots.map(function(s){var t=new THREE.CanvasTexture(s);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t});
+    var U={uA:{value:tex[0]},uB:{value:tex[0]},uP:{value:0},uRes:{value:new THREE.Vector2(1,1)},uImg:{value:new THREE.Vector2(W,H)},
+           uMouse:{value:new THREE.Vector2(-999,-999)},uLens:{value:0},uR:{value:LENS_R*dpr},uDir:{value:1}};
+    var mat=new THREE.ShaderMaterial({uniforms:U,
+      vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:[
+'precision highp float;',
+'uniform sampler2D uA,uB;uniform float uP,uLens,uR,uDir;uniform vec2 uRes,uImg,uMouse;',
+'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}',
+'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}',
+'vec2 cover(vec2 uv){float rs=uRes.x/uRes.y,ri=uImg.x/uImg.y;vec2 sc=rs>ri?vec2(1.,ri/rs):vec2(rs/ri,1.);return (uv-.5)*sc+.5;}',
+/* переход: растворение через смещение по шуму */
+'vec3 scene(vec2 uv){',
+'  float nz=fbm(uv*vec2(uRes.x/uRes.y,1.)*3.2);',
+'  float m=smoothstep(nz-.18,nz+.18,uP*1.36-.18);',
+'  vec2 dA=vec2(nz-.5,nz*.6-.3)*.22*m*uDir, dB=vec2(nz-.5,nz*.6-.3)*.22*(1.-m)*uDir;',
+'  vec3 a=texture2D(uA,cover(uv+dA)).rgb, b=texture2D(uB,cover(uv-dB)).rgb;',
+'  return mix(a,b,m);',
+'}',
+'void main(){',
+'  vec2 px=gl_FragCoord.xy, d=px-uMouse; float dist=length(d);',
+'  float r=clamp(dist/uR,0.,1.);',
+'  float k=(1.-smoothstep(.92,1.,r))*uLens;',          /* 1 внутри линзы */
+'  float mag=1.-.38*k*(1.-r*r);',                       /* увеличение к центру, бочка к краю */
+'  vec2 src=uMouse+d*mag; vec2 uv=src/uRes;',
+'  vec2 dir=dist>.5?d/dist:vec2(0.);',
+'  float ca=.012*k*r*r;',                               /* RGB-сдвиг сильнее у края */
+'  vec3 col=vec3(scene(uv+dir*ca).r,scene(uv).g,scene(uv-dir*ca).b);',
+'  col*=1.-.18*k*smoothstep(.55,1.,r);',               /* мягкая тень у края стекла */
+'  gl_FragColor=vec4(col,1.);',
+'}'].join('\n')});
+    var scene=new THREE.Scene(),camera=new THREE.Camera();
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
+    function size(){var w=hero.clientWidth,h=hero.clientHeight;r3.setSize(w,h,false);U.uRes.value.set(w*dpr,h*dpr);dirty=true;wake()}
+    var dirty=true,rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});
+    stage.appendChild(cv);cv.style.zIndex=2;size();
+    if(FINE)root.classList.add('has-lens');
+    var anim=null;
+    renderer={gl:true,show:function(to){
+      return new Promise(function(res){
+        U.uA.value=tex[idxPrev];U.uB.value=tex[to];U.uP.value=0;U.uDir.value=1;
+        anim={t0:performance.now(),res:res,to:to};wake();
+      });
+    }};
+    var idxPrev=0;
+    var origGo=renderer.show;
+    renderer.show=function(to){var p=origGo(to);idxPrev=to;return p};
+    /* обновлять предыдущий кадр до вызова show */
+    frameJobs.push(function(){
+      var active=false;
+      if(anim){var p=Math.min(1,(performance.now()-anim.t0)/(DUR*1000));U.uP.value=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;dirty=true;active=true;
+        if(p>=1){U.uA.value=tex[anim.to];U.uP.value=0;var r=anim.res;anim=null;r()}}
+      var on=mouse.on;
+      if(Math.abs(U.uLens.value-on)>.001||on>.001){
+        var rect=hero.getBoundingClientRect();
+        var mx=(mouse.x-rect.left)*dpr,my=(rect.bottom-mouse.y)*dpr;
+        if(U.uMouse.value.x!==mx||U.uMouse.value.y!==my||U.uLens.value!==on){U.uMouse.value.set(mx,my);U.uLens.value=on;dirty=true}
+      }
+      if(dirty&&!document.hidden){r3.render(scene,camera);dirty=false}
+      return active;
+    });
+    /* WebGL готов: спрятать кроссфейд-слой */
+    fbs.forEach(function(f){f.style.visibility='hidden'});wake();
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cv.remove();fbs.forEach(function(f){f.style.visibility=''});root.classList.remove('has-lens');ring.classList.remove('on');renderer={show:function(to){fbs.forEach(function(f,k){f.classList.toggle('on',k===to)});return Promise.resolve()}}});
+  }).catch(function(){/* нет сети или WebGL — остаётся кроссфейд */});
+}
+
+/* появление заголовков секций */
+if(window.gsap&&!RM){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){gsap.fromTo(e.target,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'expo.out'});io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.about .big,.plan,.rev,.contacts .mail,.msg').forEach(function(el){el.style.opacity=0;io.observe(el)});
+}
+});
+</script>
+</body>
+</html>
