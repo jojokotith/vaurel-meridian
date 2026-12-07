@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferrum Atelier — автомобили, собранные вручную</title>
+<meta name="description" content="Ferrum Atelier — ателье сборки автомобилей на заказ: кузов, салон, диски, оптика, выхлоп, защитная плёнка. Демо-проект.">
+<meta name="theme-color" content="#0F0F10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F0F10'/%3E%3Cg fill='none' stroke='%23C8102E' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='6.5'/%3E%3Cpath d='M16 4.5v3.5M16 24v3.5M4.5 16H8M24 16h3.5M7.9 7.9l2.5 2.5M21.6 21.6l2.5 2.5M7.9 24.1l2.5-2.5M21.6 10.4l2.5-2.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ECE9E4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Roboto+Flex:wdth,wght@62..125,400..800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0F0F10;--panel:#18181B;--line:#2E2E33;--text:#ECE9E4;--muted:#8C8A86;--accent:#C8102E;--metal:#B9B6AF;
+  /* Archivo не содержит кириллицы — кириллица берётся из Roboto Flex с той же осью wdth */
+  --fh:"Archivo","Roboto Flex",system-ui,sans-serif;
+  --fb:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--dxs:.25s;--ds:.45s;--dm:.8s;--dl:1.2s;
+  --pad:clamp(1rem,4vw,3.5rem);--hh:64px;--max:1400px;
+  --paint:#16171A;--ink:#B9B6AF;--sheen:url(#sh-gloss);--glint:1;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--text);font:400 clamp(1rem,1.05vw,1.125rem)/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* миллиметровка */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;
+  background-image:
+    repeating-linear-gradient(0deg,var(--text) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--text) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(0deg,var(--text) 0 1px,transparent 1px 10px),
+    repeating-linear-gradient(90deg,var(--text) 0 1px,transparent 1px 10px)}
+main,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--text)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cap{font:500 .75rem/1.45 var(--fm);text-transform:uppercase;letter-spacing:.12em;color:var(--metal)}
+.muted{color:var(--muted)}
+.wrap{max-width:var(--max);margin:0 auto;position:relative}
+
+h1,h2,.big{font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-variation-settings:"wdth" 125;line-height:.88}
+h1{font-size:clamp(3.2rem,10vw,9rem)}
+h2{font-size:clamp(2.4rem,6.4vw,5.8rem)}
+h3{font-family:var(--fh);font-weight:700;font-variation-settings:"wdth" 110;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.split .w{display:inline-block;white-space:nowrap}
+.split .c{display:inline-block;text-align:center}
+.split .c i{font-style:normal;display:inline-block;font-variation-settings:"wdth" var(--wd,125)}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.9rem;min-height:48px;padding:0 1.35rem;border:0;border-radius:2px;
+  background:var(--accent);color:var(--text);font:600 .78rem/1 var(--fm);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;
+  transition:transform var(--ds) var(--ease)}
+.btn .ar{display:inline-block;transition:transform var(--ds) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--metal);opacity:0;transition:opacity var(--ds) var(--ease);border-radius:inherit}
+.btn.ghost:hover::after{opacity:1}
+
+/* угловые метки чертежа */
+.marks{position:absolute;inset:14px;pointer-events:none;opacity:.55;--m:16px;--k:var(--metal);
+  background:
+   linear-gradient(var(--k),var(--k)) 0 0/var(--m) 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 0/1px var(--m) no-repeat,
+   linear-gradient(var(--k),var(--k)) 100% 0/var(--m) 1px no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/1px var(--m) no-repeat,
+   linear-gradient(var(--k),var(--k)) 0 100%/var(--m) 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 100%/1px var(--m) no-repeat,
+   linear-gradient(var(--k),var(--k)) 100% 100%/var(--m) 1px no-repeat,linear-gradient(var(--k),var(--k)) 100% 100%/1px var(--m) no-repeat}
+.sec{position:relative;padding:clamp(5rem,10vw,9rem) var(--pad)}
+.sec-num{position:absolute;top:28px;right:34px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:1.25rem 3rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.sec-head .cap{grid-column:1/-1}
+.sec-head p.lede{color:var(--muted);max-width:26rem}
+.lead{grid-column:1/-1;position:relative;height:9px;display:flex;align-items:center}
+.lead span{flex:1;height:1px;background:var(--line);transform-origin:0 50%}
+.lead::after{content:"";width:7px;height:7px;border:1px solid var(--metal);border-radius:50%;margin-left:-1px;flex:none}
+
+/* шапка */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:0 var(--pad)}
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(15,15,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);opacity:0;transition:opacity var(--ds) var(--ease)}
+.hdr.scrolled::before{opacity:1}
+.logo{display:flex;align-items:center;gap:.65rem;font:800 .92rem/1 var(--fh);font-variation-settings:"wdth" 125;letter-spacing:.04em;text-transform:uppercase}
+.logo svg{width:22px;height:22px;color:var(--metal)}
+.nav{display:flex;gap:clamp(1rem,2.2vw,2.2rem)}
+.nav a{position:relative;font:500 .75rem/1 var(--fm);text-transform:uppercase;letter-spacing:.12em;padding:.6rem 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:1px;background:var(--metal);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--ds) var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:.75rem}
+.burger{display:none;width:48px;height:48px;border:0;background:transparent;cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:1px;background:var(--text);transition:transform var(--ds) var(--ease)}
+.burger i:first-child{top:20px}.burger i:last-child{top:27px}
+.hdr.menu .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.hdr.menu .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+/* лоадер */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;place-items:center}
+.js #loader{display:grid}
+.loaded #loader{opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.ld{width:min(340px,80vw)}
+.ld-n{font:500 clamp(3.4rem,9vw,6rem)/1 var(--fm);letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.4rem}
+.ld-n small{font-size:.75rem;letter-spacing:.12em;color:var(--metal)}
+.ld-bar{height:1px;background:var(--line);margin:1.1rem 0 .9rem;position:relative}
+.ld-bar i{position:absolute;inset:0;background:var(--text);transform:scaleX(0);transform-origin:0 50%}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--hh) + .75rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
+.stage{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 60% at 50% 55%,rgba(236,233,228,.07),transparent 70%)}
+.stage-meta{display:flex;justify-content:space-between;gap:1rem;position:relative}
+.stage-c{flex:1;position:relative;min-height:230px}
+.stage-c svg{position:absolute;inset:0;width:100%;height:100%}
+.callist{display:none;list-style:none}
+.hero-foot{position:relative;margin-top:clamp(.25rem,1.5vw,1rem)}
+.hero h1 .row{display:block}
+.hero-cta{position:absolute;right:0;bottom:.35rem;display:flex;flex-direction:column;align-items:flex-end;gap:1.1rem;max-width:21rem;text-align:right}
+.hero-cta p{color:var(--muted);font-size:.95rem}
+
+/* машина */
+.car .ln{fill:none;stroke:var(--metal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+.car .ln.d{stroke:var(--ink);stroke-width:1.05;opacity:.85}
+.car .base{stroke:var(--line);stroke-width:1.2}
+.car .paint{fill:var(--paint)}
+.car .sheen{fill:var(--sheen)}
+.car .glint{fill:#fff;opacity:calc(var(--glint) * .14)}
+.car .glass{fill:#09090A;opacity:.88}
+.car .tire{fill:#0B0B0C}
+.car .shadow{fill:url(#shadowG)}
+.rim{fill:none;stroke:var(--metal);stroke-width:1.3}
+.callouts path{fill:none;stroke:var(--metal);stroke-width:1.1;stroke-dasharray:1 1}
+.callouts circle{fill:var(--text)}
+.callouts text{font:500 13px var(--fm);letter-spacing:.12em;fill:var(--text)}
+.callouts tspan.no{fill:var(--metal)}
+.dim path{fill:none;stroke:var(--line);stroke-width:1}
+.dim text{font:500 11px var(--fm);letter-spacing:.12em;fill:var(--muted)}
+
+/* УСЛУГИ */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,25rem);gap:clamp(2rem,4vw,4rem);align-items:start}
+.tcols{display:grid;grid-template-columns:4rem minmax(0,1fr) 9.5rem 9.5rem 2rem;align-items:center;gap:1rem}
+.thead{padding:0 .9rem .8rem;border-bottom:1px solid var(--line)}
+.rows details{border-bottom:1px solid var(--line)}
+.rows summary{list-style:none;cursor:pointer;padding:1.35rem .9rem;position:relative;isolation:isolate}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--panel);opacity:0;transition:opacity var(--ds) var(--ease)}
+.rows summary::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:50% 0;transition:transform var(--dm) var(--ease)}
+.rows summary:hover::before,.rows details.hot summary::before,.rows details[open] summary::before{opacity:1}
+.rows details[open] summary::after{transform:scaleY(1)}
+.rows .no{font:500 .85rem/1 var(--fm);color:var(--metal);letter-spacing:.08em}
+.rows .nm{font:600 clamp(1.05rem,1.4vw,1.3rem)/1.25 var(--fb)}
+.rows .nm small{display:block;font:400 .85rem/1.4 var(--fb);color:var(--muted);margin-top:.2rem}
+.rows .meta{display:contents}
+.rows .tm,.rows .pc{font:400 .85rem/1.3 var(--fm);letter-spacing:.04em}
+.rows .tm{color:var(--metal)}
+.pl{width:20px;height:20px;position:relative;justify-self:end}
+.pl::before,.pl::after{content:"";position:absolute;left:3px;right:3px;top:9.5px;height:1px;background:var(--text);transition:transform var(--ds) var(--ease)}
+.pl::after{transform:rotate(90deg)}
+details[open] .pl::after{transform:rotate(0)}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:1.5rem 2.5rem;padding:.4rem .9rem 1.8rem 5.9rem}
+details[open] .dbody{animation:dIn var(--dm) var(--ease) both}
+@keyframes dIn{from{opacity:0;transform:translateY(-8px)}}
+.dbody p{color:var(--muted);max-width:40rem}
+.dbody ul{list-style:none;display:grid;gap:.45rem}
+.dbody li{font:400 .8rem/1.4 var(--fm);letter-spacing:.04em;color:var(--metal);padding-left:1.1rem;position:relative}
+.dbody li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:1px;background:var(--metal)}
+.mini{display:none}
+.schema{position:sticky;top:calc(var(--hh) + 2rem)}
+.schema-box{position:relative;aspect-ratio:3/2;border:1px solid var(--line);background:var(--panel)}
+.schema-box .marks{inset:8px;--m:10px}
+.schema-box svg{position:absolute;inset:8%;width:84%;height:84%;fill:none;stroke:var(--metal);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset var(--dl) var(--ease),opacity var(--ds) var(--ease)}
+.schema-box svg.on{stroke-dashoffset:0;opacity:1}
+.schema-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem}
+.schema p{margin-top:.8rem;color:var(--muted);font-size:.95rem}
+
+/* КОНФИГУРАТОР */
+.cfg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+.cfg-view{position:sticky;top:calc(var(--hh) + 1.5rem)}
+.cfg-box{position:relative;border:1px solid var(--line);background:radial-gradient(70% 70% at 50% 45%,#1d1d21,var(--panel) 70%)}
+.cfg-box .marks{inset:10px;--m:12px}
+.cfg-box .stage-meta{position:absolute;left:1.2rem;right:1.2rem;top:1rem}
+.cfg-car{display:block;width:100%;height:auto;aspect-ratio:970/250;margin-top:2.2rem;view-transition-name:cfgcar}
+.cfg-car .ln{stroke-dasharray:none}
+.total{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.total .sum{font:500 clamp(2.2rem,4.2vw,3.6rem)/1 var(--fm);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:.5rem;white-space:nowrap}
+.total .line{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+fieldset{border:0;margin:0 0 2.2rem;min-width:0}
+legend{display:flex;justify-content:space-between;width:100%;margin-bottom:1rem}
+.opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.opts.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative;display:grid;gap:.55rem;align-content:start;padding:.85rem .8rem;min-height:44px}
+.opt input{position:absolute;inset:0;margin:0;appearance:none;-webkit-appearance:none;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;background:transparent;transition:box-shadow var(--ds) var(--ease)}
+.opt input:hover{box-shadow:inset 0 0 0 1px var(--metal)}
+.opt input:checked{box-shadow:inset 0 0 0 2px var(--accent)}
+.opt input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.opt > span{position:relative;pointer-events:none}
+.opt .sw{width:34px;height:34px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(236,233,228,.18),inset 0 8px 10px rgba(255,255,255,.08)}
+.opt .num{justify-self:start;font:500 .7rem/1 var(--fm);letter-spacing:.1em;padding:.32rem .4rem;border-radius:2px;color:var(--metal);box-shadow:inset 0 0 0 1px var(--line);transition:background-color var(--ds) var(--ease),color var(--ds) var(--ease)}
+.opt input:checked ~ .num{background:var(--accent);color:var(--text);box-shadow:none}
+.opt .nm{font-weight:600;font-size:.92rem;line-height:1.25}
+.opt .pr{font:400 .75rem/1 var(--fm);color:var(--muted);letter-spacing:.04em}
+.opt svg.rp{width:38px;height:38px}
+.opt svg.rp .rim{stroke-width:3}
+.opt .fp{width:38px;height:24px;border-radius:2px;background:var(--fp);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ПРОЦЕСС */
+.proc{overflow:hidden}
+.pv{position:relative}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem;padding-top:2.6rem}
+.rail{position:absolute;left:0;right:0;top:.95rem;height:1px;background:var(--line)}
+.rail i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%}
+.step{position:relative;padding:1.35rem 1.3rem 1.5rem;border:1px solid var(--line);background:rgba(24,24,27,.72);display:flex;flex-direction:column;gap:.75rem;min-height:15rem}
+.step::before{content:"";position:absolute;left:1.3rem;top:calc(-2.6rem + .95rem - 5px);width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--metal);transition:background-color var(--ds) var(--ease),box-shadow var(--ds) var(--ease)}
+.step.on::before{background:var(--accent);box-shadow:none}
+.step h3{font-size:clamp(1.3rem,1.9vw,1.75rem)}
+.step p{color:var(--muted);font-size:.95rem;flex:1}
+.step .t{font:400 .78rem/1 var(--fm);letter-spacing:.06em;color:var(--metal)}
+.step .k{transition:color var(--ds) var(--ease)}
+.pinmode .proc-inner{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hh) + 1rem) 0 2rem}
+.pinmode .proc{padding-top:0;padding-bottom:0;margin-top:-4rem}
+.pinmode .proc .sec-head{margin-bottom:2.5rem}
+.pinmode .track{display:flex;width:max-content}
+.pinmode .step{width:min(27rem,33vw);flex:none}
+
+/* РАБОТЫ */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:#0c0c0d;isolation:isolate}
+.ph{position:absolute;inset:0;z-index:-1;transition:transform var(--dl) var(--ease);
+  background:
+    radial-gradient(var(--sw2,34%) 3.2% at var(--sx,50%) var(--sy,46%),var(--spec),transparent 100%),
+    radial-gradient(64% 18% at var(--hx,46%) var(--hy,51%),var(--hi),transparent 72%),
+    radial-gradient(60% 40% at 50% 0%,rgba(236,233,228,.09),transparent 70%),
+    linear-gradient(180deg,#0e0e0f 0 64%,#17171a 64.2%,#0b0b0c 100%)}
+.ph svg{position:absolute;left:3%;width:94%;top:40%;height:auto}
+.ph::after{content:"";position:absolute;left:12%;right:12%;top:69%;height:10%;background:radial-gradient(50% 50% at 50% 0%,var(--c),transparent 80%);opacity:.35;transform:scaleY(-1)}
+.card-top{position:absolute;inset:1rem 1rem auto;display:flex;justify-content:space-between}
+.spec{position:absolute;left:0;right:0;bottom:0;padding:1.15rem 1.2rem 1.3rem;background:rgba(15,15,16,.93);border-top:1px solid var(--line);
+  transform:translateY(calc(100% - 4.4rem));transition:transform var(--dm) var(--ease)}
+.spec-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2rem}
+.spec h3{font-size:1.15rem}
+.more{flex:none;width:36px;height:36px;border:0;background:transparent;cursor:pointer;position:relative;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.more::before,.more::after{content:"";position:absolute;left:11px;right:11px;top:17.5px;height:1px;background:var(--text);transition:transform var(--ds) var(--ease)}
+.more::after{transform:rotate(90deg)}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;margin-top:1.1rem;opacity:0;transition:opacity var(--ds) var(--ease)}
+.spec dt{font:500 .7rem/1.5 var(--fm);text-transform:uppercase;letter-spacing:.12em;color:var(--metal)}
+.spec dd{font-size:.9rem}
+.card.open .spec,.card:focus-within .spec{transform:none}
+.card.open .spec dl,.card:focus-within .spec dl{opacity:1}
+.card.open .more::after{transform:rotate(0)}
+.card.open .ph{transform:scale(1.05)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .spec{transform:none}.card:hover .spec dl{opacity:1}.card:hover .ph{transform:scale(1.05)}.card:hover .more::after{transform:rotate(0)}
+}
+
+/* ЦИФРЫ */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.num-i{padding:2rem 1.5rem 0 0;border-right:1px solid var(--line);margin-right:1.5rem}
+.num-i:last-child{border-right:0;margin-right:0}
+.big{font-size:clamp(4rem,11vw,10rem);display:flex;align-items:flex-start;font-variant-numeric:tabular-nums}
+.big sup{font-size:.4em;margin-left:.06em;line-height:1.1}
+.num-i p{margin-top:1rem}
+
+/* КОНСУЛЬТАЦИЯ */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:2rem 4rem;align-items:end;border:1px solid var(--line);background:var(--panel);padding:clamp(1.5rem,4vw,3.5rem);position:relative}
+.book .marks{inset:10px}
+.book h2{font-size:clamp(2.2rem,5.4vw,5rem)}
+.book-r{display:grid;gap:1.4rem;justify-items:start}
+.book-r p{color:var(--muted)}
+
+/* ФУТЕР */
+.foot{padding:clamp(4rem,8vw,7rem) var(--pad) 1.5rem;border-top:1px solid var(--line);position:relative}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.fgrid h4{margin-bottom:.9rem;font-weight:500}
+.fgrid p,.fgrid li{font-size:.95rem;line-height:1.7}
+.fgrid ul{list-style:none}
+.fgrid a{background:linear-gradient(var(--metal),var(--metal)) 0 100%/0 1px no-repeat;transition:background-size var(--ds) var(--ease)}
+.fgrid a:hover{background-size:100% 1px}
+.wordmark{margin-top:clamp(3rem,7vw,6rem);font:800 min(calc((100vw - 2 * var(--pad)) / 5.6),calc(var(--max) / 5.6))/.8 var(--fh);font-variation-settings:"wdth" 125;letter-spacing:-.03em;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1px var(--muted);white-space:nowrap;user-select:none}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+
+/* ДИАЛОГ */
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0;margin:auto;width:min(580px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);border-radius:2px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,8,9,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg var(--ds) var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(14px)}}
+.dlg-in{padding:clamp(1.4rem,4vw,2.4rem);position:relative}
+.dlg-in h2{font-size:clamp(1.9rem,4.6vw,2.8rem);margin:.6rem 3rem 1.6rem 0}
+.x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;background:transparent;cursor:pointer;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.x::before,.x::after{content:"";position:absolute;left:13px;right:13px;top:21.5px;height:1px;background:var(--text);transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.fld{display:grid;gap:.45rem;margin-bottom:1rem}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;padding:.75rem .85rem;background:var(--bg);border:1px solid var(--line);border-radius:2px;font-size:1rem}
+.fld textarea{min-height:96px;resize:vertical;line-height:1.5}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted)}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.dlg-note{margin:1rem 0 1.4rem;color:var(--muted);font-size:.85rem}
+.ok{display:none}
+.sent .ok{display:block}.sent form{display:none}
+.ok p{color:var(--muted);margin:1rem 0 1.6rem}
+
+/* view transitions: только машина, без перекраски всей страницы */
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(cfgcar){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+
+/* АДАПТИВ */
+@media (max-width:1100px){
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .schema{display:none}
+  .mini{display:block;width:100%;max-width:15rem;aspect-ratio:3/2;fill:none;stroke:var(--metal);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;border:1px solid var(--line);background:var(--panel);padding:.6rem}
+  .cfg{grid-template-columns:minmax(0,1fr)}
+  .cfg-view{position:relative;top:0}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:899.98px){
+  .nav{position:fixed;top:var(--hh);left:0;right:0;flex-direction:column;gap:0;padding:.5rem var(--pad) 1.5rem;background:rgba(15,15,16,.97);border-bottom:1px solid var(--line);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--ds) var(--ease),transform var(--ds) var(--ease),visibility 0s var(--ds)}
+  .nav a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
+  .hdr.menu .nav{opacity:1;visibility:visible;transform:none;transition:opacity var(--ds) var(--ease),transform var(--ds) var(--ease)}
+  .hdr.menu::before{opacity:1}
+  .burger{display:block}
+  .hdr-r .btn{display:none}
+  .hero-cta{position:static;align-items:flex-start;text-align:left;margin-top:1.4rem;max-width:none}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .track{grid-template-columns:minmax(0,1fr);padding:0 0 0 2.4rem;gap:1rem}
+  .rail{top:0;bottom:0;left:.5rem;right:auto;width:1px;height:auto}
+  .rail i{transform-origin:50% 0}
+  .step{min-height:0}
+  .step::before{left:calc(-2.4rem + .5rem - 5px);top:1.6rem}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .num-i{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:1.6rem 0 1.8rem}
+  .book{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .tcols{grid-template-columns:2.4rem minmax(0,1fr) 1.4rem;gap:.8rem}
+  .thead{display:none}
+  .rows .meta{display:flex;gap:1rem;grid-column:2;flex-wrap:wrap}
+  .rows .pl{grid-column:3;grid-row:1}
+  .dbody{grid-template-columns:minmax(0,1fr);padding:.2rem .9rem 1.6rem 4.1rem}
+  .callouts,.dim.h{display:none}
+  .callist{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem;margin-top:.8rem;position:relative}
+  .callist li{display:flex;gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}
+  .callist b{font-weight:500;color:var(--metal)}
+  .car .ln{stroke-width:2.6}.car .ln.d{stroke-width:1.8}.rim{stroke-width:2.2}
+  .stage-c{min-height:150px}
+  .stage-meta .cap:last-child{display:none}
+  .gal{grid-template-columns:minmax(0,1fr)}
+  .card{aspect-ratio:1/1}.ph svg{top:30%}
+  .row2{grid-template-columns:1fr}
+  .sec-num{top:22px;right:24px}
+  .total{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  .schema-box svg{stroke-dashoffset:0}
+}
+</style>
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){document.documentElement.classList.add('loaded')},4000);
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+
+<!-- общие определения SVG -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+ <defs>
+  <linearGradient id="sh-gloss" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff" stop-opacity=".06"/>
+   <stop offset=".2" stop-color="#fff" stop-opacity=".5"/><stop offset=".235" stop-color="#fff" stop-opacity=".04"/>
+   <stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/>
+   <stop offset=".64" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+  </linearGradient>
+  <linearGradient id="sh-satin" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".26" stop-color="#fff" stop-opacity=".2"/>
+   <stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>
+  </linearGradient>
+  <linearGradient id="sh-matte" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+  </linearGradient>
+  <radialGradient id="shadowG"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <clipPath id="bodyClip"><path d="M80 258C64 258 54 250 54 238C54 226 60 218 74 213C140 192 220 182 300 176C330 174 350 172 366 168C420 132 470 110 540 102C600 96 655 100 705 114C785 136 865 162 932 180L950 184C958 200 958 226 948 246C944 254 936 258 926 258L831 258A66.3 66.3 0 1 0 699 258L296 258A66.3 66.3 0 1 0 164 258Z"/></clipPath>
+  <!-- диски -->
+  <path id="ys" pathLength="1" d="M0-9V-22L-7-35M0-22L7-35"/>
+  <g id="rim-y"><circle r="40" pathLength="1"/><circle r="35.5" pathLength="1"/><circle r="9" pathLength="1"/><circle r="2.5" pathLength="1"/>
+   <use href="#ys"/><use href="#ys" transform="rotate(72)"/><use href="#ys" transform="rotate(144)"/><use href="#ys" transform="rotate(216)"/><use href="#ys" transform="rotate(288)"/></g>
+  <path id="ms" pathLength="1" d="M0-8L11-35M0-8L-11-35"/>
+  <g id="rim-mesh"><circle r="40" pathLength="1"/><circle r="35.5" pathLength="1"/><circle r="8" pathLength="1"/><circle r="2.5" pathLength="1"/>
+   <use href="#ms"/><use href="#ms" transform="rotate(36)"/><use href="#ms" transform="rotate(72)"/><use href="#ms" transform="rotate(108)"/><use href="#ms" transform="rotate(144)"/>
+   <use href="#ms" transform="rotate(180)"/><use href="#ms" transform="rotate(216)"/><use href="#ms" transform="rotate(252)"/><use href="#ms" transform="rotate(288)"/><use href="#ms" transform="rotate(324)"/></g>
+  <path id="ts" pathLength="1" d="M0-11C10-18 12-28 6-37"/>
+  <g id="rim-turbine"><circle r="40" pathLength="1"/><circle r="11" pathLength="1"/><circle r="24" pathLength="1" opacity=".5"/><circle r="2.5" pathLength="1"/>
+   <use href="#ts"/><use href="#ts" transform="rotate(30)"/><use href="#ts" transform="rotate(60)"/><use href="#ts" transform="rotate(90)"/><use href="#ts" transform="rotate(120)"/><use href="#ts" transform="rotate(150)"/>
+   <use href="#ts" transform="rotate(180)"/><use href="#ts" transform="rotate(210)"/><use href="#ts" transform="rotate(240)"/><use href="#ts" transform="rotate(270)"/><use href="#ts" transform="rotate(300)"/><use href="#ts" transform="rotate(330)"/></g>
+  <!-- мини-схемы деталей -->
+  <symbol id="sch-1" viewBox="0 0 240 160">
+   <path pathLength="1" d="M18 118C30 74 82 42 146 38C188 36 214 48 224 72L224 118"/>
+   <path pathLength="1" d="M18 118H58A44 44 0 0 1 146 118H224"/>
+   <path pathLength="1" d="M70 64C110 56 160 54 206 62"/>
+   <path pathLength="1" d="M18 140H224M18 134V146M224 134V146"/>
+   <text x="121" y="156" text-anchor="middle" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1">1 240 ММ · AL 2 ММ</text>
+  </symbol>
+  <symbol id="sch-2" viewBox="0 0 240 160">
+   <path pathLength="1" d="M74 138L84 56C86 34 100 22 118 24C132 26 136 40 132 56L118 96L178 100C194 102 198 116 194 126L188 138Z"/>
+   <path pathLength="1" d="M100 44C104 38 116 38 118 46C116 54 104 54 100 44Z"/>
+   <path pathLength="1" d="M88 96L118 96M86 116L188 118"/>
+   <path pathLength="1" d="M42 24V138M36 24H48M36 138H48"/>
+   <text x="30" y="84" text-anchor="middle" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1" transform="rotate(-90 30 84)">1 020</text>
+  </symbol>
+  <symbol id="sch-3" viewBox="0 0 240 160">
+   <circle cx="120" cy="78" r="62" pathLength="1"/>
+   <circle cx="120" cy="78" r="52" pathLength="1"/>
+   <use href="#rim-y" transform="translate(120 78) scale(1.25)"/>
+   <text x="120" y="156" text-anchor="middle" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1">R20 · 9J · ET 38</text>
+  </symbol>
+  <symbol id="sch-4" viewBox="0 0 240 160">
+   <path pathLength="1" d="M24 76C66 42 170 36 218 54C204 88 122 112 34 102Z"/>
+   <circle cx="82" cy="76" r="13" pathLength="1"/><circle cx="120" cy="72" r="13" pathLength="1"/><circle cx="158" cy="67" r="13" pathLength="1"/>
+   <path pathLength="1" d="M44 94C100 98 162 88 204 68"/>
+   <path pathLength="1" d="M158 54L190 22H226"/>
+   <text x="208" y="17" text-anchor="middle" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1">LED×3</text>
+  </symbol>
+  <symbol id="sch-5" viewBox="0 0 240 160">
+   <path pathLength="1" d="M14 80H86"/>
+   <path pathLength="1" d="M96 54H156C164 54 170 60 170 68V92C170 100 164 106 156 106H96C88 106 82 100 82 92V68C82 60 88 54 96 54Z"/>
+   <path pathLength="1" d="M170 68H206M170 92H206"/>
+   <ellipse cx="212" cy="68" rx="6" ry="10" pathLength="1"/><ellipse cx="212" cy="92" rx="6" ry="10" pathLength="1"/>
+   <path pathLength="1" d="M126 54V30H150"/>
+   <text x="186" y="33" text-anchor="middle" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1">TI · 2×Ø90</text>
+  </symbol>
+  <symbol id="sch-6" viewBox="0 0 240 160">
+   <path pathLength="1" d="M26 118H146L206 82H86Z"/>
+   <path pathLength="1" d="M26 104H146L206 68H86Z"/>
+   <path pathLength="1" d="M26 90H146L206 54H86Z"/>
+   <path pathLength="1" d="M206 54L222 38"/>
+   <text x="172" y="30" fill="#8C8A86" stroke="none" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1">200 МКМ</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div id="loader" aria-hidden="true">
+ <div class="ld">
+  <p class="cap">Ferrum Atelier · загрузка листов</p>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+  <div class="ld-n"><span id="ldNum">000</span><small>/ 100</small></div>
+ </div>
+</div>
+
+<header class="hdr" id="hdr">
+ <a class="logo" href="#top" aria-label="Ferrum Atelier — в начало">
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="6.5"/><path d="M16 4.5v3.5M16 24v3.5M4.5 16H8M24 16h3.5M7.9 7.9l2.5 2.5M21.6 21.6l2.5 2.5M7.9 24.1l2.5-2.5M21.6 10.4l2.5-2.5"/></svg>
+  <span>Ferrum Atelier</span>
+ </a>
+ <nav class="nav" id="nav" aria-label="Разделы">
+  <a href="#details">Детали</a><a href="#config">Конфигуратор</a><a href="#process">Процесс</a><a href="#works">Работы</a><a href="#contacts">Контакты</a>
+ </nav>
+ <div class="hdr-r">
+  <button class="btn" type="button" data-book="Полная сборка">Консультация</button>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
+ </div>
+</header>
+
+<main id="top">
+ <!-- 01 HERO -->
+ <section class="hero sec" aria-labelledby="h1">
+  <div class="marks" aria-hidden="true"></div>
+  <div class="stage">
+   <div class="stage-meta"><span class="cap">/ 01 — лист: купе GT · М 1:20</span><span class="cap">Сборка № 0140 · в работе</span></div>
+   <div class="stage-c">
+    <svg class="car" id="heroCar" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="carT">
+     <title id="carT">Чертёж спорткупе: кузов, салон, диски, свет, выхлоп, защитная плёнка</title>
+     <g class="car-geo">
+      <ellipse class="shadow" cx="500" cy="306" rx="450" ry="11"/>
+      <path class="ln base" pathLength="1" d="M16 306H984"/>
+      <g class="fillset">
+       <path class="paint" d="M80 258C64 258 54 250 54 238C54 226 60 218 74 213C140 192 220 182 300 176C330 174 350 172 366 168C420 132 470 110 540 102C600 96 655 100 705 114C785 136 865 162 932 180L950 184C958 200 958 226 948 246C944 254 936 258 926 258L831 258A66.3 66.3 0 1 0 699 258L296 258A66.3 66.3 0 1 0 164 258Z"/>
+       <path class="sheen" d="M80 258C64 258 54 250 54 238C54 226 60 218 74 213C140 192 220 182 300 176C330 174 350 172 366 168C420 132 470 110 540 102C600 96 655 100 705 114C785 136 865 162 932 180L950 184C958 200 958 226 948 246C944 254 936 258 926 258L831 258A66.3 66.3 0 1 0 699 258L296 258A66.3 66.3 0 1 0 164 258Z"/>
+       <path class="glint" clip-path="url(#bodyClip)" d="M250 260L470 96L520 96L300 260Z"/>
+       <path class="glass" d="M384 168C428 138 472 120 532 114C592 110 642 114 690 128L716 146C718 152 714 156 706 157Z"/>
+      </g>
+      <path class="ln" pathLength="1" d="M80 258C64 258 54 250 54 238C54 226 60 218 74 213C140 192 220 182 300 176C330 174 350 172 366 168C420 132 470 110 540 102C600 96 655 100 705 114C785 136 865 162 932 180L950 184C958 200 958 226 948 246C944 254 936 258 926 258L831 258A66.3 66.3 0 1 0 699 258L296 258A66.3 66.3 0 1 0 164 258Z"/>
+      <path class="ln" pathLength="1" d="M384 168C428 138 472 120 532 114C592 110 642 114 690 128L716 146C718 152 714 156 706 157Z"/>
+      <path class="ln d" pathLength="1" d="M552 113L547 162"/>
+      <path class="ln d" pathLength="1" d="M100 212C240 196 420 186 600 184C720 183 840 186 940 194"/>
+      <path class="ln d" pathLength="1" d="M376 176C372 206 374 232 384 250"/>
+      <path class="ln d" pathLength="1" d="M648 160C654 196 656 226 652 250"/>
+      <path class="ln d" pathLength="1" d="M658 206C670 200 684 200 694 204L692 222C682 220 670 220 660 224Z"/>
+      <path class="ln d" pathLength="1" d="M300 246H696"/>
+      <path class="ln d" pathLength="1" d="M66 224C100 210 140 202 176 198C160 208 120 218 72 230Z"/>
+      <path class="ln d" pathLength="1" d="M920 184L951 192L952 204L918 196Z"/>
+      <path class="ln d" pathLength="1" d="M392 166C384 156 372 156 366 162L372 170C380 168 388 168 392 166Z"/>
+      <path class="ln d" pathLength="1" d="M598 150C596 134 606 126 618 128C628 130 630 142 628 154"/>
+      <path class="ln d" pathLength="1" d="M58 252L46 262L158 262"/>
+      <path class="ln d" pathLength="1" d="M884 258L896 272M904 258L916 272M924 258L934 270"/>
+      <ellipse class="ln" pathLength="1" cx="936" cy="250" rx="9" ry="5"/>
+      <circle class="ln tire" pathLength="1" cx="230" cy="252" r="52"/>
+      <circle class="ln d" pathLength="1" cx="230" cy="252" r="43"/>
+      <use class="rim" href="#rim-y" x="230" y="252"/>
+      <circle class="ln tire" pathLength="1" cx="765" cy="252" r="52"/>
+      <circle class="ln d" pathLength="1" cx="765" cy="252" r="43"/>
+      <use class="rim" href="#rim-y" x="765" y="252"/>
+     </g>
+     <g class="dim h" aria-hidden="true">
+      <path d="M982 100V304M976 100H988M976 304H988"/>
+      <text x="994" y="214" text-anchor="middle" transform="rotate(-90 994 214)">H 1 180</text>
+     </g>
+     <g class="callouts" aria-hidden="true">
+      <g><circle cx="120" cy="214" r="3"/><path pathLength="1" d="M120 214V46H262"/><text x="120" y="36"><tspan class="no">04</tspan>  СВЕТ</text></g>
+      <g><circle cx="470" cy="140" r="3"/><path pathLength="1" d="M470 140V46H612"/><text x="470" y="36"><tspan class="no">02</tspan>  САЛОН</text></g>
+      <g><circle cx="812" cy="158" r="3"/><path pathLength="1" d="M812 158V46H954"/><text x="812" y="36"><tspan class="no">01</tspan>  КУЗОВ</text></g>
+      <g><circle cx="230" cy="252" r="3"/><path pathLength="1" d="M230 252V344H372"/><text x="230" y="364"><tspan class="no">03</tspan>  ДИСКИ</text></g>
+      <g><circle cx="500" cy="214" r="3"/><path pathLength="1" d="M500 214V344H648"/><text x="500" y="364"><tspan class="no">06</tspan>  ПЛЁНКА</text></g>
+      <g><circle cx="936" cy="250" r="3"/><path pathLength="1" d="M936 250V344H790"/><text x="936" y="364" text-anchor="end"><tspan class="no">05</tspan>  ВЫХЛОП</text></g>
+     </g>
+    </svg>
+   </div>
+   <ol class="callist cap" aria-label="Узлы сборки">
+    <li><b>01</b>Кузов</li><li><b>02</b>Салон</li><li><b>03</b>Диски</li><li><b>04</b>Свет</li><li><b>05</b>Выхлоп</li><li><b>06</b>Плёнка</li>
+   </ol>
+  </div>
+  <div class="hero-foot">
+   <h1 id="h1" class="split"><span class="row">Собрано</span> <span class="row">вручную.</span> <span class="row">Одна машина</span> <span class="row">за&nbsp;раз.</span></h1>
+   <div class="hero-cta">
+    <p>Кузов, салон, диски, свет, выхлоп и плёнка — один цех и одна машина в работе.</p>
+    <a class="btn" href="#config">Собрать свою <span class="ar" aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </section>
+
+ <!-- 02 ДЕТАЛИ -->
+ <section class="sec" id="details" aria-labelledby="h-details">
+  <div class="marks" aria-hidden="true"></div>
+  <span class="sec-num cap" aria-hidden="true">/ 02</span>
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="cap">Раздел 02 — техпаспорт услуг</p>
+    <h2 id="h-details" class="split">Шесть узлов</h2>
+    <p class="lede">Каждый узел — отдельный участок цеха со своим мастером. Наведите на строку — появится схема, нажмите — откроется состав работ.</p>
+    <div class="lead" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="svc">
+    <div>
+     <div class="thead tcols cap" aria-hidden="true"><span>№</span><span>Деталь</span><span>Срок</span><span>Цена от</span><span></span></div>
+     <div class="rows" id="rows">
+      <details data-i="1" data-t="Кузов" data-s="Панели ручной выколотки, алюминий 2 мм. Геометрия проверяется на стапеле до и после работ.">
+       <summary class="tcols"><span class="no">01</span><span class="nm">Кузов<small>панели, аэродинамика, геометрия</small></span><span class="meta"><span class="tm">10–14 нед.</span><span class="pc">от € 38 000</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Переделываем кузов-донор под ваш эскиз: новые крылья и пороги, бамперы, расширители арок. Панели выколачиваем вручную из алюминия или формуем из карбона, геометрию проверяем на стапеле.</p>
+        <ul><li>Выколотка панелей</li><li>Карбоновые элементы</li><li>Покраска в камере</li><li>Отчёт по геометрии</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-1"/></svg>
+       </div>
+      </details>
+      <details data-i="2" data-t="Салон" data-s="Ковш с боковой поддержкой, полуанилиновая кожа, прострочка 7 стежков на дюйм.">
+       <summary class="tcols"><span class="no">02</span><span class="nm">Салон<small>кожа, алькантара, кресла</small></span><span class="meta"><span class="tm">6–8 нед.</span><span class="pc">от € 24 000</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Перетяжка всего салона по образцам, которые вы держите в руках до начала работ. Кресла-ковши под вашу посадку, отделка панелей деревом, алюминием или карбоном.</p>
+        <ul><li>Полуанилиновая кожа</li><li>Алькантара потолка</li><li>Кресла под посадку</li><li>Шумоизоляция</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-2"/></svg>
+       </div>
+      </details>
+      <details data-i="3" data-t="Диски" data-s="Кованый моноблок R20 по чертежу ателье. Подбор вылета под расширенные арки.">
+       <summary class="tcols"><span class="no">03</span><span class="nm">Диски<small>кованые моноблоки по чертежу</small></span><span class="meta"><span class="tm">4–5 нед.</span><span class="pc">от € 7 900</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Рисуем спицы под характер машины, куём моноблоки малой серией. Подбираем вылет и шины, балансируем и проверяем биение на стенде.</p>
+        <ul><li>Три рисунка спиц</li><li>R18–R22</li><li>Подбор шин</li><li>Стендовая балансировка</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-3"/></svg>
+       </div>
+      </details>
+      <details data-i="4" data-t="Свет" data-s="Три линзованных модуля и ДХО собственного рисунка. Юстировка на стенде.">
+       <summary class="tcols"><span class="no">04</span><span class="nm">Свет<small>оптика и ходовые огни</small></span><span class="meta"><span class="tm">3–4 нед.</span><span class="pc">от € 6 400</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Пересобираем фары: линзованные модули, ходовые огни собственного рисунка, затемнённые корпуса. После установки — юстировка светового пучка.</p>
+        <ul><li>Линзы LED</li><li>Рисунок ДХО</li><li>Тонировка корпусов</li><li>Юстировка</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-4"/></svg>
+       </div>
+      </details>
+      <details data-i="5" data-t="Выхлоп" data-s="Титановая система с клапанами, два наконечника Ø 90 мм. Звук настраивается под режимы.">
+       <summary class="tcols"><span class="no">05</span><span class="nm">Выхлоп<small>титан, клапаны, звук</small></span><span class="meta"><span class="tm">2–3 нед.</span><span class="pc">от € 9 800</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Варим систему из титана или нержавейки, ставим клапаны с управлением из салона. Звук настраиваем по замерам: тихий город, открытая трасса.</p>
+        <ul><li>Титан или нержавейка</li><li>Электроклапаны</li><li>Замер шума</li><li>Ручная сварка</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-5"/></svg>
+       </div>
+      </details>
+      <details data-i="6" data-t="Плёнка" data-s="Полиуретан 200 мкм, кромки заворачиваются внутрь панелей. Глянец, мат или сатин.">
+       <summary class="tcols"><span class="no">06</span><span class="nm">Плёнка<small>защита и смена фактуры</small></span><span class="meta"><span class="tm">1–2 нед.</span><span class="pc">от € 4 700</span></span><span class="pl" aria-hidden="true"></span></summary>
+       <div class="dbody">
+        <p>Полная оклейка полиуретаном: защищает краску и меняет фактуру. Снимаем ручки, эмблемы и фонари, чтобы завернуть кромки, — швов не видно.</p>
+        <ul><li>Глянец, мат, сатин</li><li>200 мкм</li><li>Заворот кромок</li><li>Гарантия 5 лет</li></ul>
+        <svg class="mini" viewBox="0 0 240 160" aria-hidden="true"><use href="#sch-6"/></svg>
+       </div>
+      </details>
+     </div>
+    </div>
+    <aside class="schema" aria-hidden="true">
+     <div class="schema-box"><div class="marks"></div>
+      <svg viewBox="0 0 240 160" class="on"><use href="#sch-1"/></svg>
+      <svg viewBox="0 0 240 160"><use href="#sch-2"/></svg>
+      <svg viewBox="0 0 240 160"><use href="#sch-3"/></svg>
+      <svg viewBox="0 0 240 160"><use href="#sch-4"/></svg>
+      <svg viewBox="0 0 240 160"><use href="#sch-5"/></svg>
+      <svg viewBox="0 0 240 160"><use href="#sch-6"/></svg>
+     </div>
+     <div class="schema-cap cap"><span id="schN">Схема 01</span><span id="schT">Кузов</span></div>
+     <p id="schS">Панели ручной выколотки, алюминий 2 мм. Геометрия проверяется на стапеле до и после работ.</p>
+    </aside>
+   </div>
+  </div>
+ </section>
+
+ <!-- 03 КОНФИГУРАТОР -->
+ <section class="sec" id="config" aria-labelledby="h-config">
+  <div class="marks" aria-hidden="true"></div>
+  <span class="sec-num cap" aria-hidden="true">/ 03</span>
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="cap">Раздел 03 — конфигуратор</p>
+    <h2 id="h-config" class="split">Соберите свою</h2>
+    <p class="lede">Цвет кузова, диски и плёнка. Чертёж перекрашивается сразу, расчёт внизу — ориентировочный.</p>
+    <div class="lead" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="cfg">
+    <div class="cfg-view">
+     <div class="cfg-box">
+      <div class="marks" aria-hidden="true"></div>
+      <div class="stage-meta"><span class="cap">Лист 03 — предпросмотр</span><span class="cap">М 1:24</span></div>
+      <svg class="car cfg-car" id="cfgCar" viewBox="20 80 970 250" role="img" aria-label="Предпросмотр выбранной конфигурации">
+       <g class="dim" aria-hidden="true"><path d="M54 322H958M54 316V328M958 316V328"/><text x="506" y="318" text-anchor="middle">L 4 520 ММ</text></g>
+      </svg>
+     </div>
+     <div class="total">
+      <div><p class="cap">Итого от</p><p class="sum" id="sum" aria-hidden="true">€ 151 600</p></div>
+      <button class="btn" type="button" data-book="cfg">Обсудить сборку <span class="ar" aria-hidden="true">→</span></button>
+      <p class="line"><span id="cfgLine">К-01 Обсидиан · Д-01 Y-5 · П-01 Глянец</span>. База — кузов-донор и сборка, € 148 000. Цены вымышлены, это демо.</p>
+      <p class="sr" aria-live="polite" id="sumLive">Итого от 151 600 евро</p>
+     </div>
+    </div>
+    <form class="cfg-opts" id="cfgForm" data-base="148000">
+     <fieldset>
+      <legend class="cap"><span>Цвет кузова</span><span>5 вариантов</span></legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="paint" value="obsidian" checked data-c="#16171A" data-ink="#B9B6AF" data-p="0" data-k="К-01" data-n="Обсидиан" aria-label="Цвет кузова: обсидиан, без доплаты"><span class="sw" style="--sw:#16171A"></span><span class="num">К-01</span><span class="nm">Обсидиан</span><span class="pr">вкл.</span></label>
+       <label class="opt"><input type="radio" name="paint" value="titan" data-c="#5E6167" data-ink="#DAD7D0" data-p="2400" data-k="К-02" data-n="Титан" aria-label="Цвет кузова: титан, плюс 2 400 евро"><span class="sw" style="--sw:#5E6167"></span><span class="num">К-02</span><span class="nm">Титан</span><span class="pr">+ 2 400</span></label>
+       <label class="opt"><input type="radio" name="paint" value="chalk" data-c="#D4D1CA" data-ink="#4A4844" data-p="2400" data-k="К-03" data-n="Мел" aria-label="Цвет кузова: мел, плюс 2 400 евро"><span class="sw" style="--sw:#D4D1CA"></span><span class="num">К-03</span><span class="nm">Мел</span><span class="pr">+ 2 400</span></label>
+       <label class="opt"><input type="radio" name="paint" value="bronze" data-c="#7A5C3C" data-ink="#E6D7C1" data-p="6800" data-k="К-04" data-n="Бронза" aria-label="Цвет кузова: бронза, плюс 6 800 евро"><span class="sw" style="--sw:#7A5C3C"></span><span class="num">К-04</span><span class="nm">Бронза</span><span class="pr">+ 6 800</span></label>
+       <label class="opt"><input type="radio" name="paint" value="bottle" data-c="#1E3A2F" data-ink="#CBD5CC" data-p="5200" data-k="К-05" data-n="Бутылочный" aria-label="Цвет кузова: бутылочный зелёный, плюс 5 200 евро"><span class="sw" style="--sw:#1E3A2F"></span><span class="num">К-05</span><span class="nm">Бутылочный</span><span class="pr">+ 5 200</span></label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend class="cap"><span>Диски</span><span>кованые, R20</span></legend>
+      <div class="opts w3">
+       <label class="opt"><input type="radio" name="disc" value="y" checked data-p="0" data-k="Д-01" data-n="Y-5" aria-label="Диски: Y-5, пять сдвоенных спиц, без доплаты"><svg class="rp" viewBox="-46 -46 92 92" aria-hidden="true"><use class="rim" href="#rim-y"/></svg><span class="num">Д-01</span><span class="nm">Y-5</span><span class="pr">вкл.</span></label>
+       <label class="opt"><input type="radio" name="disc" value="mesh" data-p="4800" data-k="Д-02" data-n="Сетка 10" aria-label="Диски: сетка, десять спиц, плюс 4 800 евро"><svg class="rp" viewBox="-46 -46 92 92" aria-hidden="true"><use class="rim" href="#rim-mesh"/></svg><span class="num">Д-02</span><span class="nm">Сетка 10</span><span class="pr">+ 4 800</span></label>
+       <label class="opt"><input type="radio" name="disc" value="turbine" data-p="7900" data-k="Д-03" data-n="Турбина" aria-label="Диски: турбина, двенадцать лопастей, плюс 7 900 евро"><svg class="rp" viewBox="-46 -46 92 92" aria-hidden="true"><use class="rim" href="#rim-turbine"/></svg><span class="num">Д-03</span><span class="nm">Турбина</span><span class="pr">+ 7 900</span></label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend class="cap"><span>Плёнка</span><span>полиуретан 200 мкм</span></legend>
+      <div class="opts w3">
+       <label class="opt"><input type="radio" name="film" value="gloss" checked data-p="3600" data-k="П-01" data-n="Глянец" aria-label="Плёнка: глянец, плюс 3 600 евро"><span class="fp" style="--fp:linear-gradient(180deg,#2a2b30 0 30%,#d9d6cf 34%,#2a2b30 40%,#121214)"></span><span class="num">П-01</span><span class="nm">Глянец</span><span class="pr">+ 3 600</span></label>
+       <label class="opt"><input type="radio" name="film" value="matte" data-p="5900" data-k="П-02" data-n="Мат" aria-label="Плёнка: матовая, плюс 5 900 евро"><span class="fp" style="--fp:linear-gradient(180deg,#2c2d31,#1b1c1f)"></span><span class="num">П-02</span><span class="nm">Мат</span><span class="pr">+ 5 900</span></label>
+       <label class="opt"><input type="radio" name="film" value="satin" data-p="4700" data-k="П-03" data-n="Сатин" aria-label="Плёнка: сатин, плюс 4 700 евро"><span class="fp" style="--fp:linear-gradient(180deg,#2a2b30 0 20%,#6d6c69 40%,#26272b 70%,#141416)"></span><span class="num">П-03</span><span class="nm">Сатин</span><span class="pr">+ 4 700</span></label>
+      </div>
+     </fieldset>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <!-- 04 ПРОЦЕСС -->
+ <section class="sec proc" id="process" aria-labelledby="h-process">
+  <div class="marks" aria-hidden="true"></div>
+  <span class="sec-num cap" aria-hidden="true">/ 04</span>
+  <div class="proc-inner">
+   <div class="wrap" style="width:100%">
+    <div class="sec-head">
+     <p class="cap">Раздел 04 — процесс</p>
+     <h2 id="h-process" class="split">Пять этапов</h2>
+     <p class="lede">От первой встречи до ключей — в среднем четыре месяца. Каждую неделю — фотоотчёт из цеха.</p>
+     <div class="lead" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="pv" id="pv">
+     <ol class="track" id="track" style="list-style:none">
+      <li class="rail" aria-hidden="true"><i id="rail"></i></li>
+      <li class="step on"><span class="k cap">Этап 01</span><h3>Консультация</h3><p>Встреча в цехе или по видео: задача, бюджет, референсы. Техзадание помещается на одном листе.</p><span class="t">1 день</span></li>
+      <li class="step on"><span class="k cap">Этап 02</span><h3>3D-эскиз</h3><p>Модель кузова и салона, рендеры трёх ракурсов, материалы на живых образцах.</p><span class="t">2–3 недели</span></li>
+      <li class="step on"><span class="k cap">Этап 03</span><h3>Сборка</h3><p>Кузовной участок, покраска, салон, электрика. Еженедельный фотоотчёт и доступ в цех.</p><span class="t">10–14 недель</span></li>
+      <li class="step on"><span class="k cap">Этап 04</span><h3>Тест-драйв</h3><p>Обкатка 500 км, замеры шума, развал-схождение, финальная регулировка.</p><span class="t">1 неделя</span></li>
+      <li class="step on"><span class="k cap">Этап 05</span><h3>Выдача</h3><p>Ключи, техпаспорт сборки с чертежами и сервисная карта на три года.</p><span class="t">1 день</span></li>
+     </ol>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 05 РАБОТЫ -->
+ <section class="sec" id="works" aria-labelledby="h-works">
+  <div class="marks" aria-hidden="true"></div>
+  <span class="sec-num cap" aria-hidden="true">/ 05</span>
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="cap">Раздел 05 — работы</p>
+    <h2 id="h-works" class="split">Шесть сборок</h2>
+    <p class="lede">Последние машины из цеха. Наведите на карточку или нажмите «+», чтобы открыть спецификацию. Проекты вымышлены.</p>
+    <div class="lead" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="gal">
+    <article class="card" style="--c:#24252a;--hi:rgba(236,233,228,.16);--spec:rgba(255,255,255,.7)";--ink:#B9B6AF" data-f="gloss" data-r="y">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0117</span><span>2026</span></div>
+     <div class="spec"><div class="spec-h"><h3>GT-фастбэк</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp1" aria-label="Спецификация проекта 0117"></button></div>
+      <dl id="sp1"><dt>Цвет</dt><dd>Обсидиан, глянец</dd><dt>Диски</dt><dd>Y-5, R20</dd><dt>Салон</dt><dd>Кожа «табак», карбон</dd><dt>Выхлоп</dt><dd>Титан, клапаны</dd><dt>Срок</dt><dd>14 недель</dd></dl></div>
+    </article>
+    <article class="card" style="--c:#1e3a2f;--hi:rgba(200,220,205,.16);--spec:rgba(240,248,240,.55);--sx:42%;--sy:44%";--ink:#CBD5CC" data-f="satin" data-r="mesh">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0121</span><span>2026</span></div>
+     <div class="spec"><div class="spec-h"><h3>Купе 2+2</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp2" aria-label="Спецификация проекта 0121"></button></div>
+      <dl id="sp2"><dt>Цвет</dt><dd>Бутылочный, сатин</dd><dt>Диски</dt><dd>Сетка 10, R19</dd><dt>Салон</dt><dd>Алькантара, орех</dd><dt>Выхлоп</dt><dd>Нерж., 2 клапана</dd><dt>Срок</dt><dd>12 недель</dd></dl></div>
+    </article>
+    <article class="card" style="--c:#cfccc5;--hi:rgba(255,255,255,.35);--spec:rgba(255,255,255,.9);--sy:48%;--hy:53%";--ink:#4A4844" data-f="gloss" data-r="turbine">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0124</span><span>2025</span></div>
+     <div class="spec"><div class="spec-h"><h3>Родстер</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp3" aria-label="Спецификация проекта 0124"></button></div>
+      <dl id="sp3"><dt>Цвет</dt><dd>Мел, глянец</dd><dt>Диски</dt><dd>Турбина, R19</dd><dt>Салон</dt><dd>Кожа «бордо»</dd><dt>Свет</dt><dd>ДХО-кольца</dd><dt>Срок</dt><dd>11 недель</dd></dl></div>
+    </article>
+    <article class="card" style="--c:#6b4f33;--hi:rgba(240,214,180,.14);--spec:rgba(255,240,220,.4);--sw2:44%";--ink:#E6D7C1" data-f="matte" data-r="y">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0128</span><span>2025</span></div>
+     <div class="spec"><div class="spec-h"><h3>Шутинг-брейк</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp4" aria-label="Спецификация проекта 0128"></button></div>
+      <dl id="sp4"><dt>Цвет</dt><dd>Бронза, мат</dd><dt>Диски</dt><dd>Y-5, R21</dd><dt>Салон</dt><dd>Кожа, твид</dd><dt>Выхлоп</dt><dd>Титан</dd><dt>Срок</dt><dd>16 недель</dd></dl></div>
+    </article>
+    <article class="card" style="--c:#56595f;--hi:rgba(236,233,228,.2);--spec:rgba(255,255,255,.6);--sx:56%;--hx:54%";--ink:#DAD7D0" data-f="satin" data-r="mesh">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0133</span><span>2025</span></div>
+     <div class="spec"><div class="spec-h"><h3>Тарга</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp5" aria-label="Спецификация проекта 0133"></button></div>
+      <dl id="sp5"><dt>Цвет</dt><dd>Титан, сатин</dd><dt>Диски</dt><dd>Сетка 10, R20</dd><dt>Салон</dt><dd>Кожа «графит»</dd><dt>Свет</dt><dd>Линзы LED</dd><dt>Срок</dt><dd>13 недель</dd></dl></div>
+    </article>
+    <article class="card" style="--c:#141518;--hi:rgba(236,233,228,.08);--spec:rgba(255,255,255,.25);--sw2:46%";--ink:#B9B6AF" data-f="matte" data-r="turbine">
+     <div class="ph"></div><div class="card-top cap"><span>Проект № 0139</span><span>2026</span></div>
+     <div class="spec"><div class="spec-h"><h3>Рестомод-купе</h3><button class="more" type="button" aria-expanded="false" aria-controls="sp6" aria-label="Спецификация проекта 0139"></button></div>
+      <dl id="sp6"><dt>Цвет</dt><dd>Обсидиан, мат</dd><dt>Диски</dt><dd>Турбина, R18</dd><dt>Салон</dt><dd>Кожа «коньяк»</dd><dt>Выхлоп</dt><dd>Нерж., ручная гибка</dd><dt>Срок</dt><dd>18 недель</dd></dl></div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- 06 ЦИФРЫ -->
+ <section class="sec" aria-labelledby="h-nums">
+  <div class="marks" aria-hidden="true"></div>
+  <span class="sec-num cap" aria-hidden="true">/ 06</span>
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="cap">Раздел 06 — в цифрах</p>
+    <h2 id="h-nums" class="split">Цех в цифрах</h2>
+    <div class="lead" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="nums">
+    <div class="num-i"><p class="big"><span class="cnt" data-to="140">140</span><sup>+</sup></p><p class="cap">машин собрано</p></div>
+    <div class="num-i"><p class="big"><span class="cnt" data-to="12">12</span></p><p class="cap">мастеров в цехе</p></div>
+    <div class="num-i"><p class="big"><span class="cnt" data-to="4">4</span></p><p class="cap">месяца — средняя сборка</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 07 КОНСУЛЬТАЦИЯ -->
+ <section class="sec" aria-labelledby="h-book">
+  <span class="sec-num cap" aria-hidden="true">/ 07</span>
+  <div class="wrap">
+   <div class="book">
+    <div class="marks" aria-hidden="true"></div>
+    <div><p class="cap" style="margin-bottom:1.2rem">Раздел 07 — запись</p><h2 id="h-book" class="split">Начнём с&nbsp;разговора</h2></div>
+    <div class="book-r">
+     <p>Час в цехе или по видео: покажем текущие сборки, образцы материалов и прикинем бюджет. Консультация бесплатная.</p>
+     <button class="btn" type="button" data-book="Полная сборка">Записаться <span class="ar" aria-hidden="true">→</span></button>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<!-- 08 ФУТЕР -->
+<footer class="foot" id="contacts">
+ <span class="sec-num cap" aria-hidden="true">/ 08</span>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4 class="cap">Цех</h4><p>Литейный проезд, 7, корпус Б<br>Киев</p><p class="muted" style="font-size:.85rem">Адрес вымышлен — демо-проект.</p></div>
+   <div><h4 class="cap">Часы</h4><p>Пн–Пт 09:00–19:00<br>Сб 10:00–16:00<br>Вс — по записи</p></div>
+   <div><h4 class="cap">Связь</h4><ul><li><a href="mailto:hello@ferrum-atelier.example">hello@ferrum-atelier.example</a></li><li><button class="btn ghost" type="button" data-book="Полная сборка" style="margin-top:.6rem">Консультация</button></li></ul></div>
+   <div><h4 class="cap">Разделы</h4><ul><li><a href="#details">Детали</a></li><li><a href="#config">Конфигуратор</a></li><li><a href="#process">Процесс</a></li><li><a href="#works">Работы</a></li></ul></div>
+  </div>
+  <p class="wordmark" aria-hidden="true">Ferrum</p>
+  <div class="fbot cap"><span>© 2026 Ferrum Atelier — демо: ателье, работы и цены вымышлены</span><a href="https://instagram.com/_bilohor_" target="_blank" rel="noopener">Сайт — @_bilohor_</a></div>
+ </div>
+</footer>
+
+<dialog id="book" aria-labelledby="bookT" data-lenis-prevent>
+ <div class="dlg-in">
+  <button class="x" type="button" aria-label="Закрыть" data-close></button>
+  <p class="cap">Запись на консультацию</p>
+  <h2 id="bookT">Расскажите о&nbsp;машине</h2>
+  <form id="bookForm" novalidate>
+   <div class="row2">
+    <div class="fld"><label class="cap" for="fName">Имя</label><input id="fName" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></div>
+    <div class="fld"><label class="cap" for="fContact">Телефон или Telegram</label><input id="fContact" name="contact" required placeholder="+380… или @ник"></div>
+   </div>
+   <div class="row2">
+    <div class="fld"><label class="cap" for="fSvc">Что собираем</label>
+     <select id="fSvc" name="service"><option>Полная сборка</option><option>Кузов</option><option>Салон</option><option>Диски</option><option>Свет</option><option>Выхлоп</option><option>Плёнка</option></select></div>
+    <div class="fld"><label class="cap" for="fDate">Удобная дата</label><input id="fDate" name="date" type="date"></div>
+   </div>
+   <div class="fld"><label class="cap" for="fMsg">Комментарий</label><textarea id="fMsg" name="msg" placeholder="Модель-донор, пожелания, бюджет"></textarea></div>
+   <p class="dlg-note">Демо-форма: данные никуда не отправляются.</p>
+   <button class="btn" type="submit">Отправить заявку <span class="ar" aria-hidden="true">→</span></button>
+  </form>
+  <div class="ok" role="status">
+   <p class="cap" style="color:var(--text)">Заявка принята</p>
+   <p>Спасибо! В настоящем ателье менеджер связался бы с вами в течение рабочего дня. Это демо, поэтому заявка никуда не ушла.</p>
+   <button class="btn ghost" type="button" data-close>Закрыть</button>
+  </div>
+ </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+var M=window.MOTION={EASE:'expo.out',DUR:{xs:.25,s:.45,m:.8,l:1.2},STAGGER:{char:.022,line:.08,card:.1},LERP:.1,REDUCED:RM.matches};
+
+/* ---------- один цикл кадров ---------- */
+var jobs=new Set(),raf=0;
+function onFrame(f){jobs.add(f);return function(){jobs.delete(f)}}
+function tick(){var t=performance.now(),y=window.scrollY;jobs.forEach(function(f){f(t,y)})}
+function rafLoop(){tick();raf=requestAnimationFrame(rafLoop)}
+raf=requestAnimationFrame(rafLoop);
+function loopToGsap(){cancelAnimationFrame(raf);gsap.ticker.add(tick)}
+
+/* счётчик без библиотек, прерываемый */
+function countTo(el,to,dur,fmt){
+  var from=el._v==null?0:el._v,st=null;if(el._stop)el._stop();
+  if(M.REDUCED||dur<=0){el._v=to;el.textContent=fmt(to);return}
+  el._stop=onFrame(function(t){
+    if(st===null)st=t;var p=Math.min(1,(t-st)/(dur*1000)),e=p>=1?1:1-Math.pow(2,-10*p);
+    el._v=from+(to-from)*e;el.textContent=fmt(Math.round(el._v));
+    if(p>=1){el._v=to;el._stop();el._stop=null}
+  });
+}
+var fmtEur=function(n){return '€ '+n.toLocaleString('ru-RU').replace(/\s/g,' ')};
+
+/* ---------- лоадер 000 → 100 ---------- */
+var ldNum=document.getElementById('ldNum'),ldBar=document.getElementById('ldBar');
+var ldStart=performance.now(),ldMin=M.REDUCED?300:1150,ldReady=false,ldDone=false,afterLoad=[];
+window.addEventListener('load',function(){ldReady=true});
+setTimeout(function(){ldReady=true},2600);
+var ldStop=onFrame(function(t){
+  var p=Math.min(1,(t-ldStart)/ldMin);if(!ldReady)p=Math.min(p,.92);
+  var e=1-Math.pow(1-p,3);ldNum.textContent=String(Math.round(e*100)).padStart(3,'0');ldBar.style.transform='scaleX('+e+')';
+  if(p>=1&&ldReady&&!ldDone){ldDone=true;ldStop();root.classList.add('loaded');afterLoad.forEach(function(f){f()})}
+});
+function whenLoaded(f){ldDone?f():afterLoad.push(f)}
+
+/* ---------- разбивка заголовков на буквы ---------- */
+function split(el){
+  if(el._cs)return el._cs;
+  el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+  var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  ns.forEach(function(n){
+    var fr=document.createDocumentFragment();
+    n.nodeValue.split(/([ \t\n\r]+)/).forEach(function(part){
+      if(!part)return;
+      if(/^[ \t\n\r]+$/.test(part)){fr.appendChild(document.createTextNode(' '));return}
+      var w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+      Array.from(part).forEach(function(ch){var c=document.createElement('span'),i=document.createElement('i');c.className='c';i.textContent=ch;c.appendChild(i);w.appendChild(c)});
+      fr.appendChild(w);
+    });
+    n.parentNode.replaceChild(fr,n);
+  });
+  el._cs=Array.prototype.slice.call(el.querySelectorAll('.c'));return el._cs;
+}
+/* ось wdth 62 → 125; ширины букв фиксируются на время анимации, чтобы строка не перестраивалась */
+function stretch(el,delay){
+  var cs=split(el),inn=cs.map(function(c){return c.firstChild});
+  var ws=cs.map(function(c){return c.getBoundingClientRect().width});
+  cs.forEach(function(c,k){c.style.width=ws[k]+'px'});
+  return gsap.fromTo(inn,{'--wd':62,opacity:0},{'--wd':125,opacity:1,duration:.6,ease:'expo.out',stagger:M.STAGGER.char,delay:delay||0,overwrite:'auto',
+    onComplete:function(){cs.forEach(function(c){c.style.width=''})}});
+}
+
+function init(){
+  var G=!!(window.gsap&&window.ScrollTrigger),anim=G&&!M.REDUCED,lenis=null;
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var heroCar=$('#heroCar'),cfgCar=$('#cfgCar'),hdr=$('#hdr');
+
+  /* копия машины для конфигуратора */
+  cfgCar.insertBefore($('.car-geo',heroCar).cloneNode(true),cfgCar.firstChild);
+  var mqMob=matchMedia('(max-width: 760px)');
+  function heroVB(){heroCar.setAttribute('viewBox',mqMob.matches?'30 86 950 228':'0 0 1000 380')}
+  heroVB();mqMob.addEventListener('change',function(){heroVB();G&&ScrollTrigger.refresh()});
+
+  $$('.split').forEach(split);
+
+  /* шапка + меню */
+  var scrolled=false;
+  onFrame(function(t,y){var s=y>30;if(s!==scrolled){scrolled=s;hdr.classList.toggle('scrolled',s)}});
+  var burger=$('#burger');
+  function menu(open){hdr.classList.toggle('menu',open);burger.setAttribute('aria-expanded',open)}
+  burger.addEventListener('click',function(){menu(!hdr.classList.contains('menu'))});
+
+  /* якоря */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href'),el=id==='#top'?document.body:document.querySelector(id);if(!el)return;
+    e.preventDefault();menu(false);
+    if(lenis)lenis.scrollTo(id==='#top'?0:el,{offset:-8,duration:1.2});
+    else window.scrollTo({top:id==='#top'?0:el.getBoundingClientRect().top+window.scrollY-8,behavior:M.REDUCED?'auto':'smooth'});
+  });
+
+  /* услуги: схема справа */
+  var schemas=$$('.schema-box svg'),rows=$$('#rows details'),cur=1;
+  function schema(d){
+    var i=+d.dataset.i;rows.forEach(function(r){r.classList.toggle('hot',r===d)});if(i===cur)return;cur=i;
+    schemas.forEach(function(s,k){s.classList.toggle('on',k===i-1)});
+    $('#schN').textContent='Схема 0'+i;$('#schT').textContent=d.dataset.t;$('#schS').textContent=d.dataset.s;
+  }
+  rows.forEach(function(d){
+    var s=d.querySelector('summary');
+    s.addEventListener('mouseenter',function(){schema(d)});s.addEventListener('focus',function(){schema(d)});
+    d.addEventListener('toggle',function(){if(d.open)schema(d);G&&ScrollTrigger.refresh()});
+  });
+  $('#rows').addEventListener('mouseleave',function(){rows.forEach(function(r){r.classList.remove('hot')})});
+
+  /* конфигуратор */
+  var form=$('#cfgForm'),base=+form.dataset.base,sum=$('#sum'),rims=$$('.car .rim'),cfgLine=$('#cfgLine'),sumLive=$('#sumLive');
+  sum._v=151600;
+  function pick(n){return form.querySelector('input[name="'+n+'"]:checked')}
+  function apply(){
+    var p=pick('paint'),d=pick('disc'),f=pick('film');
+    root.style.setProperty('--paint',p.dataset.c);root.style.setProperty('--ink',p.dataset.ink);
+    root.style.setProperty('--sheen','url(#sh-'+f.value+')');root.style.setProperty('--glint',f.value==='gloss'?1:f.value==='satin'?.35:0);
+    rims.forEach(function(r){r.setAttribute('href','#rim-'+d.value)});
+    cfgLine.textContent=[p,d,f].map(function(x){return x.dataset.k+' '+x.dataset.n}).join(' · ');
+  }
+  function total(){return base+[pick('paint'),pick('disc'),pick('film')].reduce(function(s,x){return s+ +x.dataset.p},0)}
+  form.addEventListener('change',function(){
+    if(document.startViewTransition&&!M.REDUCED)document.startViewTransition(apply);else apply();
+    var t=total();countTo(sum,t,M.DUR.m,fmtEur);sumLive.textContent='Итого от '+t.toLocaleString('ru-RU')+' евро';
+  });
+  form.addEventListener('submit',function(e){e.preventDefault()});
+  apply();
+
+  /* карточки работ: та же машина в цвете проекта */
+  var geo=$('.car-geo',heroCar);
+  $$('.card').forEach(function(c){
+    var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    sv.setAttribute('viewBox','20 80 970 240');sv.setAttribute('class','car');sv.setAttribute('aria-hidden','true');
+    sv.appendChild(geo.cloneNode(true));c.querySelector('.ph').appendChild(sv);
+    c.style.setProperty('--paint',getComputedStyle(c).getPropertyValue('--c'));
+    c.style.setProperty('--sheen','url(#sh-'+c.dataset.f+')');c.style.setProperty('--glint',c.dataset.f==='gloss'?1:c.dataset.f==='satin'?.35:0);
+    $$('.rim',sv).forEach(function(r){r.setAttribute('href','#rim-'+c.dataset.r)});
+    var b=c.querySelector('.more');
+    b.addEventListener('click',function(){var o=!c.classList.contains('open');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  });
+
+  /* диалог */
+  var dlg=$('#book'),bf=$('#bookForm'),dIn=$('.dlg-in',dlg);
+  $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){
+    menu(false);dIn.classList.remove('sent');
+    var v=b.dataset.book;
+    if(v==='cfg'){bf.service.value='Полная сборка';bf.msg.value='Конфигурация: '+cfgLine.textContent+'. Итого от '+fmtEur(total())+'.'}
+    else bf.service.value=v;
+    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+    lenis&&lenis.stop();setTimeout(function(){bf.name.focus()},40);
+  })});
+  $$('[data-close]',dlg).forEach(function(b){b.addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')})});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',function(){lenis&&lenis.start()});
+  bf.addEventListener('submit',function(e){
+    e.preventDefault();if(!bf.checkValidity()){bf.reportValidity();return}
+    dIn.classList.add('sent');bf.reset();$('.ok .btn',dlg).focus();
+  });
+
+  /* счётчики цифр */
+  var cnts=$$('.cnt');
+  function runCounts(){cnts.forEach(function(c){c._v=0;countTo(c,+c.dataset.to,1.6,String)})}
+
+  /* процесс: активные этапы */
+  var steps=$$('.step'),rail=$('#rail'),track=$('#track'),stepPos=[];
+  function measureSteps(vertical){
+    var size=vertical?track.offsetHeight:track.scrollWidth;
+    stepPos=steps.map(function(s){return (vertical?s.offsetTop:s.offsetLeft)/size});
+  }
+  function activate(p){steps.forEach(function(s,k){s.classList.toggle('on',p>=stepPos[k]-.005)})}
+
+  if(!G){ /* без GSAP: всё видно, цифры считаются при появлении */
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCounts();io.disconnect()}})},{threshold:.4});
+    io.observe($('.nums'));return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ease:'expo.out',duration:M.DUR.m,overwrite:'auto'});
+  loopToGsap();
+  if(!M.REDUCED){
+    lenis=new Lenis({lerp:M.LERP,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+  }
+
+  /* --- HERO --- */
+  var lns=$$('.car-geo .ln',heroCar),fill=$('.fillset',heroCar),hRims=$$('.rim',heroCar),
+      cLines=$$('.callouts path',heroCar),cDots=$$('.callouts circle',heroCar),cText=$$('.callouts text',heroCar),
+      h1=$('#h1'),cta=$('.hero-cta'),list=$$('.callist li');
+  if(anim&&!ldDone){
+    gsap.set(lns.concat(cLines),{strokeDashoffset:1});
+    gsap.set([fill].concat(hRims,cDots),{opacity:0});
+    gsap.set(cText,{opacity:0,y:8});
+    gsap.set(h1._cs.map(function(c){return c.firstChild}),{opacity:0});
+    gsap.set(cta.children,{opacity:0,y:16});gsap.set(list,{opacity:0,y:10});
+    whenLoaded(function(){
+      var tl=gsap.timeline();
+      tl.to(lns,{strokeDashoffset:0,duration:1.1,ease:'power2.inOut',stagger:{amount:.3}},0)  /* 1.4 c */
+        .to(hRims,{opacity:1,duration:M.DUR.s,ease:'power1.out'},.8)
+        .to(fill,{opacity:1,duration:M.DUR.m,ease:'power1.out'},1.1)
+        .add(stretch(h1),.15)
+        .to(cDots,{opacity:1,duration:M.DUR.xs,stagger:.08},1.4)
+        .to(cLines,{strokeDashoffset:0,duration:.55,ease:'power2.out',stagger:.08},1.4)
+        .to(cText,{opacity:1,y:0,duration:M.DUR.s,stagger:.08},1.6)
+        .to(list,{opacity:1,y:0,duration:M.DUR.s,stagger:.05},1.4)
+        .to(cta.children,{opacity:1,y:0,stagger:M.STAGGER.line},.9);
+    });
+  }
+
+  /* --- появления секций --- */
+  if(anim){
+    $$('main .sec:not(.hero) h2.split').forEach(function(h){
+      gsap.set(h._cs.map(function(c){return c.firstChild}),{opacity:0});
+      ScrollTrigger.create({trigger:h,start:'top 85%',once:true,onEnter:function(){stretch(h)}});
+    });
+    $$('.lead span').forEach(function(l){
+      gsap.fromTo(l,{scaleX:0},{scaleX:1,duration:M.DUR.l,ease:'power3.inOut',scrollTrigger:{trigger:l.closest('.sec'),start:'top 70%',once:true}});
+    });
+    $$('.sec-head .lede, .svc, .cfg, .nums, .book, .fgrid').forEach(function(el){
+      gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,immediateRender:false,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+    gsap.set('.card',{opacity:0,y:48});
+    ScrollTrigger.batch('.card',{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,stagger:M.STAGGER.card,duration:M.DUR.l})}});
+    cnts.forEach(function(c){c.textContent='0'});
+    ScrollTrigger.create({trigger:'.nums',start:'top 80%',once:true,onEnter:runCounts});
+  }
+
+  /* --- процесс: pin + scrub --- */
+  if(anim){
+    var mm=gsap.matchMedia();
+    mm.add('(min-width: 900px)',function(){
+      root.classList.add('pinmode');
+      var pv=$('#pv'),dist=function(){return Math.max(0,track.scrollWidth-pv.clientWidth)};
+      measureSteps(false);activate(0);
+      var tl=gsap.timeline({scrollTrigger:{trigger:'#process',start:'top top',end:function(){return '+='+(dist()+innerHeight*.5)},pin:true,scrub:.6,invalidateOnRefresh:true,
+        onRefresh:function(){measureSteps(false)},onUpdate:function(s){activate(s.progress)}}});
+      tl.fromTo(track,{x:0},{x:function(){return -dist()},ease:'none'},0).fromTo(rail,{scaleX:0},{scaleX:1,ease:'none'},0);
+      return function(){root.classList.remove('pinmode');gsap.set([track,rail],{clearProps:'transform'});activate(1)};
+    });
+    mm.add('(max-width: 899.98px)',function(){
+      measureSteps(true);activate(0);
+      gsap.fromTo(rail,{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:track,start:'top 70%',end:'bottom 70%',scrub:.5,
+        onRefresh:function(){measureSteps(true)},onUpdate:function(s){activate(s.progress)}}});
+      return function(){gsap.set(rail,{clearProps:'transform'});activate(1)};
+    });
+  }
+
+  /* пересчёт после шрифтов и resize (debounce 150 мс) */
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},150)});
+  document.fonts&&document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+  RM.addEventListener&&RM.addEventListener('change',function(){location.reload()});
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script>
+</body>
+</html>
