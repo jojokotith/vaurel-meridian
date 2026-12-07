@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridgeline — пять дней над облаками · авторские туры по Карпатам</title>
+<meta name="description" content="Ridgeline — авторские походы по Черногорскому хребту: Говерла, Несамовите, Поп Иван. Пять дней, 54 км, группы до 10 человек. Демо-проект.">
+<meta name="theme-color" content="#EEF0E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F2A24'/%3E%3Cpath d='M4 24l8-11 5 6 3-4 8 9z' fill='%23EEF0E8'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23E07A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF0E8;--text:#1F2A24;--accent:#E07A2E;--pine:#5B7B63;--pine-ink:#46634F;--line:rgba(31,42,36,.15);--paper:#F6F7F1;
+  /* Fraunces не содержит кириллицы — для неё взят Lora, близкий по характеру журнальный антиквенный шрифт */
+  --fh:"Fraunces","Lora",Georgia,serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--dxs:.25s;--ds:.45s;--dm:.8s;--dl:1.2s;
+  --pad:clamp(1rem,4.5vw,4rem);--hh:64px;--max:1320px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--text);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+::selection{background:var(--accent);color:var(--text)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto}
+.kicker{font:600 .75rem/1.4 var(--fb);letter-spacing:.14em;text-transform:uppercase}
+.kicker b{font-weight:600;color:var(--pine-ink)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(3rem,8.6vw,8.4rem);letter-spacing:-.03em}
+h2{font-size:clamp(2.3rem,5.2vw,4.6rem);letter-spacing:-.025em}
+h3{font-size:clamp(1.35rem,1.8vw,1.7rem)}
+.lede{font-size:clamp(1.05rem,1.2vw,1.25rem);max-width:34rem}
+/* оранжевый маркер */
+.hl{position:relative;white-space:nowrap;z-index:0}
+.hl::before{content:"";position:absolute;left:-.06em;right:-.06em;top:.58em;height:.34em;background:var(--accent);z-index:-1;border-radius:.1em .3em .2em .12em;transform:scaleX(var(--hx,1));transform-origin:0 50%}
+.js .hl{--hx:0}
+.js .hl::before{transition:transform var(--dl) var(--ease)}
+.js .hl.in{--hx:1}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;min-height:50px;padding:0 1.5rem;border:0;border-radius:999px;background:var(--accent);color:var(--text);
+  font:600 .95rem/1 var(--fb);text-decoration:none;cursor:pointer;transition:transform var(--ds) var(--ease)}
+.btn .ar{transition:transform var(--ds) var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover .ar{transform:translateX(4px)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text)}
+.link{font-weight:600;text-decoration:none;background:linear-gradient(var(--text),var(--text)) 0 100%/100% 1.5px no-repeat;padding-bottom:2px}
+
+/* шапка */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--pad)}
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(238,240,232,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);opacity:0;transition:opacity var(--ds) var(--ease)}
+.hdr.scrolled::before{opacity:1}
+.logo{display:flex;align-items:center;gap:.55rem;font:600 1.35rem/1 var(--fh);text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:clamp(1rem,2.4vw,2.2rem)}
+.nav a{font-size:.92rem;font-weight:500;text-decoration:none;padding:.5rem 0;background:linear-gradient(var(--text),var(--text)) 0 85%/0 1.5px no-repeat;transition:background-size var(--ds) var(--ease)}
+.nav a:hover{background-size:100% 1.5px}
+.hdr .btn{min-height:42px;padding:0 1.1rem;font-size:.88rem}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--hh) + clamp(1.5rem,5vh,3.5rem)) var(--pad) 0;background:linear-gradient(#F3E6D6 0%,var(--bg) 55%)}
+.hero-copy{position:relative;z-index:3;max-width:var(--max);margin:0 auto;width:100%}
+.hero-meta{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.9rem;margin-bottom:clamp(1.2rem,3vh,2rem)}
+.hero h1{max-width:12ch}
+.hero .lede{margin-top:1.3rem}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.8rem;margin-top:1.8rem}
+.scape{position:absolute;inset:auto 0 0;height:50%;z-index:1;pointer-events:none}
+.scape svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.scape .ly{will-change:transform}
+.cap-photo{position:absolute;z-index:3;right:var(--pad);bottom:1.1rem;font-size:.78rem;color:var(--bg);opacity:.85}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
+
+/* общие секции */
+.sec{position:relative;padding:clamp(5rem,11vw,9.5rem) var(--pad)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:1.2rem 3rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem);padding-top:1.1rem;border-top:1px solid var(--line)}
+.sec-head .kicker{grid-column:1/-1}
+.sec-head p{color:var(--text);opacity:.82}
+
+/* КАРТА */
+.map{position:relative;background:var(--paper);border-block:1px solid var(--line)}
+.map-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(1.5rem,3vw,3rem);align-items:center;max-width:1480px;margin:0 auto;padding:clamp(4rem,8vw,6rem) var(--pad)}
+.map-head{grid-column:1/-1}
+.map-frame{position:relative;border:1px solid var(--line);background:var(--bg);overflow:hidden;border-radius:4px}
+#mapSvg{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.mapmode .map-frame{max-width:calc((100svh - var(--hh) - 6rem) * 1.5);margin-inline:auto}
+.m-cont{fill:none;stroke:#1F2A24;stroke-opacity:.15;stroke-width:1;vector-effect:non-scaling-stroke}
+.m-crest{fill:none;stroke:var(--text);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.m-hach{fill:none;stroke:var(--text);stroke-opacity:.38;stroke-width:1;vector-effect:non-scaling-stroke}
+.m-river{fill:none;stroke:var(--pine);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
+.m-lake{fill:var(--pine);fill-opacity:.35;stroke:var(--pine);stroke-width:1;vector-effect:non-scaling-stroke}
+.m-trees{fill:none;stroke:var(--pine);stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.75}
+.m-ghost{fill:none;stroke:var(--text);stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#route{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+.m-stop .ring{fill:var(--bg);stroke:var(--text);stroke-width:2;vector-effect:non-scaling-stroke}
+.m-stop .dot{fill:var(--accent)}
+.m-lbl{font:600 17px var(--fb);fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.m-lbl tspan.alt{font-weight:400;fill:#3B4A40}
+.m-peak{fill:var(--text)}
+#marker{display:none}
+#marker .halo{fill:var(--accent);opacity:.28;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s var(--ease) infinite}
+#marker .core{fill:var(--accent);stroke:var(--bg);stroke-width:3}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}80%,100%{transform:scale(1.9);opacity:0}}
+.map-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:.9rem;font-size:.82rem}
+.map-legend span{display:inline-flex;align-items:center;gap:.5rem}
+.map-legend i{display:inline-block;width:22px;height:3px;border-radius:2px;background:var(--accent)}
+.map-legend i.r{background:var(--pine);height:2px}
+.map-legend i.c{background:var(--text);height:1.5px}
+/* карточки дней: по умолчанию — список (reduced motion / без JS) */
+.days{list-style:none;display:grid;gap:1rem}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1.4rem 1.5rem 1.5rem}
+.map .day{background:#fff}
+.day .kicker{display:flex;justify-content:space-between;gap:1rem}
+.day h3{margin:.55rem 0 .35rem}
+.day .fact{font-weight:600;font-size:1rem}
+.day p{margin-top:.6rem;font-size:.95rem;opacity:.85}
+.stats{display:flex;gap:1.4rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.85rem}
+.stats b{display:block;font:600 1.25rem/1.1 var(--fh)}
+.mapmode .map-stage{height:100vh;height:100svh;padding-top:calc(var(--hh) + 1rem);padding-bottom:1.5rem;align-content:center}
+.mapmode .map-head{display:none}
+.mapmode .days{position:relative;display:block;min-height:19rem}
+.mapmode .day{position:absolute;inset:0 0 auto;visibility:hidden;opacity:0}
+.mapmode .day:first-child{visibility:visible;opacity:1}
+.mapmode #marker{display:inline}
+.map-prog{display:none}
+.mapmode .map-prog{display:flex;gap:.4rem;margin-top:.9rem}
+.map-prog i{flex:1;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.map-prog i::after{content:"";position:absolute;inset:0;background:var(--text);transform:scaleX(var(--p,0));transform-origin:0 50%}
+
+/* ЧТО ВКЛЮЧЕНО */
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.inc li{list-style:none;padding:clamp(1.4rem,3vw,2.4rem);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inc svg{width:56px;height:56px;fill:none;stroke:var(--text);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.inc svg .o{stroke:var(--accent);stroke-width:2}
+.inc svg path,.inc svg circle,.inc svg rect,.inc svg ellipse{stroke-dasharray:1 1}
+.inc h3{font-size:1.35rem;margin-bottom:.4rem}
+.inc p{font-size:.95rem;opacity:.82}
+.inc-note{margin-top:1.4rem;font-size:.9rem;opacity:.8}
+
+/* ДАТЫ */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:600 .75rem/1.4 var(--fb);letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:0 1rem .9rem 0;border-bottom:1px solid var(--text)}
+.tbl td{padding:1.3rem 1rem 1.3rem 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr{transition:background-color var(--ds) var(--ease)}
+.tbl tbody tr:hover{background:rgba(91,123,99,.08)}
+.tbl .d{font:600 clamp(1.2rem,1.6vw,1.5rem)/1.2 var(--fh)}
+.tbl .d small{display:block;font:400 .85rem/1.4 var(--fb);opacity:.8;margin-top:.2rem}
+.tbl .pr{font:600 1.15rem/1 var(--fb);white-space:nowrap}
+.tbl td:last-child{text-align:right;padding-right:0}
+.seats{display:flex;align-items:center;gap:.7rem;font-size:.9rem;white-space:nowrap}
+.seats .bar{display:flex;gap:3px}
+.seats .bar i{width:7px;height:14px;border-radius:2px;background:var(--line)}
+.seats .bar i.f{background:var(--pine)}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:var(--text);color:var(--bg)}
+.tbl .btn{min-height:44px;padding:0 1.15rem;font-size:.9rem}
+
+/* FAQ */
+.faq{max-width:58rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.4rem 0;font:600 clamp(1.15rem,1.5vw,1.4rem)/1.3 var(--fh)}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--text);position:relative;transition:background-color var(--ds) var(--ease),box-shadow var(--ds) var(--ease)}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:10px;right:10px;top:16.25px;height:1.5px;background:var(--text);transition:transform var(--ds) var(--ease)}
+.faq .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm{background:var(--accent);box-shadow:none}
+.faq details[open] .pm::after{transform:rotate(0)}
+.faq .a{padding:0 4rem 1.6rem 0;opacity:.85;max-width:46rem}
+.faq details[open] .a{animation:aIn var(--dm) var(--ease) both}
+@keyframes aIn{from{opacity:0;transform:translateY(-6px)}}
+
+/* ФУТЕР */
+.foot{background:var(--text);color:var(--bg);padding:clamp(4rem,8vw,7rem) var(--pad) 1.5rem;position:relative;overflow:hidden}
+.foot a{color:var(--bg)}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:2rem}
+.fgrid h4{font:600 .75rem/1.4 var(--fb);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem;opacity:.75}
+.fgrid p,.fgrid li{font-size:.95rem;line-height:1.75}
+.fgrid ul{list-style:none}
+.fgrid .btn{color:var(--text)}
+.fgrid li a{text-decoration:none;background:linear-gradient(var(--bg),var(--bg)) 0 100%/0 1px no-repeat;transition:background-size var(--ds) var(--ease)}
+.fgrid li a:hover{background-size:100% 1px}
+.fword{font:600 min(calc((100vw - 2 * var(--pad)) / 4.6),calc(var(--max) / 4.6))/.85 var(--fh);letter-spacing:-.04em;margin-top:clamp(3rem,7vw,5rem);white-space:nowrap}
+.fword .dot{color:var(--accent)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid rgba(238,240,232,.2);padding-top:1.2rem;margin-top:1.5rem;font-size:.82rem;opacity:.8}
+.foot-ridge{position:absolute;left:0;right:0;top:0;height:40px;width:100%;transform:translateY(-99%)}
+
+/* ДИАЛОГ */
+dialog{border:0;border-radius:6px;background:var(--paper);color:var(--text);padding:0;margin:auto;width:min(540px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;box-shadow:0 30px 80px rgba(31,42,36,.25)}
+dialog::backdrop{background:rgba(31,42,36,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog[open]{animation:dlg var(--ds) var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px)}}
+.dlg-in{padding:clamp(1.4rem,4vw,2.3rem);position:relative}
+.dlg-in h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin:.5rem 3rem 1.4rem 0}
+.x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.x::before,.x::after{content:"";position:absolute;left:14px;right:14px;top:21px;height:1.5px;background:var(--text);transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.fld{display:grid;gap:.4rem;margin-bottom:1rem}
+.fld label{font-size:.85rem;font-weight:600}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;padding:.7rem .9rem;border:1.5px solid rgba(31,42,36,.25);border-radius:4px;background:#fff;font-size:1rem}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#5C665F}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.note{font-size:.85rem;opacity:.8;margin:.4rem 0 1.3rem}
+.ok{display:none}.sent .ok{display:block}.sent form{display:none}
+.ok p{margin:1rem 0 1.5rem}
+
+/* АДАПТИВ */
+@media (max-width:980px){
+  .map-stage{grid-template-columns:minmax(0,1fr)}
+  .mapmode .map-stage{align-content:start;gap:1rem}
+  .mapmode .days{min-height:15.5rem}
+  .day{padding:1.1rem 1.2rem 1.2rem}
+  .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .hero{padding-top:calc(var(--hh) + 1.2rem)}
+  .scape{height:42%}
+  .cap-photo{display:none}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl tr{display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+  .tbl td{padding:0;border:0}
+  .tbl td:nth-child(1){grid-column:1/-1}
+  .tbl td:last-child{grid-column:1/-1;text-align:left;margin-top:.4rem}
+  .tbl .btn{width:100%;justify-content:center}
+  .inc{grid-template-columns:minmax(0,1fr)}
+  .faq .a{padding-right:0}
+  .row2{grid-template-columns:1fr}
+  .day p{display:none}
+  .mapmode .days{min-height:12.5rem}
+  .stats{margin-top:.7rem;padding-top:.7rem}
+}
+@media (max-height:700px) and (min-width:981px){.day p{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  #marker .halo{animation:none;opacity:0}
+}
+</style>
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){document.querySelectorAll('.hl').forEach(function(h){h.classList.add('in')})},4000);
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+<header class="hdr" id="hdr">
+ <a class="logo" href="#top" aria-label="Ridgeline — в начало">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26l9-13 5 6 4-5 10 12z" fill="#1F2A24"/><circle cx="23" cy="8" r="3.2" fill="#E07A2E"/></svg>Ridgeline
+ </a>
+ <nav class="nav" aria-label="Разделы"><a href="#map">Маршрут</a><a href="#inc">Что включено</a><a href="#dates">Даты и цены</a><a href="#faq">Вопросы</a></nav>
+ <button class="btn" type="button" data-book="">Забронировать</button>
+</header>
+
+<main id="top">
+ <section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+   <div class="hero-meta kicker"><span>Выпуск 07 · Карпаты</span><span><b>Лето 2027</b></span></div>
+   <h1 id="h1" class="words">Пять дней <span class="hl">над облаками</span></h1>
+   <p class="lede">Пешком по Черногорскому хребту: Говерла на рассвете, ночёвка у озера Несамовите, обсерватория на Поп Иване. 54 км, группа до десяти человек и гид, который ходит здесь пятнадцать лет.</p>
+   <div class="hero-act"><a class="btn" href="#dates">Выбрать тур <span class="ar" aria-hidden="true">→</span></a><a class="link" href="#map">Смотреть маршрут</a></div>
+  </div>
+  <div class="scape" aria-hidden="true">
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <circle class="ly sun" cx="1180" cy="330" r="80" fill="#E07A2E" opacity=".9"/>
+    <path class="ly" data-d="-6" d="M-40 290.5C-34 293.6 -12 300.6 0 311.7C12 322.7 28 358.3 40 364.3C52 370.2 68 353 80 351.5C92 349.9 108 348.7 120 353.9C132 359.1 148 373.4 160 386.1C172 398.8 188 432.6 200 438.8C212 445 228 432.9 240 427.6C252 422.4 268 407.6 280 403.6C292 399.7 308 399 320 401.4C332 403.7 348 420.7 360 419.4C372 418 388 403.7 400 392.2C412 380.8 428 353.1 440 343C452 333 468 325.5 480 325.2C492 325 508 339.2 520 341.4C532 343.7 548 345.2 560 340.4C572 335.7 588 313.8 600 309.9C612 306 628 307.6 640 314.3C652 321 668 343.1 680 354.5C692 365.9 708 387.5 720 390.3C732 393.1 748 374.7 760 372.9C772 371.2 788 373 800 378.6C812 384.2 828 400.2 840 410.1C852 420 868 445.5 880 444.5C892 443.5 908 413.2 920 403.5C932 393.8 948 382.8 960 379.7C972 376.6 988 378.8 1000 382.7C1012 386.6 1028 409.9 1040 405.6C1052 401.4 1068 366.6 1080 354.1C1092 341.5 1108 326.3 1120 322.1C1132 317.9 1148 320.2 1160 325.9C1172 331.6 1188 358 1200 360.2C1212 362.3 1228 345.3 1240 340.1C1252 334.8 1268 324.5 1280 325.1C1292 325.8 1308 334.3 1320 344.4C1332 354.4 1348 384.5 1360 392C1372 399.5 1388 396.6 1400 394.4C1412 392.2 1428 378.7 1440 377.5C1452 376.2 1468 379.8 1480 385.9C1492 392 1508 413.4 1520 418C1532 422.6 1548 422.7 1560 416.6C1572 410.5 1588 385.5 1600 377.5C1612 369.5 1628 363.3 1640 363.3C1652 363.3 1674 375.4 1680 377.6L1680 920L-40 920Z" fill="#CBD3C2"/>
+    <g class="ly" data-d="-10" fill="#fff" opacity=".75"><ellipse cx="380" cy="560" rx="300" ry="26"/><ellipse cx="1260" cy="590" rx="360" ry="30"/><ellipse cx="820" cy="610" rx="220" ry="18"/></g>
+    <path class="ly" data-d="-14" d="M-40 479.7C-34 471.3 -12 436.8 0 423.9C12 410.9 28 393.2 40 393.2C52 393.3 68 418.4 80 424.3C92 430.1 108 429.4 120 432.1C132 434.8 148 432 160 442.5C172 452.9 188 487.8 200 502C212 516.1 228 533.6 240 536.9C252 540.1 268 523.8 280 523.5C292 523.3 308 533.9 320 535.3C332 536.8 348 544 360 533.2C372 522.5 388 478.5 400 463.6C412 448.7 428 437.6 440 434.2C452 430.8 468 447.7 480 440.9C492 434.1 508 395.6 520 389.1C532 382.5 548 386 560 397.2C572 408.4 588 453 600 463.6C612 474.3 628 463 640 468.1C652 473.1 668 483.7 680 497.2C692 510.7 708 550.6 720 558.2C732 565.7 748 553.8 760 547.7C772 541.5 788 522.2 800 517C812 511.9 828 520.2 840 513C852 505.9 868 485.4 880 469.4C892 453.5 908 416.7 920 406.6C932 396.5 948 401.5 960 402.2C972 402.9 988 411.8 1000 411.2C1012 410.6 1028 392.9 1040 398.1C1052 403.2 1068 428 1080 445.7C1092 463.4 1108 505.6 1120 516.1C1132 526.6 1148 512.2 1160 515.9C1172 519.7 1188 531.1 1200 540.9C1212 550.7 1228 584.8 1240 581.2C1252 577.7 1268 533.1 1280 516.9C1292 500.7 1308 480.8 1320 473.3C1332 465.8 1348 476.9 1360 466.7C1372 456.4 1388 418.6 1400 404.8C1412 391 1428 373.7 1440 374.7C1452 375.8 1468 403.8 1480 412C1492 420.1 1508 423.2 1520 428.9C1532 434.6 1548 436.5 1560 449.8C1572 463.1 1588 501.6 1600 517.4C1612 533.1 1628 551.5 1640 554.7C1652 558 1674 541.4 1680 539L1680 920L-40 920Z" fill="#9FB3A1"/>
+    <path class="ly" data-d="-22" d="M-40 639.2C-34 633.2 -12 604.6 0 599.3C12 594 28 614.2 40 604.1C52 593.9 68 541.9 80 531.5C92 521 108 532.5 120 534.3C132 536.2 148 539.1 160 543.5C172 547.9 188 549.6 200 563.8C212 577.9 228 628.3 240 637.6C252 646.9 268 624.3 280 625.9C292 627.5 308 650.3 320 648.3C332 646.3 348 625.1 360 612.7C372 600.2 388 573.4 400 565.2C412 557 428 566.4 440 558.1C452 549.7 468 510.9 480 509.7C492 508.6 508 541.4 520 550.5C532 559.6 548 561.2 560 570.2C572 579.3 588 597.2 600 610.7C612 624.3 628 657.6 640 660.5C652 663.5 668 634.6 680 630.4C692 626.2 708 642.3 720 632.3C732 622.3 748 579.5 760 564C772 548.6 788 534.3 800 529.2C812 524.1 828 531.1 840 530C852 528.9 868 511.9 880 522C892 532.1 908 584.1 920 597.6C932 611.1 948 604.3 960 612C972 619.7 988 642.7 1000 649.1C1012 655.5 1028 661.7 1040 654.7C1052 647.7 1068 611.4 1080 602.3C1092 593.1 1108 606.6 1120 593.9C1132 581.1 1148 528.5 1160 517.1C1172 505.8 1188 514.9 1200 518.1C1212 521.3 1228 531.2 1240 538.5C1252 545.9 1268 550 1280 567C1292 584.1 1308 641.1 1320 652.1C1332 663.2 1348 640.2 1360 640.6C1372 641.1 1388 659.3 1400 655.3C1412 651.2 1428 628.7 1440 613.6C1452 598.6 1468 564.7 1480 554.8C1492 544.8 1508 555.3 1520 547.1C1532 538.9 1548 500.1 1560 500C1572 499.9 1588 534.7 1600 546.4C1612 558.2 1628 567.1 1640 578.3C1652 589.5 1674 614.7 1680 621.1L1680 920L-40 920Z" fill="#5B7B63"/>
+    <g class="ly" data-d="-26" fill="#fff" opacity=".55"><ellipse cx="200" cy="720" rx="280" ry="22"/><ellipse cx="1100" cy="740" rx="320" ry="24"/></g>
+    <path class="ly" data-d="-34" d="M-40 727.5C-34 731.6 -12 749.2 0 755.3C12 761.4 28 774.7 40 768.1C52 761.4 68 724.1 80 711C92 698 108 691.8 120 681C132 670.1 148 637.8 160 638.7C172 639.5 188 675.8 200 686.7C212 697.6 228 697.3 240 711.4C252 725.5 268 774.9 280 780.7C292 786.4 308 755.5 320 749.9C332 744.3 348 756.9 360 743.3C372 729.7 388 670.4 400 659.3C412 648.2 428 669.2 440 669.3C452 669.4 468 649.8 480 660C492 670.2 508 724 520 737.5C532 751.1 548 744.8 560 750.3C572 755.7 588 779.4 600 773.8C612 768.1 628 726.3 640 712.5C652 698.7 668 692.3 680 681.9C692 671.4 708 643.5 720 642.8C732 642.1 748 666.4 760 677C772 687.7 788 701 800 713.6C812 726.1 828 754.3 840 760.7C852 767.1 868 761.9 880 756.1C892 750.3 908 734.1 920 721.9C932 709.7 948 685.5 960 674.7C972 663.9 988 650.1 1000 650.1C1012 650 1028 665.2 1040 674.4C1052 683.7 1068 698.8 1080 711.6C1092 724.5 1108 754.5 1120 760.1C1132 765.8 1148 753.5 1160 749.3C1172 745.1 1188 743.9 1200 732C1212 720.1 1228 679 1240 669.7C1252 660.4 1268 670.9 1280 669.9C1292 668.9 1308 654 1320 663.2C1332 672.4 1348 719.8 1360 731.2C1372 742.5 1388 732.4 1400 738.7C1412 745.1 1428 777.6 1440 773.6C1452 769.5 1468 722.1 1480 711.9C1492 701.8 1508 715.2 1520 706C1532 696.9 1548 652.7 1560 651C1572 649.2 1588 687 1600 694.5C1612 702 1628 691.3 1640 701C1652 710.8 1674 750.5 1680 759.3L1680 920L-40 920Z" fill="#1F2A24"/>
+   </svg>
+  </div>
+  <p class="cap-photo">Черногорский хребет на рассвете — иллюстрация</p>
+ </section>
+
+ <!-- МАРШРУТ -->
+ <section class="map" id="map" aria-labelledby="h-map">
+  <div class="map-stage" id="mapStage">
+   <div class="sec-head map-head">
+    <p class="kicker">01 / Маршрут</p>
+    <h2 id="h-map">Черногора за пять дней</h2>
+    <p>От Ворохты по гребню до Дземброни: пять стоянок, каждая — на своей высоте.</p>
+   </div>
+   <div>
+    <div class="map-frame">
+     <svg id="mapSvg" viewBox="0 0 1200 800" role="img" aria-labelledby="mapT">
+      <title id="mapT">Схема маршрута: Ворохта — Заросляк — Говерла — озеро Несамовите — Поп Иван — Дземброня</title>
+      <g aria-hidden="true">
+       <path class="m-cont" d="M443.8 311.5C443.5 313.7 443.8 316.7 442.2 318.2C440.6 319.7 437.1 320.4 434.3 320.4C431.4 320.3 427.8 318.5 424.8 317.9C421.9 317.4 419.7 317.4 416.7 316.9C413.8 316.4 410 316.4 407.1 315C404.3 313.7 401.4 311.1 399.6 308.8C397.7 306.6 396.8 303.8 395.9 301.4C395 299.1 394 296.5 394.2 294.4C394.4 292.4 395.6 290.3 397.1 288.9C398.6 287.5 401.3 287.2 403 286C404.7 284.8 405.4 283.1 407.2 281.7C409 280.2 411 277.6 413.8 277.2C416.6 276.9 421 278 424 279.5C427 281 429.5 284 431.9 286.2C434.2 288.3 436.3 290.1 438.1 292.2C439.9 294.3 441.8 296.5 442.8 298.6C443.7 300.8 443.4 302.9 443.6 305.1C443.7 307.2 444 309.3 443.8 311.5ZM474 326.1C473.3 330.9 473.2 337.5 469.5 340.7C465.7 343.8 457.9 345.1 451.5 344.9C445 344.8 437.2 341 430.7 339.8C424.3 338.6 419.3 339 412.6 338C406 337 397.3 336.9 391 333.8C384.7 330.7 378.6 324.6 374.8 319.5C371 314.4 369.8 308.4 368.1 303.1C366.4 297.9 364.3 292.7 364.6 288.1C364.8 283.5 366.8 279 369.5 275.6C372.3 272.3 377.4 270.9 380.9 267.8C384.3 264.8 385.9 260.6 390.1 257.3C394.3 254 399.6 248.5 406 248.1C412.4 247.7 422.2 251.2 428.7 254.9C435.3 258.6 440.3 265.7 445.3 270.4C450.3 275.2 454.6 278.9 458.7 283.3C462.9 287.7 467.9 292.3 470.3 297C472.8 301.7 472.9 306.7 473.5 311.5C474.1 316.4 474.7 321.2 474 326.1ZM505.5 341.3C504.1 348.8 503 358.5 496.8 363.1C490.6 367.7 478.3 369.2 468.3 369C458.2 368.7 446.6 363 436.6 361.5C426.6 359.9 418.8 360.9 408.5 359.5C398.2 358 384.4 357.7 374.8 352.8C365.2 347.8 356.2 337.9 350.7 329.9C345.2 321.9 344.3 312.7 341.9 304.7C339.5 296.7 336.3 289.1 336.2 282C336.1 274.8 337.8 267.6 341.2 261.9C344.6 256.3 351.6 253.1 356.7 247.9C361.8 242.8 364.8 235.8 371.7 231C378.6 226.1 387.8 218.7 398.1 218.8C408.3 219 423.3 225.6 433.2 231.8C443.1 238.1 449.9 249.1 457.4 256.3C465 263.5 471.5 268.3 478.4 274.8C485.2 281.3 494.1 288 498.7 295.3C503.2 302.5 504.3 310.7 505.5 318.4C506.6 326.1 507 333.9 505.5 341.3ZM538 357C535.2 366.9 532.4 379.2 523.5 385.1C514.5 390.9 498 392.4 484.5 392.1C470.9 391.7 455.7 384.6 442.4 382.8C429 381 418.2 383.1 404.3 381.2C390.3 379.3 371.4 378.6 358.6 371.7C345.7 364.8 334.3 350.9 327.3 340C320.4 329 320.2 316.9 316.9 306.2C313.7 295.5 308.8 285.7 307.8 275.8C306.8 266 307.2 255.6 311 247.3C314.7 239.1 323.4 233.5 330.3 226.3C337.3 219 342.6 209.7 352.6 203.7C362.6 197.8 376.4 189.4 390.5 190.6C404.6 191.8 424.3 202.2 437.3 211C450.2 219.8 458.2 234.3 468.4 243.6C478.5 252.8 487.8 258.1 497.9 266.4C508 274.7 522 283.5 529 293.4C536.1 303.3 538.5 315.2 540 325.8C541.5 336.4 540.7 347.1 538 357ZM570.4 372.7C565.7 384.7 560.6 399 548.8 405.9C537 412.8 516.6 414.3 499.8 413.9C483 413.6 464.7 405.7 448 403.9C431.4 402.1 417.6 405.4 400 403.2C382.4 401 358.3 399.5 342.4 390.6C326.5 381.7 312.9 363.6 304.6 349.8C296.3 335.9 296.8 321 292.4 307.7C288.1 294.3 280.7 282.2 278.4 269.5C276 256.8 274.4 242.7 278.4 231.6C282.4 220.6 293.2 212.5 302.4 203.3C311.6 194.1 320.1 183.1 333.7 176.7C347.2 170.2 365.6 162 383.4 164.6C401.3 167.3 425 181.4 440.8 192.5C456.7 203.7 465.6 220.8 478.6 231.6C491.6 242.4 504.7 247.5 518.7 257.4C532.7 267.4 552.8 278.7 562.4 291.4C572.1 304.2 575.4 320.2 576.8 333.7C578.1 347.3 575.1 360.6 570.4 372.7ZM601.4 387.6C594.2 401.5 586.5 417.1 572 424.9C557.5 432.8 533.9 434.5 514.2 434.6C494.5 434.6 473.5 426.4 453.7 425C434 423.5 416.9 428.3 395.6 425.7C374.4 423.1 345 420.7 326 409.6C307.1 398.6 291.8 376.2 282.1 359.5C272.4 342.7 273.6 325.2 267.8 309.1C262 293 251.4 278.6 247.4 262.9C243.4 247.2 239.5 228.8 243.9 214.9C248.3 201.1 261.8 190.5 273.8 179.8C285.8 169.2 298.5 157.4 315.7 151C333 144.6 355.8 137.3 377.2 141.4C398.6 145.6 425.4 163 444 176C462.7 189 472.8 207.5 489.1 219.4C505.4 231.3 523.6 235.8 541.9 247.4C560.3 259.1 587 273.5 599.2 289.2C611.4 305 614.5 325.5 614.9 341.9C615.3 358.3 608.5 373.8 601.4 387.6ZM629.4 401.2C619.4 416.5 609.6 433.1 592.7 442C575.8 450.8 550.2 453.5 528 454.3C505.8 455.1 482.5 447.6 459.6 446.8C436.8 445.9 416.1 452.2 391.1 449.2C366.1 446.2 331.4 442.3 309.5 428.9C287.6 415.6 270.8 388.8 259.7 369.1C248.5 349.4 250.1 329.5 242.6 310.7C235.2 291.8 220.6 274.7 214.9 255.9C209.1 237 202.9 214.1 208 197.6C213.2 181.1 230.5 168.4 245.8 156.8C261 145.1 278.4 133.7 299.4 127.7C320.4 121.8 347 115.5 371.6 120.9C396.3 126.3 425.6 146.1 447.1 160.2C468.6 174.4 480.5 193.2 500.7 205.8C520.9 218.4 545.4 222.5 568.4 236C591.4 249.5 624.7 267.8 638.8 286.9C652.8 305.9 654.2 331 652.6 350.1C651.1 369.1 639.4 385.9 629.4 401.2ZM687 388.5C687.8 391.6 689.7 396.4 687.9 398.5C686.2 400.6 680.9 401.4 676.4 401.2C672 401.1 666 398.9 661.2 397.7C656.5 396.5 652.2 395.5 647.9 393.8C643.6 392.2 639.2 390.1 635.5 387.8C631.8 385.5 629.3 382.6 625.9 380C622.6 377.3 618.6 374.9 615.3 371.9C612 368.8 607.1 364.7 606.1 361.7C605.2 358.7 607.3 355.7 609.6 354C611.9 352.2 617.1 352.2 620.1 351.1C623.1 350 624.6 348.3 627.6 347.2C630.6 346.2 633.9 344.4 638 344.5C642.1 344.7 647.7 346.6 652.3 348.3C656.9 350.1 661.4 352.6 665.6 355C669.8 357.4 674.6 360.1 677.5 362.9C680.4 365.8 682 369.3 682.9 372.1C683.8 374.9 682.3 377 683 379.7C683.6 382.5 686.2 385.4 687 388.5ZM730.8 408.1C732.4 414.7 735.2 424.4 730.8 428.4C726.4 432.4 714.1 433 704.3 432.1C694.6 431.3 682.2 426 672.4 423.3C662.6 420.6 654.5 419 645.7 415.9C637 412.8 627.6 409.4 619.7 405C611.8 400.5 605.5 394.7 598.1 389.2C590.7 383.6 582.1 378.2 575.3 371.7C568.6 365.2 559 356.5 557.5 350.3C556.1 344.1 561.3 338.2 566.4 334.7C571.5 331.1 582 331.3 588.2 328.8C594.3 326.4 597 322.6 603.1 320.1C609.2 317.7 616.1 313.7 624.7 314.1C633.3 314.5 645.3 318.8 654.8 322.6C664.3 326.5 673.4 332.1 681.9 337.2C690.5 342.4 700 347.6 706.1 353.4C712.3 359.3 716.1 366.4 718.7 372.3C721.2 378.2 719.4 382.8 721.4 388.8C723.4 394.7 729.2 401.5 730.8 408.1ZM777.3 428.8C779 438.8 781.3 452.8 773.4 458.1C765.6 463.5 745.4 462.7 730.2 460.7C715 458.8 696.8 450.2 682.4 446.3C668 442.3 656.9 441 643.7 437.1C630.5 433.2 615.8 429.3 603.2 423C590.5 416.6 579.5 407.7 567.8 399.2C556.1 390.6 543 381.6 533.2 371.5C523.4 361.5 510.6 348.2 509.2 338.9C507.8 329.7 516.9 321.4 524.9 316.1C532.9 310.9 548.4 311.2 557.3 307.3C566.3 303.5 569.6 297 578.6 293C587.6 289 598.2 282.6 611.3 283.3C624.4 284.1 642.9 291.1 657.3 297.3C671.6 303.4 684.9 312.3 697.7 320.1C710.5 328 724.4 335.5 734.1 344.2C743.7 352.9 750.8 363.4 755.6 372.4C760.4 381.5 759.4 389.1 763 398.5C766.6 407.9 775.5 418.9 777.3 428.8ZM824.7 450C825.8 462.9 826 480.4 814.1 486.5C802.2 492.6 773.9 489.7 753.5 486.5C733 483.3 710.2 471.9 691.6 467.2C672.9 462.6 659.3 462.8 641.6 458.7C623.8 454.6 602.9 450.7 585.1 442.6C567.3 434.5 550.7 421.9 534.9 410C519 398.2 502.1 385 490 371.3C478 357.7 463.3 340.1 462.6 328C462 315.9 475.2 305.7 486 298.8C496.9 291.9 516.3 292.1 527.6 286.6C538.9 281.1 542.1 271.3 553.8 265.5C565.5 259.8 580 251 597.7 252.1C615.3 253.2 640.5 263.5 659.7 272.1C678.9 280.6 695.9 293 713 303.5C730.1 313.9 748.6 323.4 762.2 334.9C775.7 346.5 786.9 360.3 794.5 372.6C802 384.9 802.5 396.1 807.5 409C812.6 421.9 823.6 437.1 824.7 450ZM871.2 470.8C870.8 486.2 867.7 506.2 851.6 512.7C835.4 519.1 799.5 513.7 774.3 509.5C749.1 505.3 722.9 492.1 700.4 487.5C677.9 482.9 661.9 485.9 639.3 482.1C616.8 478.2 588.4 474.4 565.2 464.3C541.9 454.2 519.4 437.2 499.8 421.6C480.3 406.1 461 388.5 447.6 371.2C434.2 353.9 419.1 332.6 419.5 317.9C419.9 303.1 437 291.4 450.2 282.8C463.3 274.2 485.5 273.8 498.5 266.3C511.5 258.7 514.1 245 528.3 237.3C542.5 229.7 561.4 218.6 583.7 220.2C606 221.8 638.1 235.8 662.1 246.9C686.2 258.1 706.8 273.8 728.2 286.9C749.7 300 773 311.1 790.9 325.4C808.7 339.8 824.9 357 835.4 372.8C845.9 388.5 847.8 403.5 853.8 419.9C859.8 436.2 871.6 455.3 871.2 470.8ZM915.2 490.4C912.7 508 905.7 529.6 885.5 536.3C865.2 543 822.8 535.4 793.6 530.8C764.3 526.2 735.8 512.5 709.7 508.8C683.6 505 664.5 511.8 636.8 508.3C609 504.9 572.1 500.6 543.3 488.1C514.5 475.6 486.6 453 464.1 433.4C441.5 413.9 421.9 391.8 408 371C394.2 350.2 379.6 326 381 308.8C382.5 291.6 402.3 278.4 416.9 267.9C431.5 257.4 454.8 255.6 468.9 245.6C482.9 235.5 484.7 217.3 501.4 207.6C518.2 197.9 542.1 184.9 569.3 187.2C596.5 189.6 635.6 207.9 664.6 221.7C693.6 235.6 717.4 254.7 743.4 270.4C769.3 286.1 797.9 298.6 820.3 315.7C842.7 332.8 864.5 353.8 877.8 372.9C891.2 392.1 894.2 411.2 900.4 430.8C906.6 450.4 917.6 472.8 915.2 490.4ZM954.4 524.3C953.1 525.7 950.5 526.5 948.5 527.3C946.5 528.1 944.6 528.9 942.4 529.1C940.2 529.2 937.5 528.8 935.2 528.2C932.9 527.6 930.9 526.3 928.5 525.6C926.2 524.9 923.6 524.8 921 523.9C918.3 522.9 914.4 521.5 912.5 519.6C910.7 517.8 909.9 514.7 909.7 512.5C909.5 510.4 911 508.5 911.5 506.7C912 504.8 911.9 503 912.5 501.4C913.2 499.7 913.9 497.7 915.4 496.6C916.9 495.5 919.3 495.2 921.5 494.8C923.7 494.4 926 494 928.4 494.1C930.9 494.2 933.9 494.2 936.3 495.2C938.7 496.3 941 498.6 942.7 500.5C944.4 502.3 944.9 504.5 946.5 506.3C948 508.2 950.3 509.5 952.1 511.5C953.8 513.5 956.4 516.3 956.8 518.4C957.2 520.6 955.8 522.8 954.4 524.3ZM983 539.9C979.4 543 973.2 544.1 968.6 545.8C963.9 547.5 960 549.5 955.2 550.1C950.3 550.7 944.7 550.4 939.5 549.5C934.2 548.6 929.3 546.3 923.6 544.8C918 543.3 911.6 543 905.4 540.6C899.2 538.1 890.4 534.4 886.4 529.9C882.3 525.3 881.2 518.2 881.2 513.3C881.1 508.3 885 504.3 886.1 500.1C887.1 495.8 886.5 491.8 887.7 487.8C888.9 483.8 890 478.9 893.3 476.3C896.7 473.6 902.5 472.7 907.6 471.8C912.6 470.9 918.1 470.4 923.8 470.7C929.5 471.1 936.3 471.2 941.8 473.7C947.3 476.1 952.7 481.3 956.7 485.5C960.8 489.6 962.4 494.3 966.3 498.6C970.1 502.8 975.9 506.1 979.9 510.8C983.9 515.6 989.6 522.2 990.1 527.1C990.6 531.9 986.6 536.8 983 539.9ZM1009.8 554.5C1003.7 559 993.8 560 986.8 562.6C979.7 565.2 974.6 568.8 967.5 570.3C960.3 571.9 952.2 572.7 944 572C935.8 571.2 927.4 568.2 918.3 565.9C909.1 563.6 898.5 562.6 888.8 558.3C879.2 554 866.1 547.5 860.4 540.1C854.7 532.7 854.1 521.6 854.5 513.9C854.8 506.2 861 500.5 862.4 493.9C863.9 487.4 861.9 480.9 863.3 474.5C864.7 468 865.8 459.8 870.8 455.4C875.8 451 885.2 449.6 893.2 448.2C901.3 446.9 910.1 446.7 919.1 447.4C928.1 448.1 938.6 448.6 947.2 452.4C955.8 456.2 964.2 464 970.9 470.3C977.5 476.6 980.6 483.8 987 490.4C993.3 497.1 1002.8 502.6 1008.9 510.1C1014.9 517.7 1023.1 528.3 1023.3 535.7C1023.4 543.1 1015.9 550 1009.8 554.5ZM1034.5 568C1025.9 573.7 1012.8 574.4 1003.7 578.3C994.7 582.1 989.2 588 980 591C970.9 594.1 960.2 596.9 948.9 596.6C937.6 596.2 925.2 592.4 912.4 589C899.5 585.7 884.7 583 871.9 576.5C859.1 569.9 842.7 560.1 835.7 549.8C828.8 539.4 829.5 524.8 830.2 514.5C831 504.2 839 497.1 840.3 488.2C841.7 479.3 837.4 470 838.5 460.9C839.6 451.8 840.5 439.8 847.1 433.6C853.8 427.4 867.2 425.4 878.4 423.8C889.6 422.2 902.1 422.8 914.4 424.1C926.8 425.3 940.8 426.2 952.6 431.4C964.3 436.5 975.9 446.5 985.2 455C994.5 463.4 999.6 472.9 1008.4 482C1017.3 491.1 1030.4 499.1 1038.3 509.4C1046.1 519.7 1056 534.3 1055.3 544C1054.7 553.8 1043.1 562.3 1034.5 568ZM1057.4 580.5C1046.5 587.5 1031.1 588.2 1020.4 593.7C1009.8 599.2 1004.6 608.3 993.6 613.3C982.6 618.3 968.9 623.6 954.3 623.7C939.7 623.7 922.6 618.4 906.1 613.5C889.6 608.6 870.9 603.3 855.4 594.2C839.9 585 821.1 571.7 813.3 558.6C805.5 545.4 807.6 527.7 808.6 515C809.5 502.4 818.2 494 818.9 482.6C819.5 471.2 811.8 458.7 812.3 446.6C812.8 434.6 813.5 418.3 821.9 410.3C830.4 402.3 848.5 400.2 863.1 398.7C877.8 397.1 894.1 399 909.8 401C925.6 403 942.9 404.3 957.8 410.7C972.8 417.1 987.5 429.1 999.6 439.5C1011.6 450 1019 461.9 1030.3 473.5C1041.6 485 1058.1 495.6 1067.3 508.7C1076.6 521.7 1087.4 540 1085.8 551.9C1084.1 563.9 1068.3 573.5 1057.4 580.5ZM1079.4 592.5C1066.6 600.9 1049.7 602.2 1037.9 609.8C1026 617.4 1021.5 630.7 1008.5 637.9C995.6 645.1 978.3 653 960.1 653C942 653.1 919.8 645.4 899.8 638.3C879.8 631.2 857.9 622.5 840.2 610.5C822.5 598.5 802.2 582.1 793.7 566.3C785.1 550.4 788.3 530.4 788.8 515.5C789.3 500.6 797.4 490.9 796.5 476.8C795.7 462.7 783.9 446.2 783.7 431C783.4 415.7 784.4 395.1 795.1 385.5C805.7 375.8 829.2 374.3 847.6 373.2C866 372.1 886.2 375.7 905.4 378.6C924.6 381.6 944.9 383.1 962.9 390.7C981 398.3 999 411.8 1013.9 424.1C1028.8 436.5 1038.5 450.9 1052.2 464.9C1065.8 478.8 1085.3 492.2 1095.8 508C1106.2 523.7 1117.4 545.3 1114.6 559.4C1111.9 573.5 1092.2 584.1 1079.4 592.5ZM1101.3 604.5C1087.1 614.6 1069.5 617.2 1056.8 627.3C1044.1 637.4 1040 655.5 1024.9 664.9C1009.9 674.3 988.1 684.2 966.3 683.7C944.4 683.2 917 671.9 893.7 662.1C870.5 652.2 846.4 639.7 826.8 624.8C807.3 610 786.1 591.1 776.6 573C767 554.8 770.3 533.1 769.5 516C768.6 498.9 774.6 487.4 771.7 470.4C768.7 453.3 752.6 432.1 751.8 413.6C751 395 753.4 370.2 766.8 359.4C780.2 348.5 810 348.5 832.4 348.2C854.8 347.9 878.6 353.9 901.2 357.8C923.8 361.6 946.7 363 967.8 371.5C989 380 1010.5 394.7 1028.2 408.8C1045.9 422.9 1058.3 439.8 1074.1 456.2C1090 472.7 1112.1 488.9 1123.5 507.3C1134.9 525.7 1146.2 550.4 1142.5 566.7C1138.8 582.9 1115.6 594.4 1101.3 604.5ZM269.3 195.9C269.1 198.4 267 201.2 264.6 202.6C262.3 204.1 257.8 204 255 204.6C252.2 205.3 250.3 205.7 247.9 206.6C245.5 207.4 243.2 209.3 240.5 209.7C237.8 210.1 234.3 209.7 231.4 208.9C228.5 208.2 225.7 206.6 223.1 205C220.4 203.5 217.2 201.7 215.6 199.5C214 197.4 213.1 194.3 213.3 192C213.6 189.6 216.1 187.4 217.1 185.4C218.1 183.3 218.7 181.7 219.5 179.5C220.4 177.4 220.2 174.2 222 172.4C223.7 170.7 227.1 169.3 230 169C232.9 168.7 236.5 170 239.5 170.6C242.5 171.2 245.2 171.7 247.9 172.6C250.6 173.4 253.7 174.3 255.9 175.8C258.2 177.3 259.7 179.6 261.3 181.7C263 183.7 264.6 185.7 265.9 188.1C267.2 190.5 269.5 193.5 269.3 195.9ZM300.5 202.3C299.6 207.2 294.7 212.5 289.7 215.4C284.7 218.3 275.8 218 270.3 219.6C264.8 221.2 261.5 222.7 256.6 225C251.8 227.2 247 231.8 241.1 232.9C235.2 234 227.4 233.2 221.2 231.4C215.1 229.6 209.3 225.6 204 222C198.7 218.4 192.8 214.4 189.7 209.7C186.6 205 185.1 198.9 185.6 194C186.2 189.1 190.9 184.8 192.8 180.4C194.7 176.1 195.3 172.5 196.8 167.9C198.3 163.3 198.1 156.4 201.8 152.7C205.5 149 212.8 146.4 219 145.9C225.2 145.4 232.7 148.4 239 149.7C245.2 151 250.7 151.8 256.5 153.5C262.4 155.2 269.1 156.6 274.1 159.7C279 162.8 282.6 167.6 286.1 171.9C289.6 176.3 292.7 180.9 295.1 186C297.5 191 301.4 197.4 300.5 202.3ZM329.8 208.2C327.9 215.4 320.2 222.9 312.8 227.3C305.4 231.6 293 231.2 285.2 234.1C277.4 237 273.2 240.6 266 244.6C258.7 248.6 251 256.6 241.7 258.3C232.5 260.1 219.9 258.4 210.5 255.1C201.1 251.9 192.7 244.7 185.2 238.7C177.7 232.7 169.8 226.3 165.6 219.1C161.4 212 159.3 203.1 159.9 195.9C160.4 188.6 166.7 182.3 168.9 175.6C171.1 168.9 171.3 163.1 173.3 155.8C175.3 148.6 175.1 137.9 180.9 132.3C186.7 126.8 198.4 123.2 208 122.7C217.6 122.1 228.9 127.1 238.5 129.1C248 131 256.2 132 265.2 134.3C274.3 136.6 285.1 138.4 292.8 143C300.6 147.6 306.6 155.1 311.8 161.9C317 168.7 321 176.1 324 183.9C327 191.6 331.7 201 329.8 208.2ZM357 213.7C354.2 223.2 344.1 232.6 334.7 238.5C325.3 244.4 310.4 244.5 300.6 249.1C290.9 253.8 286 260.1 276.3 266.3C266.6 272.4 255.2 283.7 242.4 285.8C229.6 288 212 284.5 199.6 279.3C187.1 274 176.9 263 167.6 254.4C158.3 245.8 149.2 237.1 143.8 227.6C138.5 218.2 135.4 207.1 135.5 197.6C135.6 188.1 142.3 179.7 144.5 170.6C146.6 161.5 145.8 152.9 148.2 143C150.7 133.1 151.2 118.5 159.3 111.2C167.4 103.9 183.8 99.8 196.9 99.4C210 99 225.1 106.2 237.9 108.8C250.8 111.4 261.6 112.2 273.9 115.1C286.3 117.9 301.4 119.8 312.1 125.9C322.7 132 331 142.4 337.7 151.8C344.3 161.1 348.6 171.5 351.9 181.8C355.1 192.1 359.9 204.3 357 213.7ZM1108.2 251.3C1108.4 253.7 1109.9 255.3 1110.4 257.7C1110.8 260.1 1112.1 263.1 1111 265.7C1110 268.4 1106.9 271.4 1103.9 273.8C1100.9 276.3 1097.1 278.6 1093.2 280.4C1089.3 282.2 1084.6 284.3 1080.6 284.8C1076.6 285.2 1072.2 284 1069 282.9C1065.9 281.8 1064.6 279.2 1061.9 278C1059.2 276.8 1055.9 276.8 1052.8 275.7C1049.8 274.6 1045 273.4 1043.5 271.3C1042.1 269.1 1043 265.5 1044.2 262.7C1045.5 260 1048.7 257.2 1050.9 254.6C1053.2 252 1054.9 249.3 1057.7 247.1C1060.5 244.8 1064.1 242.6 1067.8 241.1C1071.4 239.6 1075.5 239.2 1079.5 238.3C1083.4 237.4 1087.5 236.1 1091.6 235.7C1095.8 235.3 1101.3 234.6 1104.3 235.8C1107.2 237.1 1108.8 240.4 1109.4 243C1110.1 245.6 1108.1 248.8 1108.2 251.3ZM1138.6 241.9C1139.5 246.8 1144 249.9 1145.5 255C1147.1 260.1 1150.1 266.8 1147.8 272.5C1145.4 278.3 1137.9 284.7 1131.2 289.6C1124.4 294.6 1115.6 298.7 1107.3 302.1C1098.9 305.4 1089.5 309.1 1081.2 309.8C1073 310.5 1064.4 308.2 1057.9 306.2C1051.4 304.1 1048.3 299.6 1042.3 297.5C1036.3 295.4 1028.5 295.9 1021.7 293.6C1015 291.4 1004.8 288.8 1001.9 284.2C999.1 279.5 1001.6 271.7 1004.6 265.8C1007.6 259.9 1014.8 254.3 1019.7 248.8C1024.5 243.4 1027.9 237.9 1033.7 233.2C1039.4 228.4 1046.7 223.4 1054.2 220.2C1061.7 217 1070.5 215.9 1078.9 214.1C1087.2 212.3 1095.8 209.9 1104.2 209.3C1112.7 208.7 1123.7 207.9 1129.6 210.6C1135.5 213.3 1138.2 220.3 1139.7 225.5C1141.2 230.7 1137.6 237 1138.6 241.9ZM1169.9 232.2C1172.4 239.4 1180.9 244.1 1183.7 252.1C1186.5 260 1191 270.9 1186.9 279.8C1182.7 288.7 1169.6 298.4 1158.6 305.5C1147.5 312.6 1133.1 317.7 1120.3 322.2C1107.5 326.7 1094 331.5 1081.8 332.5C1069.7 333.5 1057.3 330.7 1047.4 328.3C1037.4 325.8 1031.8 320.3 1021.9 317.8C1012.1 315.2 998.8 316.3 988.3 313C977.7 309.6 962.2 305 958.4 297.6C954.5 290.3 959.8 277.9 965 268.8C970.2 259.7 982 251.5 989.5 243.3C997 235 1001.7 226.9 1010.2 219.6C1018.7 212.2 1029.2 204.1 1040.6 199.2C1051.9 194.2 1065.6 192.3 1078.2 189.7C1090.9 187 1104 184 1116.6 183.5C1129.2 182.9 1145.1 182.3 1153.8 186.5C1162.6 190.7 1166.3 201 1168.9 208.6C1171.6 216.2 1167.5 224.9 1169.9 232.2ZM1203.4 221.8C1207.8 231.4 1220.8 238 1224.8 248.9C1228.7 259.8 1233.8 275.3 1227.1 287.2C1220.4 299.2 1200.6 311.8 1184.7 320.7C1168.9 329.5 1149.1 334.8 1132 340.3C1115 345.7 1098.2 351.6 1082.3 353.3C1066.5 355 1050.5 352.7 1036.7 350.5C1023 348.3 1013.8 342.7 999.7 339.9C985.6 337.1 966.3 338.7 951.9 333.9C937.6 329.2 917.9 321.8 913.6 311.5C909.4 301.1 918.7 284 926.6 271.7C934.5 259.5 950.9 248.9 961 238C971.1 227.1 976.3 216.3 987.2 206.3C998.2 196.3 1011.8 184.8 1026.8 178C1041.9 171.1 1060.6 168.4 1077.6 165.1C1094.6 161.7 1112.1 158.4 1128.7 158.1C1145.3 157.8 1165.7 157.6 1177.3 163.2C1188.9 168.8 1193.9 181.9 1198.3 191.7C1202.6 201.5 1199 212.3 1203.4 221.8Z"/>
+       <path class="m-trees" d="M545.7 752.7l4.1 -10.3l4.1 10.3M608.9 486.5l4.2 -10.6l4.2 10.6M748.1 64.5l3.8 -9.5l3.8 9.5M133.4 220.3l3.3 -8.2l3.3 8.2M1149.7 210l4.4 -11.1l4.4 11.1M97.9 507.1l3.3 -8.2l3.3 8.2M558.9 723.3l4.2 -10.6l4.2 10.6M759.9 658.5l4.1 -10.3l4.1 10.3M347.1 298.9l4.9 -12.2l4.9 12.2M359.5 695.9l4 -10l4 10M995.1 764.9l4.9 -12.2l4.9 12.2M30.6 747.7l4.1 -10.3l4.1 10.3M1147.6 446.3l4.5 -11.1l4.5 11.1M917.5 451.4l3.9 -9.7l3.9 9.7M1129 70.7l3.7 -9.2l3.7 9.2M145.2 706.9l3.6 -8.9l3.6 8.9M667.6 488.6l4.7 -11.7l4.7 11.7M179.3 461.9l4 -10.1l4 10.1M272.7 769.5l4.8 -12l4.8 12M376.7 94.8l4 -10l4 10M1004 456.1l5.2 -12.9l5.2 12.9M273.1 698.2l3.9 -9.6l3.9 9.6M367.8 452.4l4.4 -10.9l4.4 10.9M307 553.8l4.1 -10.3l4.1 10.3M1017.8 475.5l5 -12.5l5 12.5M872.9 91.1l5.1 -12.8l5.1 12.8M148.4 766.6l3.7 -9.2l3.7 9.2M833.2 716.5l4.4 -11l4.4 11M364.5 679.3l3.3 -8.3l3.3 8.3M290.4 726.9l4.4 -11.1l4.4 11.1M349.5 93l3.2 -8.1l3.2 8.1M230.9 626l3.5 -8.7l3.5 8.7M778.9 630.4l3.5 -8.7l3.5 8.7M70 747.7l4.6 -11.5l4.6 11.5M1127.6 649l4.2 -10.4l4.2 10.4M862.8 779.8l3.4 -8.4l3.4 8.4M652.5 744.1l4.7 -11.7l4.7 11.7M832.2 277.9l3.9 -9.8l3.9 9.8M811.1 266.5l4 -10.1l4 10.1M931.2 188.9l4.4 -11.1l4.4 11.1M465.9 639.2l3.4 -8.4l3.4 8.4M758.9 268.7l4.7 -11.6l4.7 11.6M472.8 629.1l4.1 -10.2l4.1 10.2M64 593.1l3.7 -9.2l3.7 9.2M826.1 641.2l5 -12.6l5 12.6M321.6 528.4l4.6 -11.4l4.6 11.4M260.9 746.1l4.5 -11.3l4.5 11.3M533.8 125l4.5 -11.3l4.5 11.3M256.3 710.2l5 -12.6l5 12.6M1033.5 629.9l3.8 -9.6l3.8 9.6M185.2 721.4l4.9 -12.2l4.9 12.2M840.8 112l3.5 -8.8l3.5 8.8M543.7 497.1l4 -10.1l4 10.1M743.3 533.5l4.9 -12.2l4.9 12.2M1149.5 446.9l3.3 -8.2l3.3 8.2M680.5 704.9l3.2 -8.1l3.2 8.1M184.9 428.9l4.9 -12.1l4.9 12.1M747.3 646.8l4.5 -11.3l4.5 11.3M950.4 218l3.6 -9l3.6 9M571.7 423.9l4.1 -10.4l4.1 10.4M844.2 518l3.9 -9.7l3.9 9.7M824.9 641.2l4.7 -11.8l4.7 11.8M129.4 227.8l3.5 -8.6l3.5 8.6M547 747.6l4 -9.9l4 9.9M678.4 247.2l5.1 -12.7l5.1 12.7M558.6 493.8l4.6 -11.6l4.6 11.6M273.2 294.9l5.2 -12.9l5.2 12.9M642.1 123.3l5 -12.5l5 12.5M1005.6 449.8l4.1 -10.2l4.1 10.2M657.3 166.7l3.3 -8.1l3.3 8.1M952.4 707.9l3.5 -8.9l3.5 8.9M411.9 76.5l3.5 -8.7l3.5 8.7M618.8 722.4l4.6 -11.4l4.6 11.4M1108.2 761.7l3.4 -8.4l3.4 8.4M860.9 608.2l4.9 -12.2l4.9 12.2M668.4 557.2l4.9 -12.2l4.9 12.2M259.1 601.1l4.4 -11l4.4 11M61.6 174.2l4 -10l4 10M817.7 613.9l4 -10.1l4 10.1M1120.8 110l4.1 -10.4l4.1 10.4M174.7 713.7l5 -12.5l5 12.5M573.2 488.9l4.4 -11.1l4.4 11.1M1084.8 700.5l3.2 -8.1l3.2 8.1M251.3 667.3l3.8 -9.6l3.8 9.6M435.1 457.8l4.7 -11.7l4.7 11.7M170 510.2l3.6 -9l3.6 9M634.6 555.3l4 -10.1l4 10.1M633.5 493.5l4.5 -11.2l4.5 11.2M757.9 726.5l4.4 -11.1l4.4 11.1M954 122.1l3.8 -9.6l3.8 9.6M1082 779.4l5 -12.4l5 12.4M182.7 681.6l3.7 -9.3l3.7 9.3M140.6 149.6l4.8 -11.9l4.8 11.9M173.6 666.7l3.2 -8.1l3.2 8.1M259.1 748.1l5.1 -12.8l5.1 12.8M161.6 692.9l4.2 -10.5l4.2 10.5M616.9 472.8l3.6 -8.9l3.6 8.9M262.5 297.5l5.1 -12.6l5.1 12.6M138.6 762.5l4.1 -10.3l4.1 10.3M901.8 588.1l4.2 -10.6l4.2 10.6M520.3 424.8l4.6 -11.5l4.6 11.5M218.2 425.6l5 -12.5l5 12.5M943.9 729.9l4.5 -11.1l4.5 11.1M491.1 601.5l5.2 -12.9l5.2 12.9M947.5 748.1l4.7 -11.7l4.7 11.7M916.9 145.5l5 -12.5l5 12.5M902.4 680.1l3.3 -8.4l3.3 8.4M419.6 423.8l3.9 -9.8l3.9 9.8M758.1 503.6l5.1 -12.7l5.1 12.7M789.3 657.5l4.3 -10.8l4.3 10.8M637.7 780l4.5 -11.2l4.5 11.2M829.4 294.8l3.2 -8.1l3.2 8.1M731.6 512.4l4 -10l4 10M87.5 555.2l3.4 -8.5l3.4 8.5M316 183l4.2 -10.5l4.2 10.5M1132.5 778.2l4.5 -11.2l4.5 11.2M952.9 635.1l4.7 -11.8l4.7 11.8M81.4 81.6l4.1 -10.4l4.1 10.4M222.8 640l3.3 -8.3l3.3 8.3M711.5 522.9l4.5 -11.3l4.5 11.3"/>
+       <path class="m-river" d="M470 372C463.3 378.3 442.5 397.8 430 410C417.5 422.2 411.7 430 395 445C378.3 460 352.2 484.2 330 500C307.8 515.8 282 523.3 262 540C242 556.7 228.7 578 210 600C191.3 622 169.7 650.3 150 672C130.3 693.7 110.3 710.3 92 730C73.7 749.7 48.7 780 40 790M960 560C966.7 566.7 985.3 586.7 1000 600C1014.7 613.3 1034.7 623.3 1048 640C1061.3 656.7 1066.3 683 1080 700C1093.7 717 1110 730.3 1130 742C1150 753.7 1188.3 765.3 1200 770M690 448C688.3 456.7 687 481.3 680 500C673 518.7 656.3 536.7 648 560C639.7 583.3 639.7 613.3 630 640C620.3 666.7 601.7 693.3 590 720C578.3 746.7 565 786.7 560 800"/>
+       <path class="m-lake" d="M674 438C677.3 435.3 686.3 431.7 692 432C697.7 432.3 706 436.7 708 440C710 443.3 707.7 449.5 704 452C700.3 454.5 691.3 455.7 686 455C680.7 454.3 674 450.8 672 448C670 445.2 670.7 440.7 674 438Z"/>
+       <path class="m-hach" d="M327.9 239.4l-7.2 12M332.1 232.6l5 -8.4M337.9 245.4l-10.2 17M342.1 238.6l7.1 -11.9M347.9 251.4l-11.8 19.6M352.1 244.6l8.2 -13.7M357.9 257.4l-11.2 18.7M362.1 250.6l7.8 -13.1M367.9 263.4l-8.8 14.6M372.1 256.6l6.1 -10.2M377.9 269.4l-5.6 9.3M382.1 262.6l3.9 -6.5M387.9 275.4l-3.2 5.3M392.1 268.6l2.2 -3.7M397.9 281.4l-2.7 4.4M402.1 274.6l1.9 -3.1M407.9 287.4l-4.3 7.1M412.1 280.6l3 -5M418.9 293.9l-3.8 13.6M421.1 286.1l2.7 -9.5M430 297l-5.4 19.2M432.2 289.3l3.8 -13.4M441.1 300.1l-6.2 22M443.3 292.4l4.3 -15.4M452.3 303.2l-5.8 20.9M454.4 295.5l4.1 -14.6M463.4 306.3l-4.5 16.2M465.5 298.6l3.2 -11.4M474.5 309.4l-2.9 10.3M476.6 301.7l2 -7.2M485.6 312.5l-1.6 5.9M487.7 304.8l1.1 -4.1M496.7 315.6l-1.4 5M498.9 307.9l1 -3.5M507.8 318.7l-2.3 8.1M510 311l1.6 -5.7M518.1 321.5l-6.6 12.7M521.9 314.5l4.6 -8.9M528.4 326.9l-9.3 17.8M532.1 319.8l6.5 -12.4M538.6 332.2l-10.6 20.3M542.3 325.1l7.4 -14.2M548.8 337.5l-10 19.2M552.5 330.5l7 -13.4M559 342.9l-7.7 14.8M562.7 335.8l5.4 -10.4M569.3 348.2l-4.9 9.4M573 341.1l3.4 -6.6M579.5 353.5l-2.8 5.3M583.2 346.5l1.9 -3.7M589.7 358.9l-2.4 4.6M593.4 351.8l1.7 -3.2M599.9 364.2l-4 7.6M603.6 357.1l2.8 -5.3M610.6 369.7l-5.2 13.5M613.4 362.3l3.6 -9.4M621.6 374l-7.3 18.8M624.4 366.5l5.1 -13.1M632.6 378.2l-8.3 21.4M635.4 370.8l5.8 -15M643.6 382.5l-7.8 20.1M646.4 375l5.4 -14.1M654.6 386.7l-6 15.5M657.4 379.3l4.2 -10.8M665.6 391l-3.8 9.7M668.4 383.5l2.6 -6.8M676.6 395.2l-2.1 5.5M679.4 387.8l1.5 -3.9M687.6 399.5l-1.9 4.9M690.4 392l1.3 -3.4M698.5 403.7l-3.2 8.1M701.5 396.3l2.3 -5.6M709.6 408.2l-5.4 13.6M712.6 400.7l3.8 -9.5M720.7 412.6l-7.5 18.8M723.7 405.2l5.3 -13.2M731.8 417l-8.5 21.3M734.8 409.6l6 -14.9M743 421.5l-8 19.9M745.9 414.1l5.6 -13.9M754.1 425.9l-6.1 15.3M757 418.5l4.3 -10.7M765.2 430.4l-3.8 9.5M768.2 423l2.7 -6.7M776.3 434.8l-2.2 5.5M779.3 427.4l1.5 -3.8M787.4 439.3l-2 4.9M790.4 431.8l1.4 -3.4M798.2 443.6l-3.9 7.9M801.8 436.4l2.8 -5.5M808.7 448.8l-6.6 13.2M812.3 441.7l4.6 -9.2M819.2 454.1l-9.1 18.2M822.8 446.9l6.4 -12.7M829.7 459.3l-10.3 20.5M833.3 452.2l7.2 -14.4M840.2 464.6l-9.6 19.1M843.8 457.4l6.7 -13.4M850.7 469.8l-7.3 14.6M854.3 462.7l5.1 -10.2M861.2 475.1l-4.5 9.1M864.8 467.9l3.2 -6.4M871.7 480.3l-2.6 5.2M875.3 473.2l1.8 -3.6M882.2 485.6l-2.4 4.8M885.8 478.4l1.7 -3.3M893.4 491.2l-4 8M897 484l2.8 -5.6M904.6 496.8l-6.7 13.3M908.2 489.6l4.7 -9.3M915.8 502.4l-9.2 18.3M919.4 495.2l6.4 -12.8M927 508l-10.3 20.6M930.6 500.8l7.2 -14.4M938 513.5l-10.4 18.5M942 506.5l7.3 -13M948 519.1l-7.9 14.1M952 512.2l5.5 -9.8M958 524.8l-4.9 8.7M962 517.8l3.4 -6.1M968 530.4l-2.8 5M972 523.4l2 -3.5M978 536l-2.6 4.7M982 529.1l1.8 -3.3M988 541.7l-4.4 7.9M992 534.7l3.1 -5.5M998 547.3l-7.4 13.1M1002 540.3l5.2 -9.2M1008 552.9l-10.1 17.9M1012 546l7.1 -12.5M1018 558.6l-11.3 20M1022 551.6l7.9 -14M1028 564.2l-10.4 18.5M1032 557.2l7.3 -12.9M1038 569.8l-7.9 13.9M1042 562.9l5.5 -9.8M1048.6 575.7l-3.5 9.2M1051.4 568.3l2.5 -6.5M1059.7 580l-2 5.3M1062.5 572.5l1.4 -3.7M1070.8 584.2l-1.9 5.1M1073.6 576.7l1.3 -3.5M1081.9 588.4l-3.3 8.6M1084.8 580.9l2.3 -6M1093 592.6l-5.4 14.2M1095.9 585.1l3.8 -10M1104.1 596.9l-7.3 19.3M1107 589.4l5.1 -13.5M1115.2 601.1l-8.2 21.5M1118.1 593.6l5.7 -15M1126.4 605.3l-7.5 19.7M1129.2 597.8l5.2 -13.8M1137.5 609.5l-5.6 14.8M1140.3 602l3.9 -10.4"/>
+       <path class="m-crest" d="M330 236C345 245 388.3 276.3 420 290C451.7 303.7 488 305.3 520 318C552 330.7 582 352.3 612 366C642 379.7 668.7 387.7 700 400C731.3 412.3 769.3 426.3 800 440C830.7 453.7 860.7 470.3 884 482C907.3 493.7 912.3 495 940 510C967.7 525 1015 555.3 1050 572C1085 588.7 1133.3 603.7 1150 610M420 290C417 276.7 408.7 235 402 210C395.3 185 383.7 151.7 380 140M700 400C707 388.3 730.3 355 742 330C753.7 305 765.3 263.3 770 250"/>
+       <path class="m-peak" d="M420 278l9 15h-18zM650 350l8 13h-16zM932 494l9 15h-18z"/>
+       <path class="m-ghost" d="M110 640C120.8 633 154.7 613.3 175 598C195.3 582.7 212.8 569.3 232 548C251.2 526.7 272.3 491.7 290 470C307.7 448.3 322.3 437.7 338 418C353.7 398.3 370.3 371.7 384 352C397.7 332.3 402 304.3 420 300C438 295.7 468.7 317.3 492 326C515.3 334.7 538.3 341 560 352C581.7 363 600.3 380.7 622 392C643.7 403.3 666.7 412.7 690 420C713.3 427.3 736.7 427.7 762 436C787.3 444.3 819.7 460.3 842 470C864.3 479.7 881.3 485.7 896 494C910.7 502.3 919 507 930 520C941 533 952 554 962 572C972 590 982 608.3 990 628C998 647.7 1006.7 679.7 1010 690"/>
+       <path id="route" pathLength="1" d="M110 640C120.8 633 154.7 613.3 175 598C195.3 582.7 212.8 569.3 232 548C251.2 526.7 272.3 491.7 290 470C307.7 448.3 322.3 437.7 338 418C353.7 398.3 370.3 371.7 384 352C397.7 332.3 402 304.3 420 300C438 295.7 468.7 317.3 492 326C515.3 334.7 538.3 341 560 352C581.7 363 600.3 380.7 622 392C643.7 403.3 666.7 412.7 690 420C713.3 427.3 736.7 427.7 762 436C787.3 444.3 819.7 460.3 842 470C864.3 479.7 881.3 485.7 896 494C910.7 502.3 919 507 930 520C941 533 952 554 962 572C972 590 982 608.3 990 628C998 647.7 1006.7 679.7 1010 690"/>
+       <g class="m-stop"><circle class="ring" cx="290" cy="470" r="9"/><circle class="dot" cx="290" cy="470" r="4.5"/></g><g class="m-stop"><circle class="ring" cx="420" cy="300" r="9"/><circle class="dot" cx="420" cy="300" r="4.5"/></g><g class="m-stop"><circle class="ring" cx="690" cy="420" r="9"/><circle class="dot" cx="690" cy="420" r="4.5"/></g><g class="m-stop"><circle class="ring" cx="930" cy="520" r="9"/><circle class="dot" cx="930" cy="520" r="4.5"/></g><g class="m-stop"><circle class="ring" cx="1010" cy="690" r="9"/><circle class="dot" cx="1010" cy="690" r="4.5"/></g><circle cx="110" cy="640" r="5" fill="#1F2A24"/>
+       <g id="marker"><circle class="halo" r="16"/><circle class="core" r="8"/></g>
+       <g class="m-lbl-g"><text class="m-lbl" x="306" y="456" text-anchor="start">Заросляк <tspan class="alt">1290 м</tspan></text><text class="m-lbl" x="406" y="274" text-anchor="end">Говерла <tspan class="alt">2061 м</tspan></text><text class="m-lbl" x="682" y="460" text-anchor="end">Несамовите <tspan class="alt">1750 м</tspan></text><text class="m-lbl" x="914" y="494" text-anchor="end">Поп Иван <tspan class="alt">2028 м</tspan></text><text class="m-lbl" x="992" y="696" text-anchor="end">Дземброня <tspan class="alt">900 м</tspan></text><text class="m-lbl" x="122" y="662">Ворохта <tspan class="alt">старт</tspan></text></g>
+       <g transform="translate(1110 90)"><circle r="28" fill="none" stroke="#1F2A24" stroke-opacity=".3"/><path d="M0-36L6 0H-6z" fill="#1F2A24"/><path d="M0 36L6 0H-6z" fill="none" stroke="#1F2A24"/><text y="-44" text-anchor="middle" class="m-lbl">С</text></g>
+       <g transform="translate(60 760)"><path d="M0 0h160M0-6v12M80-4v8M160-6v12" stroke="#1F2A24" fill="none"/><text x="0" y="-12" class="m-lbl" style="font-weight:400">0</text><text x="160" y="-12" class="m-lbl" text-anchor="middle" style="font-weight:400">5 км</text></g>
+      </g>
+     </svg>
+    </div>
+    <div class="map-legend" aria-hidden="true"><span><i></i>маршрут</span><span><i class="c"></i>гребень</span><span><i class="r"></i>реки</span><span>▲ вершины</span></div>
+    <div class="map-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <ol class="days" id="days">
+    <li class="day"><p class="kicker"><span>Маршрут</span><span>5 дней</span></p><h3>Ворохта → Дземброня</h3><p class="fact">54 км, набор 2 540 м, 4 ночи в палатках</p><p>Прокручивайте вниз — линия пройдёт маршрут день за днём, а карта приблизится к каждой стоянке.</p></li>
+    <li class="day"><p class="kicker"><span>День 1</span><span>1 / 5</span></p><h3>День 1 — Заросляк, 1290 м, 3 ч ходу</h3><p>Разминка по еловому лесу вдоль Прута. Подгоняем рюкзаки, вечером — костёр и инструктаж.</p><div class="stats"><span><b>9 км</b>путь</span><span><b>+480 м</b>набор</span><span><b>лёгкий</b>темп</span></div></li>
+    <li class="day"><p class="kicker"><span>День 2</span><span>2 / 5</span></p><h3>День 2 — Говерла, 2061 м, 6 ч ходу</h3><p>Выходим в пять утра, чтобы встретить рассвет на высшей точке Украины. Дальше — по гребню на юго-восток.</p><div class="stats"><span><b>11 км</b>путь</span><span><b>+900 м</b>набор</span><span><b>сложный</b>темп</span></div></li>
+    <li class="day"><p class="kicker"><span>День 3</span><span>3 / 5</span></p><h3>День 3 — Несамовите, 1750 м, 5 ч ходу</h3><p>Через Бребенескул и Туркул к высокогорному озеру. Ночёвка на берегу, если позволит погода.</p><div class="stats"><span><b>12 км</b>путь</span><span><b>+520 м</b>набор</span><span><b>средний</b>темп</span></div></li>
+    <li class="day"><p class="kicker"><span>День 4</span><span>4 / 5</span></p><h3>День 4 — Поп Иван, 2028 м, 7 ч ходу</h3><p>Самый длинный день: гребень, ветер и старая обсерватория «Белый слон» на вершине.</p><div class="stats"><span><b>13 км</b>путь</span><span><b>+640 м</b>набор</span><span><b>сложный</b>темп</span></div></li>
+    <li class="day"><p class="kicker"><span>День 5</span><span>5 / 5</span></p><h3>День 5 — Дземброня, 900 м, 4 ч ходу</h3><p>Спуск через черничники в долину. Баня, гуцульский обед и трансфер в Ивано-Франковск.</p><div class="stats"><span><b>9 км</b>путь</span><span><b>−1 100 м</b>спуск</span><span><b>лёгкий</b>темп</span></div></li>
+    <li class="day"><p class="kicker"><span>Итого</span><span>5 / 5</span></p><h3>Маршрут пройден</h3><p class="fact">54 км, две двухтысячные вершины и четыре ночи под звёздами</p><p><a class="link" href="#dates">Выбрать даты заезда</a></p></li>
+   </ol>
+  </div>
+ </section>
+
+ <!-- ЧТО ВКЛЮЧЕНО -->
+ <section class="sec" id="inc" aria-labelledby="h-inc">
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="kicker">02 / Что включено</p>
+    <h2 id="h-inc">Вы несёте только <span class="hl">рюкзак</span></h2>
+    <p>Всё остальное — палатки, еду, газ и логистику — берём на себя. Стоимость одна для всех дат, без доплат на маршруте.</p>
+   </div>
+   <ul class="inc">
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle pathLength="1" cx="28" cy="16" r="7"/><path pathLength="1" d="M14 48c0-9 6-15 14-15s14 6 14 15"/><path class="o" pathLength="1" d="M40 10l6-4M42 18h7"/></svg><h3>Гид-инструктор</h3><p>Сертифицированный горный гид и ассистент на каждые пять человек, аптечка и рация.</p></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M6 46L28 12l22 34z"/><path pathLength="1" d="M28 12v34M22 46l6-10 6 10"/><path class="o" pathLength="1" d="M4 46h48"/></svg><h3>Палатки и спальники</h3><p>Трёхсезонные палатки на двоих, коврики и спальники с комфортом до −2 °C.</p></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M10 24h36v12a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z"/><path pathLength="1" d="M6 24h44"/><path class="o" pathLength="1" d="M22 16c0-4 4-4 4-8M32 16c0-4 4-4 4-8"/></svg><h3>Питание</h3><p>Три горячих приёма пищи в день, перекусы на тропе, кофе на рассвете.</p></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect pathLength="1" x="6" y="16" width="44" height="22" rx="4"/><path pathLength="1" d="M6 28h44M34 16v12"/><circle class="o" pathLength="1" cx="16" cy="42" r="4"/><circle class="o" pathLength="1" cx="40" cy="42" r="4"/></svg><h3>Трансфер</h3><p>Из Ивано-Франковска в Ворохту и обратно из Дземброни на микроавтобусе.</p></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M28 6l18 7v13c0 12-8 20-18 24C18 46 10 38 10 26V13z"/><path class="o" pathLength="1" d="M20 28l6 6 11-12"/></svg><h3>Страховка</h3><p>Полис с покрытием горных походов до 3 000 м и эвакуации спасателями.</p></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect pathLength="1" x="6" y="16" width="44" height="30" rx="4"/><circle pathLength="1" cx="28" cy="31" r="9"/><path pathLength="1" d="M20 16l3-6h10l3 6"/><circle class="o" pathLength="1" cx="42" cy="23" r="1.5"/></svg><h3>Фотоотчёт</h3><p>Гид снимает весь поход — через неделю после возвращения присылаем галерею.</p></li>
+   </ul>
+   <p class="inc-note">Не входит: дорога до Ивано-Франковска, личная одежда и обувь. Список вещей присылаем после брони.</p>
+  </div>
+ </section>
+
+ <!-- ДАТЫ И ЦЕНЫ -->
+ <section class="sec" id="dates" aria-labelledby="h-dates" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="kicker">03 / Даты и цены</p>
+    <h2 id="h-dates">Заезды сезона 2027</h2>
+    <p>Группа — до десяти человек. Бронь фиксируется предоплатой 30 %, остальное — в день старта. Цены вымышлены, это демо.</p>
+   </div>
+   <table class="tbl">
+    <thead><tr><th scope="col">Даты</th><th scope="col">Места</th><th scope="col">Цена</th><th scope="col"><span class="sr">Бронь</span></th></tr></thead>
+    <tbody>
+     <tr><td class="d">22–26 мая 2027<small>Весна: снег на гребне, первые луга</small></td><td><div class="seats"><span class="bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>свободно 6 из 10</div></td><td class="pr">14 900 ₴</td><td><button class="btn" type="button" data-book="22–26 мая">Забронировать</button></td></tr>
+<tr><td class="d">12–16 июня 2027<small>Цветёт рододендрон</small></td><td><div class="seats"><span class="bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span>свободно 2 из 10</div></td><td class="pr">15 900 ₴</td><td><button class="btn" type="button" data-book="12–16 июня">Забронировать</button></td></tr>
+<tr><td class="d">3–7 июля 2027<small>Самые длинные дни</small></td><td><span class="tag">Мест нет</span></td><td class="pr">16 900 ₴</td><td><button class="btn line" type="button" data-book="3–7 июля — лист ожидания">Лист ожидания</button></td></tr>
+<tr><td class="d">24–28 июля 2027<small>Тёплые ночи у озера</small></td><td><div class="seats"><span class="bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>свободно 4 из 10</div></td><td class="pr">16 900 ₴</td><td><button class="btn" type="button" data-book="24–28 июля">Забронировать</button></td></tr>
+<tr><td class="d">14–18 августа 2027<small>Звездопад Персеиды</small></td><td><div class="seats"><span class="bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>свободно 7 из 10</div></td><td class="pr">16 900 ₴</td><td><button class="btn" type="button" data-book="14–18 августа">Забронировать</button></td></tr>
+<tr><td class="d">4–8 сентября 2027<small>Черничный сезон</small></td><td><div class="seats"><span class="bar" aria-hidden="true"><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>свободно 9 из 10</div></td><td class="pr">15 900 ₴</td><td><button class="btn" type="button" data-book="4–8 сентября">Забронировать</button></td></tr>
+
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- FAQ -->
+ <section class="sec" id="faq" aria-labelledby="h-faq" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-head">
+    <p class="kicker">04 / Вопросы</p>
+    <h2 id="h-faq">Перед стартом спрашивают</h2>
+    <p>Не нашли ответа — напишите, гид ответит лично.</p>
+   </div>
+   <div class="faq">
+    <details><summary>Нужна ли подготовка?<span class="pm" aria-hidden="true"></span></summary><p class="a">Достаточно уверенно проходить 10–12 км в день с рюкзаком до 10 кг. За месяц до старта присылаем план тренировок на четыре недели.</p></details>
+    <details><summary>Что делать, если испортится погода?<span class="pm" aria-hidden="true"></span></summary><p class="a">У маршрута есть два запасных спуска. Гид решает на месте: переждать, пройти ниже гребня или сократить день. Безопасность важнее вершины.</p></details>
+    <details><summary>Сколько весит рюкзак?<span class="pm" aria-hidden="true"></span></summary><p class="a">Личные вещи — около 7–8 кг. Палатки, газ и общую еду распределяем на гидов и носильщиков, участники берут не больше 2 кг общего груза.</p></details>
+    <details><summary>Можно ли с детьми?<span class="pm" aria-hidden="true"></span></summary><p class="a">С 14 лет вместе с родителем. Для семей с детьми помладше раз в сезон проводим облегчённый трёхдневный вариант.</p></details>
+    <details><summary>Как вернуть деньги при отмене?<span class="pm" aria-hidden="true"></span></summary><p class="a">Предоплата возвращается полностью при отмене за 21 день до старта. Позже — переносим на любой другой заезд сезона.</p></details>
+    <details><summary>Где ночуем?<span class="pm" aria-hidden="true"></span></summary><p class="a">Четыре ночи в палатках на оборудованных стоянках с водой. В последний день — домик с баней в Дземброне, если выберете вариант с ночёвкой.</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="foot" id="contacts">
+ <svg class="foot-ridge" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40L0 26C80 20 140 8 220 14S380 30 470 22 640 2 740 10 900 34 1010 24 1200 4 1300 12 1480 30 1600 20V40Z" fill="#1F2A24"/></svg>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4>Ridgeline</h4><p>Авторские походы по Карпатам с 2012 года. Небольшие группы, местные гиды, ни одного лишнего километра по асфальту.</p><p style="margin-top:1rem;opacity:.75;font-size:.85rem">Компания и контакты вымышлены — это демо-сайт.</p></div>
+   <div><h4>База</h4><p>Ворохта, ул. Лесная, 1<br>Ивано-Франковская обл.</p></div>
+   <div><h4>Связь</h4><ul><li><a href="mailto:hello@ridgeline.example">hello@ridgeline.example</a></li><li style="margin-top:.8rem"><button class="btn" type="button" data-book="">Забронировать</button></li></ul></div>
+   <div><h4>Разделы</h4><ul><li><a href="#map">Маршрут</a></li><li><a href="#inc">Что включено</a></li><li><a href="#dates">Даты и цены</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
+  </div>
+  <p class="fword" aria-hidden="true">Ridgeline<span class="dot">.</span></p>
+  <div class="fbot"><span>© 2027 Ridgeline — демо-проект</span><a href="https://instagram.com/_bilohor_" target="_blank" rel="noopener">Сайт — @_bilohor_</a></div>
+ </div>
+</footer>
+
+<dialog id="book" aria-labelledby="bookT" data-lenis-prevent>
+ <div class="dlg-in">
+  <button class="x" type="button" aria-label="Закрыть" data-close></button>
+  <p class="kicker">Бронь места</p>
+  <h2 id="bookT">Пять дней над облаками</h2>
+  <form id="bookForm" novalidate>
+   <div class="fld"><label for="fDate">Заезд</label><select id="fDate" name="date"><option value="">Любой</option><option>22–26 мая</option><option>12–16 июня</option><option>3–7 июля — лист ожидания</option><option>24–28 июля</option><option>14–18 августа</option><option>4–8 сентября</option></select></div>
+   <div class="row2">
+    <div class="fld"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></div>
+    <div class="fld"><label for="fContact">Телефон или Telegram</label><input id="fContact" name="contact" required placeholder="+380… или @ник"></div>
+   </div>
+   <div class="fld"><label for="fN">Сколько человек</label><select id="fN" name="n"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+   <div class="fld"><label for="fMsg">Вопрос гиду</label><textarea id="fMsg" name="msg" placeholder="Опыт походов, питание, вопросы"></textarea></div>
+   <p class="note">Демо-форма: данные никуда не отправляются.</p>
+   <button class="btn" type="submit">Отправить заявку <span class="ar" aria-hidden="true">→</span></button>
+  </form>
+  <div class="ok" role="status"><p class="kicker">Заявка принята</p><p>Спасибо! В настоящей компании гид связался бы с вами в течение дня. Это демо, поэтому заявка никуда не ушла.</p><button class="btn line" type="button" data-close>Закрыть</button></div>
+ </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)');
+var M=window.MOTION={EASE:'expo.out',DUR:{xs:.25,s:.45,m:.8,l:1.2},STAGGER:{word:.08,card:.1},LERP:.1,REDUCED:RM.matches};
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+function init(){
+  var G=!!(window.gsap&&window.ScrollTrigger&&window.MotionPathPlugin),anim=G&&!M.REDUCED,lenis=null,hdr=$('#hdr');
+
+  /* шапка: один слушатель кадров */
+  var sc=false;function hdrState(){var s=window.scrollY>30;if(s!==sc){sc=s;hdr.classList.toggle('scrolled',s)}}
+  hdrState();
+
+  /* якоря */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href'),el=id==='#top'?null:$(id);
+    if(id!=='#top'&&!el)return;e.preventDefault();
+    if(lenis)lenis.scrollTo(el||0,{offset:el?-60:0,duration:1.3});
+    else window.scrollTo({top:el?el.getBoundingClientRect().top+scrollY-60:0,behavior:M.REDUCED?'auto':'smooth'});
+  });
+
+  /* диалог брони */
+  var dlg=$('#book'),bf=$('#bookForm'),dIn=$('.dlg-in',dlg);
+  $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){
+    dIn.classList.remove('sent');if(b.dataset.book)bf.date.value=b.dataset.book;
+    dlg.showModal?dlg.showModal():dlg.setAttribute('open','');lenis&&lenis.stop();setTimeout(function(){bf.name.focus()},40);
+  })});
+  $$('[data-close]',dlg).forEach(function(b){b.addEventListener('click',function(){dlg.close()})});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',function(){lenis&&lenis.start()});
+  bf.addEventListener('submit',function(e){e.preventDefault();if(!bf.checkValidity()){bf.reportValidity();return}dIn.classList.add('sent');bf.reset();$('.ok .btn',dlg).focus()});
+
+  /* маркер-подчёркивание */
+  var hls=$$('.hl');
+  if(!anim||!('IntersectionObserver' in window)){hls.forEach(function(h){h.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},e.target.closest('.hero')?900:200);io.unobserve(e.target)}})},{threshold:.6});hls.forEach(function(h){io.observe(h)})}
+
+  if(!G){window.addEventListener('scroll',hdrState,{passive:true});return}
+
+  gsap.registerPlugin(ScrollTrigger,MotionPathPlugin);
+  gsap.defaults({ease:M.EASE,duration:M.DUR.m,overwrite:'auto'});
+  gsap.ticker.add(hdrState);
+  if(!M.REDUCED){
+    lenis=new Lenis({lerp:M.LERP,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+  }
+  if(!anim)return; /* reduced motion: весь маршрут виден сразу, дни — списком */
+
+  /* HERO: слова + параллакс слоёв гор */
+  var h1=$('#h1');
+  (function words(el){
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+    el.setAttribute('aria-label',el.textContent.trim());
+    ns.forEach(function(n){var fr=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(function(p){
+      if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(' '));return}
+      var w=document.createElement('span'),i=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');i.textContent=p;w.appendChild(i);fr.appendChild(w)});
+      n.parentNode.replaceChild(fr,n)});
+  })(h1);
+  gsap.from($$('.w>span',h1),{yPercent:105,duration:M.DUR.l,stagger:M.STAGGER.word,delay:.15});
+  gsap.from(['.hero-meta','.hero .lede','.hero-act'],{opacity:0,y:20,stagger:.1,delay:.45});
+  gsap.from($$('.scape .ly'),{yPercent:12,opacity:0,duration:1.6,stagger:.08,delay:.1});
+  $$('.scape .ly').forEach(function(l){
+    gsap.to(l,{yPercent:-(+l.dataset.d||-4)*-1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  });
+
+  /* появления */
+  $$('.sec-head,.inc li,.tbl tbody tr,.faq details').forEach(function(el){
+    gsap.from(el,{opacity:0,y:28,scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+  });
+  /* иконки-линии дорисовываются */
+  $$('.inc li').forEach(function(li){
+    var ps=$$('svg [pathLength]',li);gsap.set(ps,{attr:{'stroke-dashoffset':1}});
+    gsap.to(ps,{attr:{'stroke-dashoffset':0},duration:M.DUR.l,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:li,start:'top 85%',once:true}});
+  });
+
+  /* КАРТА: pin + scrub */
+  var svg=$('#mapSvg'),route=$('#route'),marker=$('#marker'),cards=$$('.day'),bars=$$('.map-prog i'),stops=$$('.m-stop');
+  var L=route.getTotalLength(),STOPS=[[290, 470], [420, 300], [690, 420], [930, 520], [1010, 690]],fr=[];
+  /* доля пути у каждой стоянки */
+  var samp=[];for(var k=0;k<=800;k++){var p=route.getPointAtLength(L*k/800);samp.push([p.x,p.y])}
+  STOPS.forEach(function(s){var best=0,bd=1e9;samp.forEach(function(p,k){var d=(p[0]-s[0])*(p[0]-s[0])+(p[1]-s[1])*(p[1]-s[1]);if(d<bd){bd=d;best=k}});fr.push(best/800)});
+  fr[fr.length-1]=1;
+  function cam(i){ /* камера 3:2 вокруг стоянки, не выходя за карту */
+    var w=500,h=w/1.5,x=Math.min(1200-w,Math.max(0,STOPS[i][0]-w/2)),y=Math.min(800-h,Math.max(0,STOPS[i][1]-h/2));
+    return x.toFixed(1)+' '+y.toFixed(1)+' '+w+' '+h.toFixed(1);
+  }
+  var mp=function(a,b){return {path:route,align:route,alignOrigin:[.5,.5],start:a,end:b}};
+  root.classList.add('mapmode');
+  gsap.set(route,{attr:{'stroke-dashoffset':1}});
+  gsap.set(marker,{motionPath:mp(0,0)});
+  gsap.set(stops.map(function(s){return s.querySelector('.dot')}),{opacity:0});
+  gsap.set(cards.slice(1),{autoAlpha:0});
+
+  var SEG=1,HOLD=.6,tl=gsap.timeline({defaults:{ease:'none',overwrite:false},scrollTrigger:{trigger:'#map',start:'top top',end:function(){return '+='+innerHeight*6.5},pin:'#mapStage',scrub:.8,invalidateOnRefresh:true}});
+  tl.addLabel('start',0);
+  var prev=0,t=.3;
+  STOPS.forEach(function(s,i){
+    tl.to(route,{attr:{'stroke-dashoffset':1-fr[i]},duration:SEG},t)
+      .to(marker,{motionPath:mp(prev,fr[i]),duration:SEG,immediateRender:false},t)
+      .to(svg,{attr:{viewBox:cam(i)},duration:SEG,ease:'power1.inOut'},t)
+      .to(cards[i],{autoAlpha:0,y:-16,duration:.2,ease:'power1.in'},t+.4)
+      .fromTo(cards[i+1],{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:false},t+.6)
+      .to(stops[i].querySelector('.dot'),{opacity:1,duration:.08},t+SEG-.05)
+      .to(bars[i],{'--p':1,duration:SEG},t)
+      .addLabel('d'+(i+1),t+SEG);
+    prev=fr[i];t+=SEG+HOLD;
+  });
+  tl.to(svg,{attr:{viewBox:'0 0 1200 800'},duration:SEG,ease:'power1.inOut'},t)
+    .to(cards[5],{autoAlpha:0,y:-16,duration:.2},t+.4)
+    .fromTo(cards[6],{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.3,immediateRender:false},t+.6)
+    .addLabel('end',t+SEG).to({},{duration:.3});
+
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},150)});
+  document.fonts&&document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+  RM.addEventListener&&RM.addEventListener('change',function(){location.reload()});
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script>
+</body>
+</html>
