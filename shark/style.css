@@ -139,3 +139,4 @@ footer{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;a
 header>*{flex:none}header .btn{flex:0 1 auto}
 @media(max-width:560px){header{padding-inline:10px;gap:2px}.logo img{width:46px;height:auto}header .btn{padding:0 12px;font-size:14px}.lang button{width:28px}.lang::after{left:4px;translate:calc(var(--l,0)*28px) 0}#snd{width:32px}}
 .st .ck{flex-wrap:wrap}.st .ck span{flex:1 1 220px}
+@media(max-height:500px) and (min-aspect-ratio:1/1){#tilt{top:58%!important}.hero p{margin:6px 0 8px;font-size:12px}.cta .btn{min-height:44px;padding:0 20px;font-size:15px}.mouse{display:none}}

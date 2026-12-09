@@ -65,7 +65,7 @@ $('of').onsubmit=async e=>{e.preventDefault();if(busy)return;const er=check(cur)
  const d={};for(const k of['name','business','phone','telegram','email','type','budget','message'])d[k]=val(k);d.estimate=`${num(total)} ${T.uah}`;d.lang=L;d.services=[T.levels[sel.level],...Object.keys(T.extra).filter(k=>sel[k]).map(k=>T.extra[k])].join(', ');
  if(!server())return fallback(d,T.cpT);
  busy=true;$('fn').textContent=T.sending;try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000),r=await fetch(C.supabase.url+'/functions/v1/'+(C.fn||'shark')+'/lead',{method:'POST',signal:c.signal,headers:{'content-type':'application/json',apikey:C.supabase.key},body:JSON.stringify({...d,type:T.types[d.type],estimate:total,source:window.Track?.source()||'',consent:true,website:val('site'),elapsed:Date.now()-opened})});clearTimeout(tm);const j=await r.json().catch(()=>({}));if(!r.ok||j.ok!==true)throw 0;
-  $('of').hidden=true;$('done').hidden=false;$('done').innerHTML=`<svg class="okr" viewBox="0 0 48 48"><circle pathLength="1" cx="24" cy="24" r="21"/><path pathLength="1" d="M14 25l7 7 14-15"/></svg><h3>${T.okT}</h3><p class="lead">${T.okP}</p>`;Ocean.surface();document.dispatchEvent(new CustomEvent('shark:lead'))}catch(x){step(2);fallback(d,T.eSend)}busy=false};
+  Sound.win();$('of').hidden=true;$('done').hidden=false;$('done').innerHTML=`<svg class="okr" viewBox="0 0 48 48"><circle pathLength="1" cx="24" cy="24" r="21"/><path pathLength="1" d="M14 25l7 7 14-15"/></svg><h3>${T.okT}</h3><p class="lead">${T.okP}</p>`;Ocean.surface();document.dispatchEvent(new CustomEvent('shark:lead'))}catch(x){step(2);fallback(d,T.eSend)}busy=false};
 /* ---------- контакти ---------- */
 const contacts=()=>{const c=C.contacts,a=[];if(/^[\w.]+$/.test(c.instagram||''))a.push([`https://www.instagram.com/${c.instagram}/`,`Instagram @${c.instagram}`]);if(/^\w+$/.test(c.telegram||''))a.push([`https://t.me/${c.telegram}`,`Telegram @${c.telegram}`]);if(/^\S+@\S+\.\S+$/.test(c.email||''))a.push([`mailto:${c.email}`,c.email]);$('ctc').innerHTML=a.map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a>`).join('')};
 /* ---------- глибина ---------- */
@@ -79,7 +79,7 @@ const scr=()=>{const y=scrollY+innerHeight*.35,S=D.map(d=>top($(d[0])));let i=0;
  const l=$('line').getBoundingClientRect(),lp=Math.min(1,Math.max(0,(innerHeight*.8-l.top)/(innerHeight<900&&innerWidth<900?l.height:innerHeight*.5)));$('line').style.setProperty('--p',lp);[...$('line').children].forEach((x,j)=>x.classList.toggle('on',lp>=j/6+.02));
  const ab=$('abyss').getBoundingClientRect();$('abyss').style.setProperty('--p',Math.min(1,Math.max(0,1-ab.top/innerHeight)));};
 let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;scr()})}},{passive:true});addEventListener('resize',()=>{scr();if($('dg').open)frame()});
-$('up').onclick=()=>{Ocean.surface();Sound.tick();scrollTo({top:0,behavior:still?'auto':'smooth'})};
+$('up').onclick=()=>{Ocean.surface();scrollTo({top:0,behavior:still?'auto':'smooth'})};
 /* ---------- меню ---------- */
 const menu=o=>{$('nv').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);root.style.overflow=o?'hidden':''};$('mb').onclick=()=>menu(!$('nv').classList.contains('open'));$('nv').onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nv').classList.contains('open')){menu(false);$('mb').focus()}});matchMedia('(min-width:1081px)').onchange=()=>menu(false);
 /* ---------- курсор ---------- */
@@ -89,13 +89,14 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!still){root.classLis
   if(v){const r=v.getBoundingClientRect();v.style.transform=`rotateY(${((e.clientX-r.x)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.y)/r.height)*6}deg)`}});
  document.addEventListener('pointerout',e=>{const d=e.target.closest?.('.dev');if(d&&!d.contains(e.relatedTarget))d.style.transform=''});
  document.querySelector('dialog').addEventListener('close',()=>document.body.append(c));new MutationObserver(()=>{if($('dg').open)$('dg').append(c)}).observe($('dg'),{attributes:true})}
-addEventListener('pointerdown',e=>{if(still)return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';($('dg').open?$('dg'):document.body).append(r);r.onanimationend=()=>r.remove();Ocean.ripple(e.clientX,e.clientY);if(e.target.closest?.('a,button'))Sound.tick()});
-/* ---------- звук: синтез, без файлів ---------- */
-const Sound=window.Sound=(()=>{let A=null,M=null,on=false,tm=0;const noise=s=>{const b=A.createBuffer(1,A.sampleRate*s,A.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}return b},src=(s,loop)=>{const n=A.createBufferSource();n.buffer=noise(s);n.loop=loop;return n};
- const blip=(f,t,v)=>{const o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*2.2,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(M);o.start();o.stop(n+t)};
- const loop=()=>{if(!on)return;blip(260+Math.random()*420,.09+Math.random()*.08,.035);tm=setTimeout(loop,500+Math.random()*2600)};
- return{async toggle(){if(!A){A=new(window.AudioContext||window.webkitAudioContext)();M=A.createGain();M.gain.value=0;M.connect(A.destination);const n=src(6,true),f=A.createBiquadFilter(),g=A.createGain(),o=A.createOscillator(),og=A.createGain();f.type='lowpass';f.frequency.value=320;g.gain.value=.5;o.frequency.value=.08;og.gain.value=140;o.connect(og).connect(f.frequency);n.connect(f).connect(g).connect(M);n.start();o.start()}await A.resume();on=!on;M.gain.linearRampToValueAtTime(on?.6:0,A.currentTime+.8);clearTimeout(tm);if(on)loop();return on},tick(){if(on)blip(520,.07,.05)},bite(){if(!on)return;const n=src(.6),g=A.createGain(),f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=180;g.gain.setValueAtTime(1.4,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);n.connect(f).connect(g).connect(M);n.start()}}})();
-$('snd').onclick=async()=>{try{$('snd').setAttribute('aria-pressed',await Sound.toggle())}catch(e){}};
+addEventListener('pointerdown',e=>{if(still)return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';($('dg').open?$('dg'):document.body).append(r);r.onanimationend=()=>r.remove();Ocean.ripple(e.clientX,e.clientY)});
+/* ---------- звук (sound.js) ---------- */
+const bitey='.dev,[data-o],#dl,.scene a,#ctc a,.bigb,.cta a,header .btn';
+addEventListener('click',async e=>{const t=e.target.closest?.('a,button,summary,select,input[type=checkbox]');if(t?.id==='snd')return;try{await Sound.start()}catch(x){return}if(!t)return;if(t.matches(bitey)||t.closest('.dev'))Sound.snap();else if(t.id==='fn')Sound.next();else if(t.id!=='dx')Sound.tick()},true);
+addEventListener('keydown',e=>{if(!['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key))Sound.start().catch(()=>{})},{once:true});
+document.addEventListener('pointerover',e=>{const t=e.target.closest?.('a,button,.dev,summary');if(e.pointerType==='mouse'&&t&&!t.contains(e.relatedTarget))Sound.hover()});
+$('dg').addEventListener('close',()=>Sound.close());
+$('snd').onclick=()=>Sound.toggle().catch(()=>{});
 /* ---------- порівняння акул (лише перегляд) ---------- */
 if(C.switcher){const b=document.createElement('button');b.id='sw';b.className='btn ghost';const t=()=>b.textContent=Ocean.which==='b'?'Акула 2 ⇄':'Акула 1 ⇄';t();b.onclick=()=>{Ocean.pick();t();scrollTo({top:0})};document.body.append(b)}
 /* ---------- дані з бази, якщо підключено ---------- */
