@@ -91,10 +91,10 @@ const init=g=>{gl=g;try{
  }catch(e){console.warn('Life:',e.message);G=null}};
 /* ---------- поведінка ---------- */
 let sh=null,ma=null,wait=2.5,waitM=6,acc=0,dir=1,dirM=-1,sw=0,sv=0,ph=0,scare=0,fv=[0,0];
-const schools=[{x:-9,y:-1.5,z:7,d:1,v:.55},{x:8,y:1.1,z:9.5,d:-1,v:.42}],jel=Array.from({length:6},(_,i)=>({s:i%2?1:-1,l:rnd(.55,.95),z:rnd(5,9),y:rnd(-4,4),r:rnd(.6,1.25),h:rnd(0,6),v:rnd(.14,.26)}));
+const schools=[{x:-9,y:-1.5,z:7,d:1,v:.55},{x:8,y:1.1,z:9.5,d:-1,v:.42}],jel=Array.from({length:6},(_,i)=>({s:i%2?1:-1,l:rnd(.72,1.05),z:rnd(5,9),y:rnd(-4,4),r:rnd(.6,1.25),h:rnd(0,6),v:rnd(.14,.26)}));
 window.Life={init,get ok(){return!!G},get busy(){return!!sh},scare(x=0,y=0){scare=1;fv=[x,y]},
  // o: t, dt — секунди; fr — екранів від початку; depth 0…1; mx,my — курсор −.5…5; dy — прокрутка за кадр у px; hide — форма у фокусі
- frame(o){if(!G)return;W=o.W;H=o.H;const dt=Math.min(o.dt,.05);sv+=(Math.abs(o.dy)/Math.max(dt,.008)/H-sv)*.08;sv=Math.min(sv,6);ph+=dt*(1+Math.min(1.2,sv*.5));scare*=Math.pow(.22,dt);sw+=((o.hide?.18:1)-sw)*.05;
+ frame(o){if(!G)return;W=o.W;H=o.H;const dt=Math.min(o.dt,.05);sv+=(Math.abs(o.dy)/Math.max(dt,.008)/H-sv)*.08;sv=Math.min(sv,6);ph+=dt*(1+Math.min(1.2,sv*.5));scare*=Math.pow(.22,dt);sw+=((o.hide?.06:1)-sw)*.05;
   const sea=ss(.55,1,o.fr),P=persp(),lift=o.dy/H*2*TAN,par=W<H;
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
   const cur=z=>[o.mx*2*hw(z),o.my*2*TAN*z];
@@ -110,6 +110,6 @@ window.Life={init,get ok(){return!!G},get busy(){return!!sh},scare(x=0,y=0){scar
   if(sh){sh.x+=sh.d*dt*(1.35+Math.min(2.4,sv*.9));sh.y+=lift*sh.z*.10;const lim=hw(sh.z)+3.3,p=sh.x*sh.d/lim,tu=ss(-.8,.05,p)*(1-ss(.25,.95,p)),yw=.08+.62*tu,sway=Math.sin(ph*1.1);
    sh.z-=dt*.16*tu;const a=sea*sw*ss(-1,-.85,p);if(p>1||Math.abs(sh.y)>TAN*sh.z+1.6){sh=null;wait=rnd(8,14);acc=0}else if(a>.01)draw(G.shark,u=>{gl.uniformMatrix4fv(u.uP,false,P);gl.uniformMatrix4fv(u.uM,false,model(sh.x,sh.y+.1*sway,-sh.z,sh.d>0?yw:Math.PI-yw,.06*Math.sin(ph*.5),(.12*tu+.04*sway)*sh.d,5.2));gl.uniform1f(u.uT,ph*1.25);gl.uniform1f(u.uLook,sh.d*tu*1.1);gl.uniform1f(u.uBend,-sh.d*.08*tu);gl.uniform1f(u.uAmp,1.15);gl.uniform1f(u.uVis,a);gl.uniform1f(u.uFog,.05);gl.uniform1f(u.uSun,mix(1.6,.95,ss(.1,.9,o.depth)))},true)}
   // медузи в глибині
-  const ja=ss(.28,.5,o.depth)*sw;if(ja>.01){gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);for(const j of jel){const top=TAN*j.z+1.6;j.y+=dt*j.v*(1+.8*Math.max(0,Math.sin(o.t*2.1+j.h)))+lift*j.z*.5;if(j.y>top+j.r)j.y=-top-.3;if(j.y<-top-j.r*1.5)j.y=top;draw(G.jelly,u=>{gl.uniformMatrix4fv(u.uP,false,P);gl.uniform4f(u.uC,j.s*j.l*hw(j.z)+.3*Math.sin(o.t*.2+j.h),j.y,-j.z,j.r);gl.uniform1f(u.uT,o.t%1000);gl.uniform1f(u.uH,j.h);gl.uniform1f(u.uA,ja*.75)})}gl.depthMask(true)}
+  const ja=ss(.28,.5,o.depth)*sw;if(ja>.01){gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);for(const j of jel){const top=TAN*j.z+1.6;j.y+=dt*j.v*(1+.8*Math.max(0,Math.sin(o.t*2.1+j.h)))+lift*j.z*.5;if(j.y>top+j.r)j.y=-top-.3;if(j.y<-top-j.r*1.5)j.y=top;draw(G.jelly,u=>{gl.uniformMatrix4fv(u.uP,false,P);gl.uniform4f(u.uC,j.s*j.l*hw(j.z)+.3*Math.sin(o.t*.2+j.h),j.y,-j.z,j.r);gl.uniform1f(u.uT,o.t%1000);gl.uniform1f(u.uH,j.h);gl.uniform1f(u.uA,ja*.6)})}gl.depthMask(true)}
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND)}};
 })();
