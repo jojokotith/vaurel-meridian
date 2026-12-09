@@ -106,7 +106,7 @@ const start=()=>{let seen;try{seen=sessionStorage.shark3}catch(e){}if(still||see
  if(v.mp4||v.webm){const el=document.createElement('video');el.id='vid';el.muted=el.playsInline=true;el.preload='auto';el.poster='';for(const[u,t]of[[v.webm,'video/webm'],[v.mp4,'video/mp4']])if(u){const s=document.createElement('source');s.src=u;s.type=t;el.append(s)}
   const drop=()=>{if(el.isConnected&&el.currentTime<.05)el.remove()};el.onended=end;el.lastElementChild.onerror=drop;el.ontimeupdate=()=>{if(el.duration&&el.currentTime>el.duration-1)body.classList.remove('pre')};body.append(el);el.play().catch(drop);setTimeout(drop,3500)}
  setTimeout(()=>{if(!tex&&!$('vid'))end()},4500);setTimeout(end,14000)};
-start();size();load();document.fonts?.load('80px Michroma').then(fit);document.fonts?.ready.then(fit);addEventListener('resize',size);
+start();size();load();document.fonts?.load('80px Michroma').then(fit);document.fonts?.ready.then(fit);addEventListener('resize',size);document.addEventListener('shark:lang',()=>fit());
 if(!still){const loop=ms=>{requestAnimationFrame(loop);if(document.hidden||document.querySelector('dialog[open]'))return;const d=ms-last;if(d<15)return;last=ms;
  if(!intro()&&d<200){slow=slow*.95+d*.05;if(slow>30&&q>.5){q-=.15;slow=16;res()}}paint(ms)};requestAnimationFrame(loop)}
 })();

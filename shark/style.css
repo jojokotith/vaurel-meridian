@@ -152,3 +152,10 @@ header>*{flex:none}header .btn{flex:0 1 auto}
 .fq{margin-top:50px;max-width:980px}.fq details{border-top:1px solid #c4d8e52b}.fq details:last-child{border-bottom:1px solid #c4d8e52b}.fq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;cursor:pointer;list-style:none;color:#fff;font:500 clamp(17px,1.7vw,24px)/1.35 Unb,sans-serif;transition:color .3s,padding .4s var(--e)}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--n);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .4s}.fq details[open] summary::after{rotate:225deg}.fq summary:hover,.fq details[open] summary{color:var(--n);padding-left:12px}.fq p{max-width:62ch;padding:0 0 26px 12px}
 #abyss{min-height:100svh;place-items:end center;padding-block:60svh 26px}#abyss .ct{margin-top:clamp(90px,17svh,170px)}#order{padding-bottom:40px}
 @media(max-aspect-ratio:1/1){.facts{bottom:14px;font-size:14px}#abyss .ct{margin-top:110px}footer{justify-content:center;gap:4px 22px;padding-block:14px;text-align:center}footer .logo,footer>span{display:none}}
+
+/* проєкти: перша робота видна одразу після переходу */
+#projects{padding-top:clamp(28px,3vw,44px)}#projects .scene:first-child{margin-top:28px}
+@media(min-width:821px){#projects h2{font-size:clamp(40px,4.6vw,84px)}#projects .lead{max-width:none;margin-top:10px}#projects .sub{gap:6px 50px}}
+.hero p{max-width:min(calc(var(--fs,80px)*5.4),84vw);margin-inline:auto;text-wrap:balance}
+#services .lnk{margin-top:14px;color:#fff;font-size:18px}
+@media(max-aspect-ratio:1/1){.facts{bottom:38px}}

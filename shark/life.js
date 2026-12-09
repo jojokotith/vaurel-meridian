@@ -12,13 +12,15 @@ const V_BODY=`attribute vec3 p,n;attribute float k;uniform mat4 uP,uM;uniform fl
 const F_BODY=`precision highp float;varying vec3 vP,vN,vW;varying float vK;uniform float uT,uVis,uFog,uSun;${NOISE}
  void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(-vW);float s=vP.x,y=vP.y,az=abs(vP.z);
  float ln=mix(-.012,-.004,smoothstep(.1,.6,s))+.016*(n(vec2(s*26.,vP.z*9.))-.5)+.006*(n(vec2(s*90.,y*90.))-.5);
- float top=vK>.5?1.:smoothstep(ln-.006,ln+.01,y);
+ float top=vK>.5?1.:mix(smoothstep(ln-.006,ln+.01,y),smoothstep(ln-.034,ln+.044,y),.72);
  vec3 al=mix(vec3(.80,.87,.90),vec3(.20,.27,.32),top);al*=.86+.28*w(vec2(s*60.,y*70.+vP.z*40.));
  if(vK<.5){float g=0.;for(int i=0;i<5;i++){float c=.222+.0135*float(i)+.05*y;g=max(g,exp(-pow((s-c)*620.,2.)));}g*=smoothstep(-.052,-.03,y)*(1.-smoothstep(.016,.034,y))*smoothstep(.03,.05,az);al*=1.-.8*g;
   float ml=-.018-.30*(.118-s)*step(s,.118);float m=exp(-pow((y-(-.030+.16*(s-.06)))*260.,2.))*smoothstep(.038,.05,s)*(1.-smoothstep(.112,.122,s));al=mix(al,vec3(.02),m*.92);
   float tt=exp(-pow((y-(-.025+.16*(s-.06)))*420.,2.))*step(.35,abs(fract(s*190.)-.5)*2.)*smoothstep(.042,.05,s)*(1.-smoothstep(.1,.11,s));al=mix(al,vec3(.9),tt*.7);
   float e=length(vec2(s-.083,y-.014));al=mix(al,vec3(.004),1.-smoothstep(.0055,.0075,e));al+=vec3(.8,.95,1.)*(1.-smoothstep(.0008,.002,length(vec2(s-.0815,y-.0162))));}
  else al=mix(al,al*.55,smoothstep(.0,1.,abs(y)*2.));
+ // контактна тінь на тілі біля грудного плавця
+ if(vK<.5){float cp=exp(-pow((s-.335)/.062,2.)-pow((y+.062)/.020,2.))*smoothstep(.03,.055,az);al*=1.-.55*cp;}
  float L=max(dot(N,normalize(vec3(.12,1.,.35))),0.),ca=1.-abs(w(vW.xz*1.6+vec2(uT*.2,-uT*.15))*2.-1.);
  float fr=pow(1.-abs(dot(N,V)),3.)*(.35+.65*max(N.y,0.));
  vec3 c=al*(vec3(.018,.055,.08)+vec3(.26,.58,.68)*(L*.85+.18)*uSun+vec3(.10,.25,.30)*pow(max(dot(N,V),0.),1.5));
