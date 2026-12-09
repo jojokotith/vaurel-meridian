@@ -159,3 +159,5 @@ header>*{flex:none}header .btn{flex:0 1 auto}
 .hero p{max-width:min(calc(var(--fs,80px)*5.4),84vw);margin-inline:auto;text-wrap:balance}
 #services .lnk{margin-top:14px;color:#fff;font-size:18px}
 @media(max-aspect-ratio:1/1){.facts{bottom:38px}}
+/* кнопки першого екрана на компʼютері: щільний фон, щоб зуби не просвічували */
+@media(min-aspect-ratio:1/1) and (min-width:900px){#home .cta .btn{background:#03202df5}#home .cta .btn.ghost{background:#020e18f2}}
