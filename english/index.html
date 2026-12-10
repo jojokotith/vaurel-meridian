@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Английский к сдаче</title>
+<meta name="description" content="Фото страниц с английским текстом → распознанный текст → заучивание по отрывкам, проверка по памяти, пробная сдача. Всё хранится на устройстве.">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233651D4'/%3E%3Cpath d='M9 9h10M9 14h14M9 19h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M19 22l3 3 6-7' stroke='%23FFD27A' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE: спокойный учебный инструмент перед экзаменом — никаких отвлечений
+   IDEA: карточка для заучивания: английский текст крупно, всё управление — внизу под большим пальцем
+   PICTURE: сам текст отрывка и разбор ответа с цветными пометками
+   COLOUR and TYPE: бумага + чернила, синий для действий, красный/янтарный/зелёный только для разбора; Inter для интерфейса, Source Serif для английского
+   LAYOUT: одна колонка до 720px, липкая панель действий снизу */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFAF7,#14161B);--card:light-dark(#fff,#1C1F26);--ink:light-dark(#1B1D22,#ECEDEF);--mute:light-dark(#5B606B,#A3A8B3);
+ --line:light-dark(#E6E3DC,#2C303A);--acc:light-dark(#3651D4,#7D90FF);--acc-ink:#fff;--accs:light-dark(#EBEEFC,#232A4A);
+ --ok:light-dark(#1E7B4B,#5FD39A);--oks:light-dark(#E3F4EA,#173326);--bad:light-dark(#B42318,#FF8A80);--bads:light-dark(#FDE8E6,#3A1C1A);
+ --hint:light-dark(#9A5B00,#F2B25C);--hints:light-dark(#FFF2DB,#3A2C14);--move:light-dark(#6B3FB8,#C3A5FF);--moves:light-dark(#F0E9FC,#2C2341)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.en{font-family:"Source Serif 4",Georgia,serif;font-size:1.22rem;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:1rem;margin:0;font-weight:700;white-space:nowrap}
+.top .back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:none;place-items:center;cursor:pointer}
+.top .back.on{display:grid}
+.cd{margin-left:auto;font-size:.85rem;color:var(--mute);text-align:right;line-height:1.3}
+.cd b{color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:1.45rem;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h3{font-size:1.05rem;margin:0 0 6px}
+.mute{color:var(--mute)}.small{font-size:.86rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.btn.big{min-height:58px;font-size:1.06rem;width:100%}
+.btn.ok{background:var(--ok);color:#fff;border-color:transparent}
+.btn.warn{background:var(--hints);color:var(--hint);border-color:transparent}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>.btn{flex:1 1 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.bar:empty{display:none}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accs);color:var(--acc)}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.hint{background:var(--hints);color:var(--hint)}.tag.bad{background:var(--bads);color:var(--bad)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.note{border-radius:14px;padding:12px 14px;background:var(--accs);font-size:.92rem}
+.note.warn{background:var(--hints)}.note.bad{background:var(--bads)}
+label.f{display:grid;gap:6px;font-size:.9rem;font-weight:600;margin-bottom:10px}
+input[type=text],input[type=datetime-local],textarea,select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+textarea.en{font-size:1.08rem}
+.hidden{display:none!important}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,18,.5)}
+.dlg{padding:20px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;transition:.3s;pointer-events:none;font-size:.92rem;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<header class="top"><div class="top-in">
+ <button class="back" id="back" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></button>
+ <h1 id="ttl">Английский к сдаче</h1>
+ <div class="cd" id="cd"></div>
+</div></header>
+
+<style>
+/* главный экран */
+.hero{display:grid;gap:10px;margin-bottom:14px}
+.stat{font-size:1.05rem;font-weight:600;line-height:1.35}
+.tx{display:grid;gap:10px}
+.tx .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.empty{text-align:center;padding:26px 10px}
+.empty svg{width:120px;height:90px;margin:0 auto 10px;display:block}
+</style>
+<style>
+/* страницы и распознавание */
+.pg{display:grid;gap:10px}
+.pg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pg-head .tag{margin-right:auto}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.pg-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.ph{border-radius:12px;overflow:hidden;background:#111;display:grid;place-items:center;max-height:520px}
+.ph img{max-width:100%;max-height:520px;display:block;transition:transform .3s}
+.seg{display:none;grid-template-columns:1fr 1fr;background:var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:40px;border:0;border-radius:10px;background:transparent;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.lowp{font-size:.9rem;line-height:1.7;max-height:160px;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}
+mark.low{background:var(--hints);color:var(--hint);border-radius:4px;padding:0 2px;cursor:pointer}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+@media (max-width:640px){.pg-body{grid-template-columns:1fr}.seg{display:grid}.pg[data-v=text] .ph{display:none}.pg[data-v=photo] .tbox{display:none}}
+</style>
+<style>
+/* заучивание и проверка */
+.chunk{font-size:1.32rem;line-height:1.65;padding:6px 2px;min-height:5.5em}
+.chunk.veil{color:transparent;text-shadow:0 0 14px color-mix(in srgb,var(--ink) 55%,transparent);user-select:none}
+.hintline{font-size:1.2rem;border-left:3px solid var(--hint);padding:6px 12px;background:var(--hints);border-radius:0 10px 10px 0}
+.steps{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.read{background:var(--acc)}.dots i.hint{background:var(--hint)}.dots i.self{background:var(--ok)}.dots i.cur{outline:2px solid var(--ink);outline-offset:1px}
+.diff{font-size:1.2rem;line-height:2}
+.diff span{border-radius:5px;padding:1px 3px}
+.d-miss{background:var(--bads);color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+.d-sub{background:var(--hints);color:var(--hint)}
+.d-sub small,.d-ins small{font-family:Inter,sans-serif;font-size:.72rem;font-weight:600;margin-left:3px}
+.d-ins{background:var(--moves);color:var(--move);font-style:italic}
+.d-mov{background:var(--moves);color:var(--move)}
+.d-typo{border-bottom:2px dotted var(--hint)}
+.sum{display:grid;gap:6px;font-size:.95rem}
+.sum div{display:flex;gap:8px;align-items:baseline}
+.idea{display:grid;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);margin-bottom:8px}
+.idea.ok{border-color:var(--ok);background:var(--oks)}.idea.bad{border-color:var(--bad);background:var(--bads)}.idea.chg{border-color:var(--hint);background:var(--hints)}
+.idea .q{font-size:1.05rem}
+.self{display:flex;gap:6px}.self button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.88rem}
+.self button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:.92rem}
+.mode button[aria-pressed=true]{border-color:var(--acc);background:var(--accs);color:var(--acc)}
+.mic{display:grid;gap:8px}
+.rec{width:12px;height:12px;border-radius:50%;background:var(--bad);display:inline-block;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+audio{width:100%}
+.sent{padding:10px 12px;border-radius:12px;margin-bottom:6px;border:1px solid var(--line)}
+.sent.ok{background:var(--oks);border-color:transparent}.sent.mid{background:var(--hints);border-color:transparent}.sent.bad{background:var(--bads);border-color:transparent}
+</style>
+
+<main id="app" aria-live="polite"></main>
+<div class="bar" id="bar"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlg"><div class="dlg" id="dlgIn"></div></dialog>
+<input type="file" id="fPick" accept="image/*" multiple hidden>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+<script>
+{
+'use strict';
+/* ================= хранилище: IndexedDB (фото и прогресс), запасной вариант — память ================= */
+const DB = (() => {
+  let dbp = null, mem = new Map();
+  try {
+    dbp = new Promise((res, rej) => {
+      const r = indexedDB.open('eng-exam', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  } catch (e) { dbp = Promise.reject(e); }
+  const tx = (mode, fn) => dbp.then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode), s = t.objectStore('kv'), q = fn(s);
+    t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error);
+  }));
+  return {
+    get: k => tx('readonly', s => s.get(k)).catch(() => mem.get(k)),
+    set: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => { mem.set(k, v); }),
+    del: k => tx('readwrite', s => s.delete(k)).catch(() => { mem.delete(k); })
+  };
+})();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const app = $('#app'), bar = $('#bar');
+let S = { examAt: null, speechOK: null, mode: 'exact', texts: [] };
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => DB.set('state', S), 150); };
+const saveNow = () => { clearTimeout(saveT); return DB.set('state', S); };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); };
+
+/* ================= текст: абзацы, предложения, отрывки ================= */
+const ABBR = /\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|etc|e\.g|i\.e|vs|No)\.$/i;
+function sentences(par) {
+  const out = []; let cur = '';
+  const parts = par.split(/(?<=[.!?…]["”’)]?)\s+(?=["“‘(]?[A-Z0-9])/);
+  for (const p of parts) { cur = cur ? cur + ' ' + p : p; if (!ABBR.test(cur.trim())) { out.push(cur.trim()); cur = ''; } }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
+const wc = s => (s.match(/[A-Za-z0-9'’-]+/g) || []).length;
+function buildChunks(t) {
+  const paras = t.confirmed.split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  let title = t.title || '';
+  if (paras.length > 1 && wc(paras[0]) <= 8 && !/[.!?]$/.test(paras[0])) { title = title || paras[0]; paras.shift(); }
+  t.title = title || (paras[0] || 'Текст').split(' ').slice(0, 5).join(' ') + '…';
+  const chunks = []; const pmap = [];
+  paras.forEach((p, pi) => {
+    const ss = sentences(p); let cur = [];
+    const flush = () => { if (cur.length) { chunks.push({ id: uid(), p: pi, text: cur.join(' ') }); cur = []; } };
+    for (const s of ss) {
+      if (cur.length && (cur.length >= 3 || wc(cur.join(' ') + ' ' + s) > 26)) flush();
+      cur.push(s);
+    }
+    flush();
+  });
+  // сохраняем прогресс отрывков, текст которых не изменился
+  const old = new Map((t.chunks || []).map(c => [c.text, c.id]));
+  chunks.forEach(c => { if (old.has(c.text)) c.id = old.get(c.text); });
+  t.chunks = chunks; t.paraCount = paras.length;
+  t.prog = t.prog || {};
+  for (const id of Object.keys(t.prog)) if (!chunks.some(c => c.id === id)) delete t.prog[id];
+}
+const P = (t, id) => (t.prog[id] = t.prog[id] || { st: 'new', fails: 0, weak: [], seen: 0, last: 0 });
+const RANK = { new: 0, read: 1, hint: 2, self: 3 };
+function mark(t, id, st) { const p = P(t, id); if (RANK[st] >= RANK[p.st] || st === 'hint' && p.st === 'self') p.st = st; p.last = Date.now(); save(); }
+
+/* ================= сравнение «дословно» ================= */
+const CONTR = { "n't": ' not', "'re": ' are', "'m": ' am', "'ll": ' will', "'ve": ' have' };
+function words(s) {
+  s = s.replace(/[’‘`]/g, "'");
+  const toks = [];
+  for (const m of s.matchAll(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g)) {
+    let w = m[0], low = w.toLowerCase(); const st = m.index, en = m.index + w.length;
+    if (low === "can't") low = 'can not'; else if (low === "won't") low = 'will not';
+    else for (const k in CONTR) if (low.endsWith(k)) { low = low.slice(0, -k.length) + CONTR[k]; break; }
+    low.split(' ').forEach((n, i) => toks.push({ w: i ? '' : w, n, st, en }));
+  }
+  // хвост после слова (пробел, запятая, точка) — чтобы разбор показывал оригинал с пунктуацией
+  toks.forEach((t, i) => { const nx = toks.slice(i + 1).find(x => x.st > t.st); t.tail = t.w ? s.slice(t.en, nx ? nx.st : s.length) : ''; t.lead = i === 0 ? s.slice(0, t.st).trim() : ''; });
+  return toks;
+}
+function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+const near = (a, b) => a === b ? 0 : (a.length >= 5 && lev(a, b) <= 1) ? 1 : (stem(a) === stem(b) || (a.length > 3 && b.length > 3 && a.slice(0, 3) === b.slice(0, 3))) ? 3 : 2; // 1 = опечатка, 3 = другая форма слова
+function align(O, A) {
+  const n = O.length, m = A.length, D = Array.from({ length: n + 1 }, () => new Float32Array(m + 1));
+  for (let i = 0; i <= n; i++) D[i][0] = i; for (let j = 0; j <= m; j++) D[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const c = near(O[i - 1].n, A[j - 1].n), mc = c === 0 ? 0 : c === 1 ? .3 : c === 3 ? .9 : 1.6;
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + mc);
+  }
+  const ops = []; let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0) { const c = near(O[i - 1].n, A[j - 1].n), mc = c === 0 ? 0 : c === 1 ? .3 : c === 3 ? .9 : 1.6;
+      if (Math.abs(D[i][j] - (D[i - 1][j - 1] + mc)) < 1e-4) { ops.push({ t: c === 0 ? 'eq' : c === 1 ? 'typo' : 'sub', o: i - 1, a: j - 1 }); i--; j--; continue; } }
+    if (i > 0 && Math.abs(D[i][j] - (D[i - 1][j] + 1)) < 1e-4) { ops.push({ t: 'miss', o: i - 1 }); i--; continue; }
+    ops.push({ t: 'ins', a: j - 1 }); j--;
+  }
+  ops.reverse();
+  // перестановки: пропущенное слово, которое стоит в ответе в другом месте
+  const miss = ops.filter(x => x.t === 'miss'), ins = ops.filter(x => x.t === 'ins');
+  for (const mi of miss) { const k = ins.find(x => !x.used && A[x.a].n === O[mi.o].n); if (k) { mi.t = 'mov'; k.used = true; k.t = 'movi'; } }
+  // соседние «пропуск + лишнее» → замена
+  for (let k = 0; k < ops.length - 1; k++) {
+    const a = ops[k], b = ops[k + 1];
+    if (a.t === 'miss' && b.t === 'ins') { a.t = 'sub'; a.a = b.a; b.t = 'skip'; }
+    else if (a.t === 'ins' && b.t === 'miss') { b.t = 'sub'; b.a = a.a; a.t = 'skip'; }
+  }
+  return ops;
+}
+function diffExact(orig, ans) {
+  const O = words(orig), A = words(ans), ops = align(O, A);
+  const res = { ops, O, A, miss: [], sub: [], ins: [], mov: [], typo: [] };
+  for (const x of ops) {
+    if (x.t === 'miss') res.miss.push(O[x.o].w || O[x.o].n);
+    else if (x.t === 'sub') res.sub.push([O[x.o].w || O[x.o].n, A[x.a].w || A[x.a].n]);
+    else if (x.t === 'ins') res.ins.push(A[x.a].w || A[x.a].n);
+    else if (x.t === 'mov') res.mov.push(O[x.o].w || O[x.o].n);
+    else if (x.t === 'typo') res.typo.push([O[x.o].w, A[x.a].w]);
+  }
+  res.errors = res.miss.length + res.sub.length + res.ins.length + res.mov.length;
+  res.score = O.length ? Math.max(0, 1 - res.errors / O.length) : 0;
+  return res;
+}
+function renderDiff(r) {
+  let h = '';
+  const tail = t => esc(t.tail || ' ');
+  for (const x of r.ops) {
+    const o = x.o !== undefined ? r.O[x.o] : null;
+    if (o && o.lead) h += esc(o.lead);
+    if (x.t === 'eq') h += esc(o.w) + tail(o);
+    else if (x.t === 'typo') h += `<span class="d-typo" title="опечатка: ${esc(r.A[x.a].w)}">${esc(o.w)}</span>` + tail(o);
+    else if (x.t === 'miss') h += `<span class="d-miss" title="пропуск">${esc(o.w || o.n)}</span>` + tail(o);
+    else if (x.t === 'sub') h += `<span class="d-sub">${esc(o.w || o.n)}<small>у вас: ${esc(r.A[x.a].w || r.A[x.a].n)}</small></span>` + tail(o);
+    else if (x.t === 'mov') h += `<span class="d-mov" title="не на своём месте">${esc(o.w || o.n)} ↔</span>` + tail(o);
+    else if (x.t === 'ins') h += `<span class="d-ins">+${esc(r.A[x.a].w || r.A[x.a].n)}<small>лишнее</small></span> `;
+  }
+  return h.trim();
+}
+
+/* ================= пересказ: ключевые мысли и смысловая проверка по словам ================= */
+const STOP = new Set('a an the and or but so because if when while although though which who whom whose that this these those there here to of in on at by for with from into onto up down out over under about as than then too very just also only even still yet not no nor is am are was were be been being have has had do does did will would shall should can could may might must i me my mine we us our you your he him his she her it its they them their what how why where all any each every some such own same other another more most much many one two first last again ever never always often usually sometimes before after during'.split(' '));
+const IRR = { took: 'take', taken: 'take', went: 'go', gone: 'go', got: 'get', gotten: 'get', forgot: 'forget', forgotten: 'forget', lent: 'lend', stood: 'stand', did: 'do', made: 'make', came: 'come', saw: 'see', seen: 'see', ran: 'run', wrote: 'write', written: 'write', ate: 'eat', eaten: 'eat', gave: 'give', given: 'give', found: 'find', thought: 'think', told: 'tell', said: 'say', bought: 'buy', brought: 'bring', taught: 'teach', left: 'leave', met: 'meet', felt: 'feel', kept: 'keep', began: 'begin', begun: 'begin', sat: 'sit', spoke: 'speak', spoken: 'speak', drove: 'drive', driven: 'drive', rode: 'ride', flew: 'fly', knew: 'know', known: 'know', grew: 'grow', wore: 'wear', chose: 'choose', fell: 'fall', caught: 'catch', slept: 'sleep', woke: 'wake', sent: 'send', spent: 'spend', built: 'build', heard: 'hear', held: 'hold', lost: 'lose', paid: 'pay', won: 'win', understood: 'understand', children: 'child', men: 'man', women: 'woman', people: 'person', better: 'good', best: 'good', worse: 'bad', worst: 'bad' };
+const SYN = [['bus', 'coach'], ['big', 'large', 'huge'], ['small', 'little', 'tiny'], ['begin', 'start'], ['revise', 'review', 'repeat', 'study'], ['arrive', 'come', 'reach'], ['crowd', 'full', 'pack', 'busy'], ['home', 'house'], ['tire', 'exhaust'], ['fast', 'quick', 'rapid'], ['give', 'lend', 'hand'], ['happy', 'glad'], ['sad', 'unhappy'], ['shop', 'store'], ['film', 'movie'], ['wait', 'await'], ['near', 'close', 'beside'], ['note', 'notebook'], ['lesson', 'class'], ['classroom', 'class'], ['gate', 'entrance'], ['rain', 'wet'], ['walk', 'foot', 'stroll'], ['take', 'ride', 'catch'], ['revise', 'learn'], ['dictionary', 'vocabulary'], ['test', 'exam'], ['tired', 'sleepy'], ['heavy', 'hard', 'strong']];
+const SYNMAP = new Map(); SYN.forEach(g => g.forEach(w => SYNMAP.set(w, g[0])));
+function stem(w) {
+  w = w.toLowerCase().replace(/'s$/, '');
+  if (IRR[w]) return IRR[w];
+  let s = w;
+  if (s.length > 5 && s.endsWith('ies')) s = s.slice(0, -3) + 'y';
+  else if (s.length > 4 && s.endsWith('ing')) s = s.slice(0, -3);
+  else if (s.length > 3 && s.endsWith('ed')) s = s.slice(0, -2);
+  else if (s.length > 4 && s.endsWith('ly')) s = s.slice(0, -2);
+  else if (s.length > 3 && s.endsWith('es') && /(sh|ch|x|s|z)es$/.test(s)) s = s.slice(0, -2);
+  else if (s.length > 3 && s.endsWith('s') && !s.endsWith('ss')) s = s.slice(0, -1);
+  if (/(.)\1$/.test(s) && !/(ll|ss)$/.test(s)) s = s.slice(0, -1);   // stopp→stop
+  if (s.endsWith('e') && s.length > 3) s = s.slice(0, -1);             // arrive→arriv
+  const base = SYNMAP.get(w) || SYNMAP.get(s) || SYNMAP.get(s + 'e');
+  return base ? 'S:' + base : s;
+}
+const content = s => words(s).map(t => t.n).filter(w => !STOP.has(w) && w.length > 1);
+const TIME = new Set(['yesterday', 'today', 'tomorrow', 'morning', 'evening', 'night', 'week', 'year', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
+function ideasOf(text) {
+  const out = [];
+  for (const s of sentences(text)) {
+    const parts = s.split(/\s*(?:[,;:—–]\s*(?:and|but|so|because|while|when|although|which|who)?\s*|\s+(?:but|because|although|so that|while|whereas)\s+)/i).filter(p => content(p).length >= 2);
+    (parts.length ? parts : [s]).forEach(p => out.push(p.replace(/^[,;\s]+|[,;.\s]+$/g, '')));
+  }
+  return out;
+}
+function judgeIdea(idea, ans) {
+  const iw = content(idea), aw = content(ans), ist = iw.map(stem), ast = new Set(aw.map(stem));
+  const got = iw.filter((w, k) => ast.has(ist[k])), missW = iw.filter((w, k) => !ast.has(ist[k]));
+  const neg = s => /\b(not|never|no|n't|nobody|nothing)\b/i.test(s.replace(/n't/g, ' not'));
+  const ratio = iw.length ? got.length / iw.length : 0;
+  const anchors = got.filter(w => TIME.has(w) || /^[A-Z]/.test(w));
+  let st = ratio >= .6 ? 'ok' : ratio === 0 ? 'bad' : 'chg';
+  let why = '';
+  if (st !== 'bad' && neg(idea) !== neg(ans) && ratio >= .4) { st = 'chg'; why = neg(idea) ? 'в оригинале есть отрицание, у вас его нет' : 'у вас отрицание, которого нет в оригинале'; }
+  if (st === 'chg' && !why) {
+    const own = new Set(iw.map(stem)); const other = aw.filter(w => !own.has(stem(w)) && !TIME.has(w));
+    why = `не хватает: ${missW.join(', ')}` + (other.length ? ` · у вас вместо этого: ${[...new Set(other)].slice(0, 4).join(', ')}` : '');
+    if (anchors.length) why = `смысл изменён (${anchors.join(', ')} — есть, но действие другое): ` + why;
+  }
+  if (st === 'bad') why = `не передано: ${iw.join(', ')}`;
+  return { idea, st, why, auto: st };
+}
+
+/* ================= голос: распознавание (по согласию) и запись себя ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function voiceBox(onText, opts = {}) {
+  const box = document.createElement('div'); box.className = 'mic';
+  let rec = null, mr = null, chunks = [], stream = null, listening = false, finalTxt = '', srFailed = false, hasRec = false;
+  box.innerHTML = `<div class="row"><button class="btn" type="button" data-v="go">${SR ? 'Ответить голосом' : 'Записать голос'}</button></div>
+   <div class="note small hidden" data-v="msg"></div><audio controls class="hidden" data-v="au"></audio>`;
+  const btn = box.querySelector('[data-v=go]'), msg = box.querySelector('[data-v=msg]'), au = box.querySelector('[data-v=au]');
+  const say = (t, cls = '') => { msg.className = 'note small ' + cls; msg.innerHTML = t; };
+  async function startRecorder() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunks = []; mr = new MediaRecorder(stream);
+      mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+      mr.onstop = () => { const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); au.src = URL.createObjectURL(b); au.classList.remove('hidden'); stream.getTracks().forEach(t => t.stop()); };
+      mr.start(); return true;
+    } catch (e) { return false; }
+  }
+  async function start() {
+    if (SR && S.speechOK === null) { const ok = await askSpeech(); if (!ok) { S.speechOK = false; save(); } }
+    const useSR = SR && S.speechOK;
+    hasRec = !!(navigator.mediaDevices && window.MediaRecorder) && await startRecorder(); srFailed = false;
+    if (!useSR && !hasRec) { say('Микрофон недоступен (нет разрешения или устройства). Ответьте письменно — проверка работает так же.', 'warn'); return; }
+    listening = true; btn.innerHTML = '<span class="rec"></span> Остановить'; finalTxt = '';
+    if (useSR) {
+      rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = !!opts.long; rec.maxAlternatives = 1;
+      rec.onresult = e => { let fin = '', tmp = ''; for (let k = 0; k < e.results.length; k++) (e.results[k].isFinal ? (fin += e.results[k][0].transcript + ' ') : (tmp += e.results[k][0].transcript)); onText((opts.prefix ? opts.prefix() : '') + (finalTxt + fin + tmp).trim(), false); if (!opts.long) finalTxt = ''; else rec._fin = fin; };
+      rec.onerror = e => { if (/not-allowed|audio-capture|service-not-allowed|network/.test(e.error)) srFailed = true; if (e.error === 'network') say('Распознавание речи недоступно: нет связи с сервисом.' + (hasRec ? ' Запись идёт — прослушайте себя и напечатайте ответ.' : ' Ответьте письменно.'), 'warn'); if (e.error === 'not-allowed' || e.error === 'audio-capture' || e.error === 'service-not-allowed') say('Распознавание речи недоступно: ' + (e.error === 'audio-capture' ? 'нет микрофона.' : 'браузер не дал доступ.') + (hasRec ? ' Запись идёт — прослушайте себя и напечатайте ответ.' : ' Ответьте письменно.'), 'warn'); };
+      rec.onend = () => { if (listening && opts.long) { finalTxt += (rec._fin || ''); try { rec.start(); } catch (e) { } } else if (listening) stop(); };
+      try { rec.start(); say('Говорите по-английски. Распознанный текст появится в поле ответа — его можно исправить.'); } catch (e) { }
+    } else say(SR ? 'Распознавание выключено — идёт только запись. Прослушайте себя и напечатайте ответ.' : 'Этот браузер не распознаёт речь. Идёт запись: прослушайте себя и напечатайте ответ — проверка сработает.', 'warn');
+  }
+  function stop() {
+    listening = false; btn.textContent = SR ? 'Ответить голосом' : 'Записать голос';
+    try { rec && rec.stop(); } catch (e) { } try { mr && mr.state !== 'inactive' && mr.stop(); } catch (e) { }
+    onText(null, true);
+    if (srFailed) { if (!hasRec) say('Микрофон недоступен (нет разрешения или устройства). Ответьте письменно — проверка работает так же.', 'warn'); }
+    else if (SR && S.speechOK) say('Проверьте распознанный текст в поле ответа и исправьте ошибки микрофона. Оценка будет только после кнопки «Проверить».');
+  }
+  btn.onclick = () => listening ? stop() : start();
+  box.stop = () => listening && stop();
+  return box;
+}
+function askSpeech() {
+  return new Promise(res => {
+    dialog(`<h3>Распознавание голоса</h3><p class="small">В Chrome, Edge и Safari речь распознаёт сервис браузера — звук вашего ответа отправляется на его серверы (Google, Microsoft или Apple). Фото и тексты остаются на устройстве.</p><p class="small mute">Без распознавания можно записать себя, прослушать и напечатать ответ.</p>
+      <div class="grid2"><button class="btn" data-a="no">Только запись</button><button class="btn pri" data-a="yes">Разрешить</button></div>`,
+      a => { S.speechOK = a === 'yes'; save(); res(S.speechOK); });
+  });
+}
+function dialog(html, cb) {
+  const d = $('#dlg'); $('#dlgIn').innerHTML = html;
+  $('#dlgIn').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; d.close(); cb && cb(b.dataset.a); };
+  d.showModal ? d.showModal() : d.setAttribute('open', '');
+}
+const speak = (t, slow) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = slow ? .75 : .95; const v = speechSynthesis.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) { toast('Озвучка недоступна в этом браузере'); } };
+
+/* ================= распознавание фото (Tesseract.js, прямо в браузере) ================= */
+let worker = null, workerP = null, ocrBusy = Promise.resolve();
+function getWorker(onProg) {
+  if (worker) return Promise.resolve(worker);
+  if (!workerP) workerP = (async () => {
+    if (!window.Tesseract) throw new Error('библиотека распознавания не загрузилась (нет интернета?)');
+    const w = await Tesseract.createWorker('eng', 1, {
+      workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+      corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+      langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+      logger: m => onProg && onProg(m)
+    });
+    worker = w; return w;
+  })();
+  return workerP;
+}
+async function loadImg(blob) { const url = URL.createObjectURL(blob); const im = new Image(); im.src = url; await im.decode(); return im; }
+async function normalize(file) {   // уменьшаем до 2200 px — быстрее и лучше распознаётся
+  const im = await loadImg(file), k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+}
+async function rotated(blob, rot) {
+  const im = await loadImg(blob); const c = document.createElement('canvas'), q = ((rot % 360) + 360) % 360;
+  c.width = q % 180 ? im.naturalHeight : im.naturalWidth; c.height = q % 180 ? im.naturalWidth : im.naturalHeight;
+  const g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(q * Math.PI / 180); g.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
+  return c;
+}
+function cleanOCR(data) {
+  const fix = p => p.replace(/-\n(?=[a-z])/g, '').replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').replace(/[|]/g, 'I').trim();
+  const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)] || 0; };
+  // строки с координатами: мусор (номер страницы, пятна) отбрасываем, абзацы определяем по геометрии
+  const lines = (data.lines || []).map(l => ({ t: l.text.trim(), x0: l.bbox.x0, x1: l.bbox.x1, y0: l.bbox.y0, y1: l.bbox.y1, h: l.bbox.y1 - l.bbox.y0 }))
+    .filter(l => (l.t.match(/[A-Za-z]/g) || []).length >= 3);
+  let paras;
+  if (lines.length) {
+    const H = med(lines.map(l => l.h)), G = med(lines.slice(1).map((l, i) => l.y0 - lines[i].y1)), R = Math.max(...lines.map(l => l.x1));
+    paras = []; let cur = [];
+    lines.forEach((l, i) => {
+      let brk = false;
+      if (i > 0) {
+        const pv = lines[i - 1], gap = l.y0 - pv.y1, ref = Math.min(pv.x0, (lines[i + 1] || pv).x0);
+        if (gap > G + .55 * H) brk = true;                                              // увеличенный интервал
+        else if (l.x0 - ref > .9 * H) brk = true;                                       // красная строка
+        else if (/[.!?:"”]$/.test(pv.t) && pv.x1 < R - 3 * H) brk = true;               // короткая последняя строка абзаца
+        if (i === 1 && (pv.h > 1.15 * H || (pv.t.split(/\s+/).length <= 7 && !/[.!?]$/.test(pv.t) && pv.x1 < R - 6 * H))) brk = true; // заголовок
+      }
+      if (brk && cur.length) { paras.push(cur.join('\n')); cur = []; }
+      cur.push(l.t);
+    });
+    if (cur.length) paras.push(cur.join('\n'));
+  } else paras = (data.paragraphs && data.paragraphs.length ? data.paragraphs.map(p => p.text) : data.text.split(/\n\s*\n/));
+  paras = paras.map(fix).filter(p => p && !/^[\s\-—–·.\d]+$/.test(p) && p.replace(/[^A-Za-z]/g, '').length > 1);
+  const low = [...new Set((data.words || []).filter(w => w.confidence < 70 && /[A-Za-z]/.test(w.text)).map(w => w.text.replace(/^[^\w]+|[^\w]+$/g, '')).filter(Boolean))];
+  return { text: paras.join('\n\n'), low };
+}
+function runOCR(t, pg, onProg) {
+  ocrBusy = ocrBusy.then(async () => {
+    pg.ocr = 'run'; onProg && onProg(0, 'Готовлю распознавание…');
+    try {
+      const blob = await DB.get('img:' + pg.id);
+      const w = await getWorker(m => { if (m.status === 'recognizing text') onProg && onProg(m.progress, 'Распознаю текст…'); else if (/load|initializ/.test(m.status)) onProg && onProg(m.progress * .3, 'Загружаю модель английского (один раз)…'); });
+      const c = await rotated(blob, pg.rot || 0);
+      const { data } = await w.recognize(c);
+      const r = cleanOCR(data); pg.text = r.text; pg.low = r.low; pg.ocr = 'done'; pg.conf = Math.round(data.confidence || 0);
+    } catch (e) { pg.ocr = 'err'; pg.err = String(e.message || e); }
+    save(); onProg && onProg(1, '');
+  });
+  return ocrBusy;
+}
+
+/* ================= маршрутизация экранов ================= */
+let view = { name: 'home' };
+const back = $('#back');
+back.onclick = () => go(view.parent || { name: 'home' });
+function go(v) { if (curVoice) curVoice.stop(); curVoice = null; try { speechSynthesis.cancel(); } catch (e) { } view = v; render(); window.scrollTo(0, 0); }
+let curVoice = null;
+function render() {
+  back.classList.toggle('on', view.name !== 'home');
+  ({ home, edit, learn, exam, weak }[view.name] || home)();
+  tick();
+}
+const T = id => S.texts.find(t => t.id === id);
+
+/* ---------- обратный отсчёт и сводка ---------- */
+function totals() { let n = 0, self = 0; for (const t of S.texts) if (t.chunks) { n += t.chunks.length; self += t.chunks.filter(c => P(t, c.id).st === 'self').length; } return { n, self }; }
+function left() { if (!S.examAt) return ''; const ms = S.examAt - Date.now(); if (ms <= 0) return 'Время сдачи наступило'; const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return `До сдачи ${h} ч ${m} мин`; }
+function tick() { const { n, self } = totals(); $('#cd').innerHTML = S.examAt ? `<b>${left()}</b>${n ? `<br>${self} из ${n} без подсказки` : ''}` : ''; }
+setInterval(() => { tick(); if (view.name === 'home') { const s = $('#statline'); if (s) s.textContent = statLine(); } }, 30000);
+function statLine() { const { n, self } = totals(); return (S.examAt ? left() : 'Время сдачи не указано') + (n ? ` · ${self} из ${n} отрывков воспроизведены без подсказки` : ''); }
+
+/* ================= ГЛАВНЫЙ ЭКРАН ================= */
+function home() {
+  $('#ttl').textContent = 'Английский к сдаче';
+  const counts = t => { const c = { new: 0, read: 0, hint: 0, self: 0 }; (t.chunks || []).forEach(x => c[P(t, x.id).st]++); return c; };
+  const weakN = S.texts.reduce((s, t) => s + weakList(t).length, 0);
+  let h = '';
+  if (!S.examAt) h += `<div class="card"><h3>Когда сдача?</h3><p class="small mute">По умолчанию — через 8 часов. На главном экране будет обратный отсчёт.</p>
+     <label class="f">Дата и время<input type="datetime-local" id="examIn" value="${localDT(Date.now() + 8 * 36e5)}"></label>
+     <button class="btn pri" id="examSave">Сохранить</button></div>`;
+  h += `<div class="hero"><div class="stat" id="statline">${esc(statLine())}</div>`;
+  if (S.examAt) h += `<button class="btn ghost small" id="examEdit" style="justify-self:start;min-height:36px;padding:0 10px">Изменить время сдачи</button>`;
+  h += `</div>`;
+  if (!S.texts.length) {
+    h += `<div class="card empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="10" width="62" height="76" rx="6" fill="var(--accs)" stroke="var(--acc)" stroke-width="2" transform="rotate(-6 45 48)"/><rect x="40" y="6" width="62" height="76" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M50 22h40M50 32h36M50 42h40M50 52h28" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="70" r="13" fill="var(--acc)"/><path d="M86 70h12M92 64v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+     <h2>Добавьте фото страниц</h2><p class="mute small">Можно выбрать несколько снимков, сфотографировать страницу или вставить картинку из буфера (Ctrl+V). Распознавание идёт прямо на устройстве — фото никуда не отправляются.</p></div>`;
+  }
+  for (const t of S.texts) {
+    const c = counts(t), n = (t.chunks || []).length;
+    h += `<div class="card tx"><div class="meta"><span class="tag ${t.confirmed ? 'ok' : 'hint'}">${t.confirmed ? 'текст подтверждён' : 'нужно проверить текст'}</span><span class="small mute">${t.pages.length} стр.</span></div>
+      <h3 class="en">${esc(t.title || 'Без названия')}</h3>`;
+    if (n) h += `<div class="meter" aria-label="Прогресс">${['self', 'hint', 'read'].map(k => `<i style="width:${c[k] / n * 100}%;background:var(--${k === 'self' ? 'ok' : k === 'hint' ? 'hint' : 'acc'})"></i>`).join('')}</div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>ответил сам ${c.self}</span><span><i style="background:var(--hint)"></i>с подсказкой ${c.hint}</span><span><i style="background:var(--acc)"></i>прочитал ${c.read}</span><span>не начато ${c.new}</span></div>`;
+    h += `<div class="row">${t.confirmed ? `<button class="btn pri" data-go="learn" data-id="${t.id}">Учить</button><button class="btn" data-go="test" data-id="${t.id}">Проверить себя</button><button class="btn" data-go="exam" data-id="${t.id}">Пробная сдача</button>` : ''}
+      <button class="btn${t.confirmed ? '' : ' pri'}" data-go="edit" data-id="${t.id}">${t.confirmed ? 'Текст и фото' : 'Проверить текст'}</button></div></div>`;
+  }
+  if (weakN) h += `<button class="btn warn big" id="weakAll">Повторить слабые места · ${weakN}</button>`;
+  app.innerHTML = h;
+  bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="addPh">Добавить фото</button><div class="grid2"><button class="btn" id="addCam">Сфотографировать</button><button class="btn" id="addTxt">Вставить текст</button></div></div>`;
+  $('#addPh').onclick = () => $('#fPick').click();
+  $('#addCam').onclick = () => $('#fCam').click();
+  $('#addTxt').onclick = pasteTextDlg;
+  const es = $('#examSave'); if (es) es.onclick = () => { S.examAt = new Date($('#examIn').value).getTime() || Date.now() + 8 * 36e5; save(); render(); };
+  const ee = $('#examEdit'); if (ee) ee.onclick = () => { S.examAt = null; render(); };
+  const wa = $('#weakAll'); if (wa) wa.onclick = () => go({ name: 'weak' });
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, k = b.dataset.go;
+    if (k === 'edit') go({ name: 'edit', id }); else if (k === 'learn') startLearn(id, 'learn'); else if (k === 'test') startLearn(id, 'test'); else go({ name: 'exam', id });
+  });
+}
+const localDT = ms => { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ---------- добавление фото / текста ---------- */
+async function addImages(files) {
+  files = [...files].filter(f => f.type.startsWith('image/')); if (!files.length) return;
+  let t = view.name === 'edit' ? T(view.id) : null;
+  if (!t) { t = { id: uid(), title: '', pages: [], confirmed: null, created: Date.now(), prog: {} }; S.texts.unshift(t); }
+  for (const f of files) {
+    const pg = { id: uid(), rot: 0, text: '', low: [], ocr: 'wait' };
+    await DB.set('img:' + pg.id, await normalize(f)); t.pages.push(pg);
+  }
+  t.confirmed = t.confirmed ? t.confirmed : null;
+  await saveNow(); go({ name: 'edit', id: t.id });
+}
+$('#fPick').onchange = e => { addImages(e.target.files); e.target.value = ''; };
+$('#fCam').onchange = e => { addImages(e.target.files); e.target.value = ''; };
+document.addEventListener('paste', e => { const fs = [...(e.clipboardData || {}).items || []].filter(i => i.type.startsWith('image/')).map(i => i.getAsFile()); if (fs.length) { e.preventDefault(); addImages(fs); } });
+function pasteTextDlg() {
+  dialog(`<h3>Вставить текст</h3><p class="small mute">Скопируйте английский текст. Абзацы разделяйте пустой строкой.</p>
+    <label class="f">Название<input type="text" id="ptTitle" placeholder="например, My Way to School"></label>
+    <textarea class="en" id="ptText" style="min-height:200px" placeholder="Paste the English text here…"></textarea>
+    <div class="grid2" style="margin-top:12px"><button class="btn" data-a="no">Отмена</button><button class="btn pri" data-a="ok">Начать</button></div>`, a => {
+    if (a !== 'ok') return; const txt = $('#ptText').value.trim(); if (!txt) return toast('Текст пустой');
+    const t = { id: uid(), title: $('#ptTitle').value.trim(), pages: [{ id: uid(), rot: 0, text: txt, low: [], ocr: 'manual' }], confirmed: null, created: Date.now(), prog: {} };
+    S.texts.unshift(t); save(); go({ name: 'edit', id: t.id });
+  });
+  setTimeout(() => $('#ptText') && $('#ptText').focus(), 50);
+}
+
+/* ================= ПРОВЕРКА РАСПОЗНАННОГО ТЕКСТА ================= */
+async function edit() {
+  const t = T(view.id); if (!t) return go({ name: 'home' });
+  $('#ttl').textContent = 'Текст со страниц';
+  let h = `<div class="card"><label class="f">Название текста<input type="text" id="tTitle" value="${esc(t.title || '')}" placeholder="появится из первой строки"></label>
+    <p class="small mute" style="margin:0">Сверьте распознанный текст с фото и исправьте ошибки. Жёлтым отмечены слова, которые трудно разобрать. Учить будем именно тот текст, который вы подтвердите.</p></div>`;
+  t.pages.forEach((pg, i) => {
+    h += `<div class="card pg" data-pg="${pg.id}" data-v="text"><div class="pg-head"><span class="tag">Страница ${i + 1}</span>
+      ${pg.ocr !== 'manual' ? `<button class="ibtn" data-a="rot" aria-label="Повернуть фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 9a5.5 5.5 0 1 1-2-4.3M15 3v3.5h-3.5"/></svg></button>` : ''}
+      <button class="ibtn" data-a="up" aria-label="Выше" ${i ? '' : 'disabled'}>↑</button><button class="ibtn" data-a="down" aria-label="Ниже" ${i < t.pages.length - 1 ? '' : 'disabled'}>↓</button><button class="ibtn" data-a="del" aria-label="Удалить страницу">✕</button></div>
+      ${pg.ocr !== 'manual' ? `<div class="seg" role="group" aria-label="Показать"><button data-a="vp" aria-pressed="false">Фото</button><button data-a="vt" aria-pressed="true">Текст</button></div>` : ''}
+      <div class="pg-body" ${pg.ocr === 'manual' ? 'style="grid-template-columns:1fr"' : ''}>
+       ${pg.ocr !== 'manual' ? `<div class="ph"><img alt="Фото страницы ${i + 1}" data-img="${pg.id}" style="transform:rotate(${pg.rot || 0}deg)"></div>` : ''}
+       <div class="tbox" style="display:grid;gap:8px">
+        <div class="ocrst"></div>
+        <textarea class="en" spellcheck="true" lang="en" data-t="${pg.id}" style="min-height:260px">${esc(pg.text || '')}</textarea>
+        <div class="lowwrap"></div>
+        ${pg.ocr !== 'manual' ? `<button class="btn small" data-a="re">Распознать заново</button>` : ''}
+       </div></div></div>`;
+  });
+  h += `<div class="card"><div class="row"><button class="btn" id="morePh">+ Ещё фото</button><button class="btn" id="dlTxt">Скачать .txt</button></div></div>`;
+  h += `<div class="card"><button class="btn ghost small" id="delText" style="color:var(--bad)">Удалить этот текст</button></div>`;
+  app.innerHTML = h;
+  bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="confirm">Подтвердить текст и начать</button></div>`;
+  // фото
+  for (const pg of t.pages) { const img = app.querySelector(`[data-img="${pg.id}"]`); if (img) DB.get('img:' + pg.id).then(b => b && (img.src = URL.createObjectURL(b))); }
+  const card = id => app.querySelector(`[data-pg="${id}"]`);
+  const lowView = pg => {
+    const c = card(pg.id); if (!c) return; const ta = c.querySelector('textarea'), wrap = c.querySelector('.lowwrap');
+    const low = (pg.low || []).filter(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(ta.value));
+    wrap.innerHTML = low.length ? `<div class="small mute">Проверьте слова (нажмите, чтобы найти в тексте):</div><div class="lowp">${low.map(w => `<mark class="low" data-w="${esc(w)}">${esc(w)}</mark>`).join(' ')}</div>` : (pg.ocr === 'done' ? '<div class="small mute">Сомнительных слов не найдено — всё равно сверьте с фото.</div>' : '');
+    wrap.querySelectorAll('mark').forEach(m => m.onclick = () => { const i = ta.value.indexOf(m.dataset.w); if (i >= 0) { ta.focus(); ta.setSelectionRange(i, i + m.dataset.w.length); const lines = ta.value.slice(0, i).split('\n').length; ta.scrollTop = Math.max(0, (lines - 3) * 24); } });
+  };
+  const status = (pg, p, msg) => {
+    const c = card(pg.id); if (!c) return; const st = c.querySelector('.ocrst');
+    if (pg.ocr === 'run' || (p < 1 && msg)) st.innerHTML = `<div class="small">${esc(msg || 'Распознаю…')} ${Math.round((p || 0) * 100)}%</div><div class="prog"><i style="width:${(p || 0) * 100}%"></i></div>`;
+    else if (pg.ocr === 'err') st.innerHTML = `<div class="note bad small">Не удалось распознать: ${esc(pg.err || '')}. Можно вставить текст вручную в поле ниже.</div>`;
+    else if (pg.ocr === 'done') { st.innerHTML = `<div class="small mute">Распознано${pg.conf ? ` · уверенность ${pg.conf}%` : ''}. Проверьте и исправьте.</div>`; const ta = c.querySelector('textarea'); if (!ta.value.trim() || ta.dataset.ocrfill) { ta.value = pg.text; ta.dataset.ocrfill = '1'; } lowView(pg); }
+    else st.innerHTML = '';
+  };
+  t.pages.forEach(pg => { status(pg, 1, ''); lowView(pg); });
+  if (t.pages.some(p => p.ocr === 'wait' || p.ocr === 'run')) $('.card .small.mute').insertAdjacentHTML('afterend', '<div class="note small" style="margin-top:10px">Распознавание идёт прямо в браузере. В первый раз загрузится модель английского языка (около 3 МБ) с cdn.jsdelivr.net; сами фото никуда не отправляются.</div>');
+  for (const pg of t.pages) if (pg.ocr === 'wait' || pg.ocr === 'run') { pg.ocr = 'wait'; runOCR(t, pg, (p, m) => status(pg, p, m)).then(() => status(pg, 1, '')); }
+  // события
+  app.addEventListener('input', e => { const ta = e.target.closest('textarea[data-t]'); if (ta) { const pg = t.pages.find(p => p.id === ta.dataset.t); pg.text = ta.value; delete ta.dataset.ocrfill; save(); } if (e.target.id === 'tTitle') { t.title = e.target.value; save(); } });
+  app.querySelectorAll('.pg').forEach(c => c.onclick = async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const id = c.dataset.pg, i = t.pages.findIndex(p => p.id === id), pg = t.pages[i];
+    if (b.dataset.a === 'vp' || b.dataset.a === 'vt') { c.dataset.v = b.dataset.a === 'vp' ? 'photo' : 'text'; c.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+    else if (b.dataset.a === 'rot') { pg.rot = ((pg.rot || 0) + 90) % 360; c.querySelector('img').style.transform = `rotate(${pg.rot}deg)`; save(); toast('Повернул. Нажмите «Распознать заново», если текст был боком.'); }
+    else if (b.dataset.a === 're') { pg.ocr = 'wait'; delete c.querySelector('textarea').dataset.ocrfill; c.querySelector('textarea').dataset.ocrfill = '1'; runOCR(t, pg, (p, m) => status(pg, p, m)).then(() => status(pg, 1, '')); }
+    else if (b.dataset.a === 'up' && i > 0) { [t.pages[i - 1], t.pages[i]] = [t.pages[i], t.pages[i - 1]]; save(); render(); }
+    else if (b.dataset.a === 'down' && i < t.pages.length - 1) { [t.pages[i + 1], t.pages[i]] = [t.pages[i], t.pages[i + 1]]; save(); render(); }
+    else if (b.dataset.a === 'del') dialog(`<h3>Удалить страницу ${i + 1}?</h3><div class="grid2"><button class="btn" data-a="no">Нет</button><button class="btn pri" data-a="yes">Удалить</button></div>`, a => { if (a === 'yes') { t.pages.splice(i, 1); DB.del('img:' + id); save(); t.pages.length ? render() : (S.texts = S.texts.filter(x => x !== t), save(), go({ name: 'home' })); } });
+  });
+  $('#morePh').onclick = () => $('#fPick').click();
+  $('#dlTxt').onclick = () => { const txt = fullText(t); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); a.download = (t.title || 'english-text').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_') + '.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  $('#delText').onclick = () => dialog(`<h3>Удалить текст целиком?</h3><p class="small mute">Фото, текст и прогресс исчезнут с этого устройства.</p><div class="grid2"><button class="btn" data-a="no">Нет</button><button class="btn pri" data-a="yes">Удалить</button></div>`, a => { if (a === 'yes') { t.pages.forEach(p => DB.del('img:' + p.id)); S.texts = S.texts.filter(x => x !== t); save(); go({ name: 'home' }); } });
+  $('#confirm').onclick = () => {
+    if (t.pages.some(p => p.ocr === 'wait' || p.ocr === 'run')) return toast('Подождите, распознавание ещё идёт');
+    const txt = t.pages.map(p => (p.text || '').trim()).filter(Boolean).join('\n\n'); if (wc(txt) < 3) return toast('Текст слишком короткий — проверьте страницы');
+    t.title = $('#tTitle').value.trim(); t.confirmed = txt; buildChunks(t); saveNow(); toast(`Текст подтверждён: ${t.chunks.length} отрывков`); startLearn(t.id, 'learn');
+  };
+}
+const fullText = t => (t.title ? t.title + '\n\n' : '') + (t.confirmed || t.pages.map(p => p.text).join('\n\n'));
+
+/* ================= ЗАУЧИВАНИЕ И ПРОВЕРКА ПО ПАМЯТИ ================= */
+let L = null; // сессия: очередь отрывков
+function startLearn(id, kind, list) {
+  const t = T(id); if (!t || !t.chunks) return;
+  const q = (list || t.chunks.map(c => c.id)).slice();
+  L = { id, kind, q, i: 0, phase: kind === 'test' ? 'hide' : 'read', hints: 0, done: new Set(), sinceP: 0 };
+  go({ name: 'learn', id, parent: { name: 'home' } });
+}
+function weakList(t) { if (!t.chunks) return []; return t.chunks.filter(c => { const p = P(t, c.id); return p.fails > 0 && p.st !== 'self' || p.st === 'hint' || (p.weak && p.weak.length && p.st !== 'self'); }).sort((a, b) => P(t, b.id).fails - P(t, a.id).fails).map(c => c.id); }
+function learn() {
+  const t = T(view.id); if (!t || !L) return go({ name: 'home' });
+  if (L.para) return paraStep(t);
+  if (L.i >= L.q.length) return learnDone(t);
+  const c = t.chunks.find(x => x.id === L.q[L.i]); if (!c) { L.i++; return learn(); }
+  const p = P(t, c.id); if (L.phase === 'read' && p.st === 'new') mark(t, c.id, 'read');
+  $('#ttl').textContent = L.kind === 'test' ? 'Проверка по памяти' : L.kind === 'weak' ? 'Слабые места' : 'Учим текст';
+  const pos = t.chunks.indexOf(c) + 1, prevC = t.chunks[pos - 2];
+  const dots = t.chunks.map(x => `<i class="${P(t, x.id).st}${x.id === c.id ? ' cur' : ''}"></i>`).join('');
+  let h = `<div class="steps"><span>Отрывок ${pos} из ${t.chunks.length}</span><span class="tag ${p.st === 'self' ? 'ok' : p.st === 'hint' ? 'hint' : ''}">${{ new: 'новый', read: 'прочитан', hint: 'с подсказкой', self: 'сам' }[p.st]}</span></div>
+    <div class="dots" style="margin:8px 0 12px">${dots}</div>`;
+  const hidden = L.phase !== 'read';
+  if (hidden && prevC && prevC.p === c.p) h += `<p class="small mute en" style="font-size:.95rem;margin:0 0 6px">…${esc(prevC.text.split(' ').slice(-6).join(' '))}</p>`;
+  h += `<div class="card"><div class="chunk en ${hidden ? 'veil' : ''}" id="chunk" ${hidden ? 'aria-hidden="true"' : ''}>${hidden ? esc(c.text.replace(/[A-Za-z]/g, 'x')) : esc(c.text)}</div>
+     ${L.phase === 'read' ? `<div class="row"><button class="btn" id="say">Прослушать</button><button class="btn" id="saySlow">Медленно</button></div>` : ''}
+     <div id="hintBox"></div></div>`;
+  if (L.phase === 'answer' || L.phase === 'hide') h += answerBlock();
+  if (L.phase === 'result') h += `<div id="resBox"></div>`;
+  app.innerHTML = h;
+  if (L.phase === 'read') { $('#say').onclick = () => speak(c.text); $('#saySlow').onclick = () => speak(c.text, true); }
+  showHints(c);
+  if (L.phase === 'hide' || L.phase === 'answer') wireAnswer(c.text, r => onResult(t, c, r));
+  if (L.phase === 'result') showResult(t, c);
+  // панель
+  if (L.phase === 'read') bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="hideB">Скрыть и вспомнить</button></div>`;
+  else if (L.phase === 'hide' || L.phase === 'answer') bar.innerHTML = `<div class="bar-in"><div class="grid2"><button class="btn warn" id="hintB" ${L.hints >= 3 ? 'disabled' : ''}>${['Подсказка: первое слово', 'Подсказка: начало', 'Показать весь отрывок', 'Подсказки исчерпаны'][L.hints]}</button><button class="btn pri" id="checkB">Проверить</button></div></div>`;
+  else bar.innerHTML = `<div class="bar-in"><div class="grid2"><button class="btn pri" id="again">Попробовать ещё раз</button><button class="btn" id="next">Дальше</button></div></div>`;
+  const hb = $('#hideB'); if (hb) hb.onclick = () => { L.phase = 'hide'; L.hints = 0; learn(); };
+  const hn = $('#hintB'); if (hn) hn.onclick = () => { L.hints = Math.min(3, L.hints + 1); showHints(c); hn.textContent = ['Подсказка: первое слово', 'Подсказка: начало', 'Показать весь отрывок', 'Подсказки исчерпаны'][L.hints]; hn.disabled = L.hints >= 3; };   // без перерисовки — набранный ответ остаётся
+  const ck = $('#checkB'); if (ck) ck.onclick = () => $('#doCheck').click();
+  const ag = $('#again'); if (ag) ag.onclick = () => { L.phase = 'hide'; L.hints = 0; L.last = null; learn(); };
+  const nx = $('#next'); if (nx) nx.onclick = () => nextChunk(t, c);
+}
+function showHints(c) {
+  const box = $('#hintBox'); if (!box || L.phase === 'read' || L.phase === 'result') return;
+  const w = c.text.split(/\s+/);
+  const lv = L.hints;
+  if (!lv) { box.innerHTML = ''; return; }
+  const txt = lv === 1 ? w[0] + ' …' : lv === 2 ? w.slice(0, Math.max(2, Math.ceil(w.length * .4))).join(' ') + ' …' : c.text;
+  box.innerHTML = `<div class="hintline en" style="margin-top:10px">${esc(txt)}</div>`;
+}
+function answerBlock() {
+  return `<div class="card"><div class="mode" role="group" aria-label="Режим проверки"><button data-m="exact" aria-pressed="${S.mode === 'exact'}">Выучить дословно</button><button data-m="retell" aria-pressed="${S.mode === 'retell'}">Пересказать своими словами</button></div>
+   <label class="f" style="margin-top:12px">Ваш ответ по памяти<textarea class="en" id="ans" lang="en" autocomplete="off" autocapitalize="sentences" placeholder="Type what you remember…"></textarea></label>
+   <div id="voice"></div><button class="hidden" id="doCheck"></button></div>`;
+}
+function wireAnswer(orig, cb) {
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mode = b.dataset.m; save(); app.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const ta = $('#ans');
+  curVoice = voiceBox((txt, end) => { if (txt !== null) ta.value = txt; if (end) ta.focus(); }); $('#voice').appendChild(curVoice);
+  $('#doCheck').onclick = () => {
+    if (curVoice) curVoice.stop();
+    const a = ta.value.trim(); if (!a) { toast('Сначала ответьте — напечатайте или скажите'); ta.focus(); return; }
+    cb(S.mode === 'exact' ? { mode: 'exact', ans: a, d: diffExact(orig, a) } : { mode: 'retell', ans: a, ideas: ideasOf(orig).map(i => judgeIdea(i, a)) });
+  };
+}
+function onResult(t, c, r) { L.last = r; L.phase = 'result'; learn(); }
+function verdict(r) { return r.mode === 'exact' ? r.d.errors === 0 : r.ideas.every(i => i.st === 'ok'); }
+function showResult(t, c) {
+  const r = L.last, box = $('#resBox'); if (!r) return;
+  const chunkEl = $('#chunk'); chunkEl.classList.remove('veil'); chunkEl.textContent = c.text; chunkEl.removeAttribute('aria-hidden');
+  let h = '';
+  if (r.mode === 'exact') {
+    const d = r.d, ok = d.errors === 0;
+    h = `<div class="card"><h3>${ok ? (L.hints ? 'Верно, но с подсказкой' : 'Всё дословно верно') : `Ошибок: ${d.errors}`}</h3>
+      <div class="diff en">${renderDiff(d)}</div>
+      <div class="sum" style="margin-top:10px">
+       ${d.miss.length ? `<div><span class="tag bad">пропуск</span><span class="en">${d.miss.map(esc).join(', ')}</span></div>` : ''}
+       ${d.sub.length ? `<div><span class="tag hint">замена</span><span class="en">${d.sub.map(([o, a]) => esc(o) + ' → ' + esc(a)).join(', ')}</span></div>` : ''}
+       ${d.mov.length ? `<div><span class="tag" style="background:var(--moves);color:var(--move)">перестановка</span><span class="en">${d.mov.map(esc).join(', ')}</span></div>` : ''}
+       ${d.ins.length ? `<div><span class="tag" style="background:var(--moves);color:var(--move)">лишнее</span><span class="en">${d.ins.map(esc).join(', ')}</span></div>` : ''}
+       ${d.typo.length ? `<div><span class="tag">опечатка, засчитано</span><span class="en">${d.typo.map(([o, a]) => esc(a) + ' (' + esc(o) + ')').join(', ')}</span></div>` : ''}
+      </div><p class="small mute">Регистр, лишние пробелы и знаки препинания не учитываются.</p></div>`;
+  } else {
+    h = `<div class="card"><h3>Ключевые мысли</h3><p class="small mute">Автоматическая проверка сравнивает смысловые слова (с учётом форм и синонимов). Если она ошиблась — отметьте сами.</p>
+      ${r.ideas.map((x, k) => `<div class="idea ${x.st}" data-k="${k}"><div class="q en">${esc(x.idea)}</div><div class="small">${x.st === 'ok' ? 'Передано' : x.st === 'bad' ? 'Пропущено' : 'Изменено или неполно'}${x.why && x.st !== 'ok' ? ' — ' + esc(x.why) : ''}</div>
+        <div class="self"><button data-s="ok" aria-pressed="${x.st === 'ok'}">Передал</button><button data-s="bad" aria-pressed="${x.st !== 'ok'}">Не передал</button></div></div>`).join('')}
+      <p class="small"><b>Ваш ответ:</b> <span class="en">${esc(r.ans)}</span></p></div>`;
+  }
+  box.innerHTML = h;
+  box.querySelectorAll('.idea').forEach(el => el.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const x = r.ideas[+el.dataset.k]; x.st = b.dataset.s; el.className = 'idea ' + x.st; el.querySelectorAll('[data-s]').forEach(z => z.setAttribute('aria-pressed', z === b)); apply(); });
+  const apply = () => {
+    const p = P(t, c.id), good = verdict(r);
+    if (good) { mark(t, c.id, L.hints ? 'hint' : 'self'); if (!L.hints) p.weak = []; }
+    else { p.fails++; p.weak = [...new Set([...(p.weak || []), ...(r.mode === 'exact' ? [...r.d.miss, ...r.d.sub.map(s => s[0]), ...r.d.mov] : r.ideas.filter(i => i.st !== 'ok').map(i => i.idea))])].slice(-12); if (p.st === 'self') p.st = 'hint'; save(); }
+    r.applied = good;
+  };
+  if (!r.applied) apply();
+}
+function nextChunk(t, c) {
+  const r = L.last;
+  if (r && !verdict(r) && !L.q.slice(L.i + 1).includes(c.id)) L.q.splice(Math.min(L.q.length, L.i + 4), 0, c.id); // ошибка → вернётся через несколько заданий
+  L.done.add(c.id); L.i++; L.last = null; L.hints = 0; L.phase = L.kind === 'learn' ? 'read' : 'hide';
+  // после отрывков одного абзаца — воспроизвести абзац целиком
+  const nextC = t.chunks.find(x => x.id === L.q[L.i]);
+  const parChunks = t.chunks.filter(x => x.p === c.p);
+  if (L.kind !== 'weak' && parChunks.length > 1 && (!nextC || nextC.p !== c.p) && parChunks.every(x => L.done.has(x.id))) { L.para = { p: c.p, phase: 'offer' }; }
+  learn();
+}
+function paraStep(t) {
+  const pc = t.chunks.filter(x => x.p === L.para.p), text = pc.map(x => x.text).join(' ');
+  $('#ttl').textContent = 'Абзац целиком';
+  if (L.para.phase === 'offer') {
+    app.innerHTML = `<div class="card"><h2>Абзац ${L.para.p + 1} выучен по отрывкам</h2><p>Теперь воспроизведите его целиком — так запомнятся и переходы между предложениями.</p><p class="small mute">${pc.length} отрывка, ${wc(text)} слов.</p></div>`;
+    bar.innerHTML = `<div class="bar-in"><div class="grid2"><button class="btn" id="skipP">Пропустить</button><button class="btn pri" id="goP">Воспроизвести абзац</button></div></div>`;
+    $('#skipP').onclick = () => { L.para = null; learn(); };
+    $('#goP').onclick = () => { L.para.phase = 'answer'; learn(); };
+    return;
+  }
+  if (L.para.phase === 'answer') {
+    app.innerHTML = `<div class="card"><div class="chunk en veil" aria-hidden="true">${esc(text.replace(/[A-Za-z]/g, 'x'))}</div></div>` + answerBlock();
+    bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="checkP">Проверить</button></div>`;
+    wireAnswer(text, r => { L.para.r = r; L.para.phase = 'result'; learn(); });
+    $('#checkP').onclick = () => $('#doCheck').click();
+    return;
+  }
+  const r = L.para.r;
+  app.innerHTML = `<div class="card"><h3>${verdict(r) ? 'Абзац воспроизведён верно' : 'Разбор абзаца'}</h3>${r.mode === 'exact' ? `<div class="diff en">${renderDiff(r.d)}</div>` : r.ideas.map(x => `<div class="idea ${x.st}"><div class="q en">${esc(x.idea)}</div><div class="small">${x.st === 'ok' ? 'Передано' : esc(x.why)}</div></div>`).join('')}</div>`;
+  if (!r.applied) { r.applied = true; // ошибки абзаца → отрывки с ошибками в слабые места
+    if (r.mode === 'exact') { const bad = new Set(r.d.miss.concat(r.d.sub.map(s => s[0]), r.d.mov).map(w => w.toLowerCase())); pc.forEach(x => { if (words(x.text).some(w => bad.has((w.w || w.n).toLowerCase()))) { P(t, x.id).fails++; } }); save(); } }
+  bar.innerHTML = `<div class="bar-in"><div class="grid2"><button class="btn pri" id="againP">Попробовать ещё раз</button><button class="btn" id="nextP">Дальше</button></div></div>`;
+  $('#againP').onclick = () => { L.para.phase = 'answer'; learn(); };
+  $('#nextP').onclick = () => { L.para = null; learn(); };
+}
+function learnDone(t) {
+  const c = { self: 0, hint: 0, read: 0, new: 0 }; t.chunks.forEach(x => c[P(t, x.id).st]++);
+  const w = weakList(t).length;
+  app.innerHTML = `<div class="card"><h2>Круг пройден</h2><p>${c.self} из ${t.chunks.length} отрывков — ответил сам, ${c.hint} — с подсказкой.</p>${w ? `<p>Слабых мест: ${w}. Повторите их — потом пробная сдача.</p>` : '<p>Слабых мест нет — пора на пробную сдачу.</p>'}</div>`;
+  bar.innerHTML = `<div class="bar-in">${w ? `<button class="btn warn big" id="wk">Повторить слабые места · ${w}</button>` : ''}<div class="grid2"><button class="btn" id="tst">Проверить себя</button><button class="btn pri" id="ex">Пробная сдача</button></div></div>`;
+  const wk = $('#wk'); if (wk) wk.onclick = () => startLearn(t.id, 'weak', weakList(t));
+  $('#tst').onclick = () => startLearn(t.id, 'test'); $('#ex').onclick = () => go({ name: 'exam', id: t.id });
+}
+
+/* ================= СЛАБЫЕ МЕСТА ================= */
+function weak() {
+  $('#ttl').textContent = 'Слабые места';
+  let h = '', any = false;
+  for (const t of S.texts) {
+    const ids = weakList(t); if (!ids.length) continue; any = true;
+    h += `<div class="card"><h3 class="en">${esc(t.title)}</h3>${ids.map(id => { const c = t.chunks.find(x => x.id === id), p = P(t, id); return `<div class="sent ${p.fails > 1 ? 'bad' : 'mid'}"><div class="en" style="font-size:1.02rem">${esc(c.text)}</div>${p.weak && p.weak.length ? `<div class="small" style="margin-top:4px">Трудно: <span class="en">${p.weak.slice(0, 6).map(esc).join(' · ')}</span></div>` : ''}<div class="small mute">ошибок: ${p.fails} · ${{ new: 'новый', read: 'прочитан', hint: 'с подсказкой', self: 'сам' }[p.st]}</div></div>`; }).join('')}
+      <button class="btn warn big" data-w="${t.id}">Повторить ${ids.length}</button></div>`;
+  }
+  app.innerHTML = any ? h : `<div class="card empty"><h2>Слабых мест нет</h2><p class="mute">Сюда попадают пропущенные слова и трудные отрывки из проверок.</p></div>`;
+  bar.innerHTML = '';
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => startLearn(b.dataset.w, 'weak', weakList(T(b.dataset.w))));
+}
+
+/* ================= ПРОБНАЯ СДАЧА ================= */
+let E = null;
+function exam() {
+  const ready = S.texts.filter(t => t.chunks && t.chunks.length);
+  $('#ttl').textContent = 'Пробная сдача';
+  if (!ready.length) { app.innerHTML = '<div class="card"><p>Сначала подтвердите хотя бы один текст.</p></div>'; bar.innerHTML = ''; return; }
+  if (!E || E.id !== view.id || E.phase === 'pick') {
+    E = { id: view.id || ready[0].id, phase: 'pick' };
+    app.innerHTML = `<div class="card"><h2>Как на экзамене</h2><p>Вы увидите только название. Расскажите весь текст подряд — без подсказок и без исправлений по ходу. Разбор будет в конце.</p>
+      <label class="f">Текст<select id="exSel">${ready.map(t => `<option value="${t.id}" ${t.id === E.id ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></label>
+      <div class="mode" role="group" aria-label="Режим"><button data-m="exact" aria-pressed="${S.mode === 'exact'}">Дословно</button><button data-m="retell" aria-pressed="${S.mode === 'retell'}">Своими словами</button></div></div>`;
+    bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="exGo">Начать сдачу</button></div>`;
+    app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mode = b.dataset.m; save(); app.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#exSel').onchange = e => E.id = e.target.value;
+    $('#exGo').onclick = () => { E.phase = 'run'; E.t0 = Date.now(); view.id = E.id; exam(); };
+    return;
+  }
+  const t = T(E.id);
+  if (E.phase === 'run') {
+    app.innerHTML = `<div class="card"><p class="small mute">Тема</p><h2 class="en">${esc(t.title)}</h2><p class="small mute" id="exClock">0:00</p>
+      <label class="f">Ваш рассказ<textarea class="en" id="exAns" style="min-height:260px" placeholder="Tell the whole text…"></textarea></label><div id="exVoice"></div>
+      <p class="small mute">Голосовой ответ не проверяется по ходу — только после «Закончить». Распознанный текст можно поправить перед разбором.</p></div>`;
+    bar.innerHTML = `<div class="bar-in"><button class="btn pri big" id="exEnd">Закончить и показать разбор</button></div>`;
+    const ta = $('#exAns'); let base = '';
+    curVoice = voiceBox((txt, end) => { if (txt !== null) ta.value = (base ? base + ' ' : '') + txt; if (end) base = ta.value; }, { long: true });
+    $('#exVoice').appendChild(curVoice);
+    ta.addEventListener('input', () => base = ta.value);
+    const clk = setInterval(() => { const el = $('#exClock'); if (!el) return clearInterval(clk); const s = Math.round((Date.now() - E.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+    $('#exEnd').onclick = () => { if (curVoice) curVoice.stop(); const a = ta.value.trim(); if (!a) return toast('Ответ пустой'); E.ans = a; E.phase = 'res'; exam(); };
+    return;
+  }
+  // разбор: выравниваем весь ответ с текстом и считаем покрытие каждого предложения
+  const sents = []; t.chunks.forEach(c => sentences(c.text).forEach(s => sents.push({ s, c: c.id })));
+  let res;
+  if (S.mode === 'exact') {
+    const O = [], own = []; sents.forEach((x, k) => words(x.s).forEach(w => { O.push(w); own.push(k); }));
+    const A = words(E.ans), ops = align(O, A), hit = new Array(sents.length).fill(0), tot = new Array(sents.length).fill(0);
+    O.forEach((w, i) => tot[own[i]]++); ops.forEach(x => { if (x.t === 'eq' || x.t === 'typo') hit[own[x.o]]++; });
+    res = sents.map((x, k) => ({ ...x, v: tot[k] ? hit[k] / tot[k] : 0 }));
+  } else res = sents.map(x => { const ids = ideasOf(x.s).map(i => judgeIdea(i, E.ans)); return { ...x, v: ids.filter(i => i.st === 'ok').length / Math.max(1, ids.length) }; });
+  const total = Math.round(res.reduce((s, x) => s + x.v, 0) / res.length * 100);
+  const bad = res.filter(x => x.v < .75);
+  if (!E.applied) { E.applied = true; const ids = new Set(bad.map(x => x.c)); ids.forEach(id => { P(t, id).fails++; if (P(t, id).st === 'self') P(t, id).st = 'hint'; }); t.exams = (t.exams || []).concat({ at: Date.now(), score: total, mode: S.mode }); save(); }
+  app.innerHTML = `<div class="card"><p class="small mute">Пробная сдача · ${S.mode === 'exact' ? 'дословно' : 'своими словами'}</p><h2>${total}% текста воспроизведено</h2>
+     <div class="meter"><i style="width:${total}%;background:var(--ok)"></i></div>
+     <p>${bad.length ? `Повторить ${bad.length} ${bad.length === 1 ? 'предложение' : 'предложения'}:` : 'Все предложения на месте — отлично.'}</p></div>
+     <div class="card">${res.map(x => `<div class="sent ${x.v >= .9 ? 'ok' : x.v >= .75 ? 'mid' : 'bad'}"><div class="en" style="font-size:1.02rem">${esc(x.s)}</div><div class="small">${x.v >= .9 ? 'получилось' : x.v >= .75 ? 'почти' : 'повторить'} · ${Math.round(x.v * 100)}%</div></div>`).join('')}</div>
+     <div class="card"><h3>Ваш ответ</h3><p class="en" style="font-size:1rem">${esc(E.ans)}</p></div>`;
+  const chunkIds = [...new Set(bad.map(x => x.c))];
+  bar.innerHTML = `<div class="bar-in">${chunkIds.length ? `<button class="btn pri big" id="exRep">Пройти эти предложения ещё раз</button>` : ''}<div class="grid2"><button class="btn" id="exAgain">Сдать ещё раз</button><button class="btn" id="exHome">На главную</button></div></div>`;
+  const rp = $('#exRep'); if (rp) rp.onclick = () => { E = null; startLearn(t.id, 'learn', chunkIds); };
+  $('#exAgain').onclick = () => { E.phase = 'pick'; exam(); };
+  $('#exHome').onclick = () => { E = null; go({ name: 'home' }); };
+}
+
+/* ================= запуск ================= */
+(async () => {
+  try { const s = await DB.get('state'); if (s && s.texts) S = Object.assign(S, s); } catch (e) { }
+  render();
+  try { speechSynthesis.getVoices(); } catch (e) { }
+})();
+window.__app = { S: () => S, L: () => L, diffExact, ideasOf, judgeIdea };   // для автотестов
+}
+</script>
+</body>
+</html>
