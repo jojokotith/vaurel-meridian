@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halfmoon nail studio</title>
+<meta name="claude:search" content="Website for a nail studio with a live 3D hand. A brush paints the chosen polish nail by nail; visitors change shape, length and finish, put the same nails on a photo of their own hand, choose services and send a booking request. The page takes on the colour of the polish. English and Ukrainian.">
+<meta name="description" content="Nail studio with a live try-on, also on your own photo, clear prices and a two-minute booking request.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jojokotith.github.io/vaurel-meridian/halfmoon/">
+<meta property="og:title" content="Halfmoon, сайт для студії манікюру"><meta property="og:description" content="Приміряйте колір і форму нігтів на живій 3D-руці або на фото своєї руки. Демонстрація.">
+<meta property="og:image" content="https://jojokotith.github.io/vaurel-meridian/halfmoon/media/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d81e5b' d='M4 21V11a8 8 0 0 1 16 0v10a8 6 0 0 0-16 0Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#booking" data-t="skip">Skip to booking</a>
+
+<header class="top">
+  <a class="logo" href="#look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10a8 6 0 0 0-16 0Z"/></svg><span id="brand">Halfmoon</span></a>
+  <nav aria-label="Main">
+    <a href="#mine" data-t="mine">Try it on my hand</a>
+    <a href="#prices" data-t="navPrices">Prices</a>
+    <a href="#team" data-t="navTeam">Artists</a>
+    <a href="#care" data-t="navCare">Aftercare</a>
+    <a href="#visit" data-t="navVisit">Find us</a>
+  </nav>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <a class="btn small" href="#booking" data-t="book">Book a visit</a>
+</header>
+
+<main>
+<!-- 1. The hand. The chosen polish becomes the colour of the whole page -->
+<section class="look" id="look">
+  <div class="say">
+    <h1 data-t="heroTitle">Choose your nails before you sit down</h1>
+    <p data-t="heroText">Pick a bottle and watch it go on. Then see the same nails on your own hand.</p>
+  </div>
+  <div class="hand">
+    <div class="arch"></div>
+    <img id="poster" src="media/hand.webp" alt="" width="760" height="860">
+    <canvas id="hand" tabindex="0" role="img"></canvas>
+    <div id="flat" hidden></div>
+    <p class="turn" id="turn" data-t="turn">Drag to turn the hand</p>
+  </div>
+  <form class="tools" id="tools" onsubmit="return false">
+    <fieldset class="shelf"><legend><span data-t="colour">Colour</span> <b id="polishName"></b></legend><div data-pick="polish" id="polishes"></div></fieldset>
+    <fieldset><legend data-t="shape">Shape</legend><div class="pick shapes" data-pick="shape"></div></fieldset>
+    <fieldset><legend data-t="finish">Finish</legend><div class="pick" data-pick="finish"></div></fieldset>
+    <div class="fine2">
+      <label class="range"><span data-t="length">Length</span><input type="range" data-pick="length" min="0" max="100" value="45"></label>
+      <fieldset class="skin"><legend data-t="skin">Skin tone</legend><div data-pick="skin"></div></fieldset>
+    </div>
+    <div class="go"><a class="btn main" href="#booking" data-t="bookLook">Book this look</a>
+    <button type="button" class="btn line" data-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 10 3h4l1.5 2H19a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><circle cx="12" cy="12.4" r="4.1"/></svg><span data-t="mine">Try it on my hand</span></button></div>
+  </form>
+</section>
+
+<!-- 2. On your own hand -->
+<section class="mine wrap" id="mine">
+  <div class="compare" id="compare" style="--cut:50%">
+    <img src="media/bare.webp" alt="" loading="lazy" width="760" height="760">
+    <img class="worn" src="media/worn.webp" alt="" loading="lazy" width="760" height="760">
+    <span class="tag l" data-t="before">Before</span><span class="tag r" data-t="after">After</span>
+    <i></i><input type="range" min="0" max="100" value="50" id="cut" aria-label="Move to compare">
+  </div>
+  <div class="text">
+    <h2 data-t="mineTitle">Now on your own hand</h2>
+    <p class="lead" data-t="mineText"></p>
+    <ul><li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li></ul>
+    <button type="button" class="btn" data-open data-t="mine">Try it on my hand</button>
+    <p class="fine" data-t="mineSafe"></p>
+  </div>
+</section>
+
+<!-- 3. Looks -->
+<section class="wrap works">
+  <div class="head"><h2 data-t="worksTitle">Looks to steal</h2><p data-t="worksText"></p></div>
+  <div id="works"></div>
+</section>
+
+<!-- 4. Prices: ticking a service adds it to the booking -->
+<section class="wrap" id="prices">
+  <div class="head"><h2 data-t="pricesTitle">Prices</h2><p data-t="pricesText"></p></div>
+  <div id="menu" class="menu"></div>
+</section>
+
+<!-- 5. The visit, minute by minute -->
+<section class="visit" id="how">
+  <div class="show" id="show"><img src="media/brush.webp" alt="" loading="lazy" width="900" height="700"><canvas aria-hidden="true"></canvas></div>
+  <div class="wrap"><div><h2 data-t="visitHead">Ninety minutes with gel polish</h2><button type="button" class="pause" id="pause" hidden></button></div><ol id="steps"></ol></div>
+</section>
+
+<!-- 6. Booking request -->
+<section class="book" id="booking">
+  <form id="form" class="wrap" novalidate>
+    <h2 data-t="bookTitle">Book a visit</h2>
+    <div class="cols">
+      <div class="steps">
+        <fieldset><legend data-t="artist">Artist</legend><div class="pick" id="artists"></div></fieldset>
+        <fieldset><legend data-t="day">Day</legend><div class="days" id="days"></div></fieldset>
+        <fieldset><legend data-t="time">Start time</legend><div class="pick times" id="times"></div></fieldset>
+        <div class="pair">
+          <label><span data-t="name">Your name</span><input id="name" autocomplete="name" maxlength="60" required></label>
+          <label><span data-t="phone">Phone</span><input id="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+        </div>
+        <label><span data-t="note">Anything we should know (optional)</span><textarea id="note" rows="2" maxlength="300"></textarea></label>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <div id="mini"></div>
+        <div class="slip">
+          <h3 data-t="summary">Your visit</h3>
+          <dl id="sum"></dl>
+          <p class="hint" id="hint"></p>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn dark" type="submit" data-t="send">Send request</button>
+          <p class="fine" data-t="sendNote"></p>
+        </div>
+      </aside>
+    </div>
+  </form>
+  <div class="wrap done" id="done" hidden tabindex="-1"></div>
+</section>
+
+<!-- 7. Artists -->
+<section class="wrap" id="team">
+  <div class="head"><h2 data-t="teamTitle">Who will hold your hand</h2><p data-t="teamText"></p></div>
+  <div id="cards" class="cards"></div>
+</section>
+
+<!-- 8. Aftercare -->
+<section class="care" id="care"><div class="wrap"><h2 data-t="careTitle">Make it last</h2><ul id="tips"></ul></div></section>
+
+<!-- 9. Questions -->
+<section class="wrap faq"><h2 data-t="faqTitle">Good to know</h2><div id="faq"></div></section>
+</main>
+
+<!-- 10. Contacts -->
+<footer id="visit">
+  <div class="wrap">
+    <div><h2 data-t="visitTitle">Find us</h2><p class="addr" id="address"></p><p><a id="map" target="_blank" rel="noopener" data-t="mapLink">Open the map</a></p></div>
+    <div><h3 data-t="hours">Hours</h3><dl id="hours"></dl></div>
+    <div><h3 data-t="contact">Contact</h3><p id="contacts"></p></div>
+    <p class="demo"><span data-t="demo"></span> <span data-t="samples"></span></p>
+  </div>
+</footer>
+
+<!-- Photo try-on -->
+<dialog id="tryon" aria-labelledby="tryonTitle">
+  <div class="panelhead"><h2 id="tryonTitle" data-t="mine">Try it on my hand</h2><button type="button" class="x" id="closeTry" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+  <div class="intro" id="intro">
+    <img src="media/bare.webp" alt="" loading="lazy" width="760" height="760">
+    <div><p class="lead" data-t="mineText"></p><ul><li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li></ul>
+    <div class="go"><button type="button" class="btn" id="openCam" data-t="camera">Open the camera</button><button type="button" class="btn ghost" id="openFile" data-t="gallery">Choose a photo</button></div>
+    <p class="err" id="camErr" role="alert"></p><p class="fine" data-t="mineSafe"></p></div>
+  </div>
+  <div class="live" id="live" hidden><video id="video" playsinline muted></video><button type="button" class="btn" id="shoot" data-t="shoot">Take the picture</button></div>
+  <div class="fit" id="fit" hidden>
+    <div class="stagebox"><div class="stage" id="stage"><canvas id="photo"></canvas><canvas id="over"></canvas><canvas id="glass"></canvas><p class="wait" id="wait" hidden><span></span><b data-t="looking"></b></p></div></div>
+    <form class="side" id="side" onsubmit="return false">
+      <p id="state" role="status"></p>
+      <div class="nudge"><b id="which"></b>
+        <span><button type="button" data-a="size" data-v=".94" data-ta="smaller">−</button><i data-t="size"></i><button type="button" data-a="size" data-v="1.064" data-ta="bigger">+</button></span>
+        <span><button type="button" data-a="turn" data-v="-.05" data-ta="left">↺</button><i data-t="turnNail"></i><button type="button" data-a="turn" data-v=".05" data-ta="right">↻</button></span>
+        <button type="button" class="wide" id="hideNail" data-a="hide" data-v="1" data-t="hide" hidden></button>
+      </div>
+      <fieldset class="shelf"><legend data-t="colour">Colour</legend><div data-pick="polish"></div></fieldset>
+      <fieldset><legend data-t="shape">Shape</legend><div class="pick" data-pick="shape"></div></fieldset>
+      <fieldset><legend data-t="finish">Finish</legend><div class="pick" data-pick="finish"></div></fieldset>
+      <label class="range"><span data-t="length">Length</span><input type="range" data-pick="length" min="0" max="100" value="45"></label>
+      <button type="button" class="btn ghost" id="before" data-t="compare">Hold to see without polish</button>
+      <div class="go"><button type="button" class="btn" id="bookTry" data-t="bookLook">Book this look</button><button type="button" class="btn ghost" id="save" data-t="save">Save the picture</button><button type="button" class="btn ghost" id="again2" data-t="another">Another photo</button></div>
+    </form>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden><input type="file" id="shot" accept="image/*" capture="environment" hidden>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/bottle-data.js"></script>
+<script src="js/nails.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
