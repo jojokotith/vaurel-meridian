@@ -34,12 +34,34 @@
     r.setProperty('--arch',a*.3+b*.59+c*.11>150?blend(hex,'#2a1026',.72):blend(hex,'#ffffff',.84))
     $('hand').setAttribute('aria-label',T().handAlt+': '+lookName());$('polishName').textContent=L(colour().name)
     document.querySelectorAll('[data-pick]').forEach(box=>{const k=box.dataset.pick,v=String(state[k]);if(k==='length')box.value=v;else box.querySelectorAll('input').forEach(i=>{i.checked=i.value===v})})
-    if(hand)hand.setLook(look());else if(!$('flat').hidden){$('flat').innerHTML=Nails.hand(look());mini()}
+    if(hand)hand.setLook(look());else if(flat)flatHand()
     photo?.setLook(look());ticket()
+  }
+  /* A device without 3D gets the picture of the same hand, with the nails mixed to the chosen colour.
+     Another shape, finish or skin is not in the picture, so then a simple drawing takes over. */
+  let flat=null
+  function flatHand(){
+    const l=look(),same=l.shape==='almond'&&l.finish==='gloss'&&l.skin===S.skins[1]&&l.length===45,img=$('poster')
+    img.hidden=!same;$('flat').hidden=same
+    if(!same)$('flat').innerHTML=Nails.hand(l)
+    else if(flat.data){
+      const {w,h,data}=flat,o=new ImageData(new Uint8ClampedArray(data),w,h),d=o.data,c=[1,3,5].map(i=>parseInt(l.colour.slice(i,i+2),16)),x=flat.canvas.getContext('2d')
+      for(let i=0;i<d.length;i+=4){
+        const R=d[i],G=d[i+1],B=d[i+2];if(!d[i+3]||R-G<40)continue
+        const on=Math.min(1,Math.max(0,(B-G-4)/16));if(!on)continue // polish is bluer than it is green, skin never is
+        const k=(R-G)/186,white=Math.max(0,G-30*k);for(let n=0;n<3;n++)d[i+n]+=(c[n]*k+white-d[i+n])*on}
+      x.putImageData(o,0,0);img.src=flat.canvas.toDataURL()
+    }
+    mini()
+  }
+  async function startFlat(){
+    flat={};$('hand').hidden=true;$('turn').hidden=true
+    try{const i=new Image();i.src='media/hand.webp';await i.decode();const c=document.createElement('canvas'),w=c.width=i.width,h=c.height=i.height,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);flat={canvas:c,w,h,data:x.getImageData(0,0,w,h).data}}catch{}
+    flatHand()
   }
   // the ticket shows the same hand as the first screen
   function mini(){
-    if(hand){const i=new Image();i.alt='';i.src=hand.snapshot();$('mini').replaceChildren(i)}else $('mini').innerHTML=Nails.set([look()])
+    if(hand){const i=new Image();i.alt='';i.src=hand.snapshot();$('mini').replaceChildren(i)}else if(flat&&!$('poster').hidden){const i=new Image();i.alt='';i.src=$('poster').src;$('mini').replaceChildren(i)}else $('mini').innerHTML=Nails.set([look()])
   }
   /* bottles: one rendered bottle, mixed with each colour of the shelf */
   let bottle=null
@@ -76,7 +98,7 @@
       const l=look();hand.setLook({...l,finish:matchMedia('(prefers-reduced-motion:reduce)').matches?l.finish:'bare'})
       document.querySelector('.hand').classList.add('on');setTimeout(()=>hand.setLook(look()),450)
       $('hand').addEventListener('pointerdown',()=>$('turn').classList.add('off'),{once:true})
-    }catch(e){hand=null;document.querySelector('.hand img').hidden=true;$('hand').hidden=true;$('turn').hidden=true;$('flat').hidden=false;$('flat').innerHTML=Nails.hand(look());mini()}
+    }catch(e){hand=null;await startFlat()}
     ready()
   }
 

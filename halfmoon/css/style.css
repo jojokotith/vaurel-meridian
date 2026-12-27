@@ -61,8 +61,8 @@ input:focus-visible+span,input:focus-visible+i,input:focus-visible+canvas{outlin
 .turn{position:absolute;bottom:16px;left:50%;translate:-50%;padding:7px 14px;border-radius:12px;background:#fffffff0;color:var(--ink);font-size:14px;white-space:nowrap;transition:opacity .4s;pointer-events:none}.turn.off{opacity:0}
 .tools{grid-area:tools;display:grid;gap:18px;align-content:start;padding:24px 0 44px}
 .shelf legend b{font-weight:400;margin-left:8px}
-.shelf div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;padding:8px 4px 0;margin:0 -4px;border-bottom:3px solid color-mix(in oklab,currentColor 70%,transparent)}
-.shelf label{position:relative;flex:1 0 50px;max-width:66px;height:112px;cursor:pointer}
+.shelf div{display:flex;gap:2px;overflow:auto hidden;scrollbar-width:none;padding:8px 4px 0;margin:0 -4px;border-bottom:3px solid color-mix(in oklab,currentColor 70%,transparent)}
+.shelf label{position:relative;flex:1 0 44px;max-width:66px;height:112px;cursor:pointer}
 .shelf canvas{position:absolute;bottom:-1px;left:50%;height:92px;translate:-50% 0;transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 3px 3px #2a102633)}
 .shelf label:hover canvas{transform:translateY(-4px)}.shelf :checked+canvas{transform:translateY(-14px) scale(1.06)}
 .shelf :checked~u{position:absolute;bottom:3px;left:50%;width:30px;height:4px;translate:-50%;border-radius:4px;background:currentColor}
@@ -127,7 +127,7 @@ input:focus-visible+span,input:focus-visible+i,input:focus-visible+canvas{outlin
 .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:56px;align-items:start}
 .steps{display:grid;gap:28px}.book .pick span,.days span{background:#fff;border-color:var(--line)}
 .book .pick :checked+span,.days :checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:-4px;scroll-snap-type:x proximity}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2a102666 transparent;padding:4px 4px 12px;margin:-4px;scroll-snap-type:x proximity}
 .days label{flex:none;scroll-snap-align:start}.days span{min-width:74px;min-height:64px;text-align:center;line-height:1.25}
 .days :disabled+span{opacity:.45;text-decoration:line-through}.days input:disabled{cursor:not-allowed}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
